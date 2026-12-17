@@ -106,11 +106,11 @@ describe("Alert", () => {
     render(
       <>
         <Alert tone="destructive"><AlertTitle>Payment failed</AlertTitle></Alert>
-        <Alert><AlertTitle>Opens at 11</AlertTitle></Alert>
+        <Alert><AlertTitle>New Town opens soon</AlertTitle></Alert>
       </>,
     );
     expect(screen.getByRole("alert")).toHaveTextContent("Payment failed");
-    expect(screen.getByRole("status")).toHaveTextContent("Opens at 11");
+    expect(screen.getByRole("status")).toHaveTextContent("New Town opens soon");
   });
 });
 

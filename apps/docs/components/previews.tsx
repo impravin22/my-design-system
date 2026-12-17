@@ -423,8 +423,8 @@ function AlertPreview() {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <Alert>
-        <AlertTitle>New Town opens at 11 today</AlertTitle>
-        <AlertDescription>Orders placed now are ready from 11:15.</AlertDescription>
+        <AlertTitle>New Town opens soon</AlertTitle>
+        <AlertDescription>The opening date goes on Instagram first.</AlertDescription>
       </Alert>
       <Alert tone="success">
         <AlertTitle>Menu published</AlertTitle>
