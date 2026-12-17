@@ -9,12 +9,18 @@
     ".": {
       "types": "./src/build.ts",
       "import": "./src/build.ts"
+    },
+    "./site-url": {
+      "types": "./src/site-url.ts",
+      "import": "./src/site-url.ts",
+      "default": "./src/site-url.ts"
     }
   },
   "scripts": {
     "build": "tsx src/build.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@impravin22/tokens": "workspace:*",
@@ -23,6 +29,7 @@
   "devDependencies": {
     "@types/node": "^24.10.2",
     "tsx": "^4.21.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }

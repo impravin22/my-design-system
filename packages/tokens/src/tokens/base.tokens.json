@@ -68,30 +68,19 @@
       "900": { "$value": "#78350f" },
       "950": { "$value": "#451a03" }
     },
-    "milk": {
-      "50": { "$value": "#fff8f1" },
-      "100": { "$value": "#f8ebda" },
-      "200": { "$value": "#f0d8ba" },
-      "300": { "$value": "#e4c49a" },
-      "400": { "$value": "#d4a574" },
-      "500": { "$value": "#c4844a" },
-      "600": { "$value": "#a86b32" },
-      "700": { "$value": "#7c4e24" },
-      "800": { "$value": "#5c391c" },
-      "900": { "$value": "#3d2614" },
-      "950": { "$value": "#2a190d" }
-    },
-    "boba": {
-      "300": { "$value": "#f0a36a" },
-      "400": { "$value": "#e08a4f" },
-      "500": { "$value": "#c86b3c" },
-      "600": { "$value": "#a6532e" },
-      "700": { "$value": "#7d3e24" }
-    },
-    "matcha": {
-      "400": { "$value": "#6fa37c" },
-      "600": { "$value": "#3f6b4e" },
-      "700": { "$value": "#2e523c" }
+    "bnb": {
+      "$description": "Blend N Bubbles brand colours, copied from the brand's own site (impravin22/blendnbubbles: src/index.css :root and the theme-color meta tags). Not derived or recalled.",
+      "teal": { "$value": "#003333", "$description": "Site --primary." },
+      "teal-deep": { "$value": "#002727", "$description": "Site theme-color, dark." },
+      "caramel": { "$value": "#bb8750", "$description": "Site --secondary." },
+      "caramel-ink": { "$value": "#8a5a2e", "$description": "Site --accent-text." },
+      "gold": { "$value": "#ceaa67", "$description": "Site --secondary-light." },
+      "orange": { "$value": "#ff9933", "$description": "Site --accent." },
+      "cream": { "$value": "#f9f6f0", "$description": "Site --background." },
+      "blush": { "$value": "#f9e4db", "$description": "Site theme-color, light." },
+      "ink": { "$value": "#333333", "$description": "Site --text." },
+      "ink-soft": { "$value": "#666666", "$description": "Site --light-text." },
+      "white": { "$value": "#ffffff", "$description": "Site --card-bg." }
     },
     "absolute": {
       "white": { "$value": "#ffffff" },

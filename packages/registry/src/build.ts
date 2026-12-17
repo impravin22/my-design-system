@@ -3,6 +3,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentApi } from "@impravin22/ui/api";
+import { resolveSiteUrl } from "./site-url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const uiSrc = path.join(repoRoot, "packages/ui/src");
@@ -12,18 +13,7 @@ const themeCssPath = path.join(repoRoot, "packages/tokens/dist/theme.css");
 const llmsPath = path.join(repoRoot, "apps/docs/public/llms.txt");
 const registryLlmsPath = path.join(repoRoot, "packages/registry/public/llms.txt");
 
-const DEFAULT_SITE_URL = "https://my-design-system.impravin22.dev";
 const GITHUB_URL = "https://github.com/impravin22/my-design-system";
-
-function siteUrl(): string {
-  const value = (process.env.REGISTRY_URL || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL)
-    .trim()
-    .replace(/\/$/, "");
-  if (/localhost|127\.0\.0\.1/i.test(value)) {
-    throw new Error(`REGISTRY_URL must be a public production origin. Received "${value}".`);
-  }
-  return value;
-}
 
 function resolveLocal(fromFile: string, specifier: string): string {
   const base = path.resolve(path.dirname(fromFile), specifier);
@@ -139,7 +129,7 @@ async function writeJson(dir: string, name: string, value: unknown) {
   await writeFile(path.join(dir, `${name}.json`), `${JSON.stringify(value, null, 2)}\n`);
 }
 
-const origin = siteUrl();
+const origin = resolveSiteUrl();
 const utilsSource = rewriteSource(await readFile(path.join(uiSrc, "lib/cn.ts"), "utf8"), path.join(uiSrc, "lib/cn.ts"));
 const themeSource = await readFile(themeCssPath, "utf8");
 
@@ -243,7 +233,7 @@ Site: ${origin}
 ## Docs
 
 - [Overview](${origin}/): tokens, themes, and installation
-- [Themes](${origin}/themes): Light, Dark, High contrast, and the Blend n Bubbles brand
+- [Themes](${origin}/themes): Light, Dark, High contrast, and the Blend N Bubbles brand
 - [Components](${origin}/components): live previews and props
 
 ## Registry

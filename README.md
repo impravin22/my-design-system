@@ -4,7 +4,7 @@ A public design system monorepo: three-layer W3C design tokens, twenty accessibl
 
 Repository: [github.com/impravin22/my-design-system](https://github.com/impravin22/my-design-system)
 
-Documentation and registry origin: [my-design-system.impravin22.dev](https://my-design-system.impravin22.dev)
+Documentation and registry: [impravin22.github.io/my-design-system](https://impravin22.github.io/my-design-system), hosted on GitHub Pages.
 
 ## Stack
 
@@ -28,7 +28,7 @@ Documentation and registry origin: [my-design-system.impravin22.dev](https://my-
 
 ## Themes
 
-Built-in themes are Light, Dark, and High contrast. Blend n Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
+Built-in themes are Light, Dark, and High contrast. Blend N Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. Its colours are copied from the brand's own site, and `pnpm test` checks them and their WCAG AA contrast. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
 
 ```html
 <html data-theme="blend-n-bubbles">
@@ -44,23 +44,27 @@ pnpm build
 pnpm dev
 ```
 
-`pnpm build` compiles tokens, writes the registry, and builds the docs site. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
+`pnpm build` compiles tokens, writes the registry, and exports the docs site as static files to `apps/docs/out`. The docs are served under the site URL's path, so `pnpm dev` opens at `http://localhost:3000/my-design-system`. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
 
 ## Registry
 
-`REGISTRY_URL` (and `NEXT_PUBLIC_SITE_URL`) set the public origin written into registry JSON and `llms.txt`. Both default to `https://my-design-system.impravin22.dev`. A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry or `llms.txt`.
+`REGISTRY_URL` or `NEXT_PUBLIC_SITE_URL` sets the public origin written into registry JSON, `llms.txt` and the docs. If both are set they must match. The default is `https://impravin22.github.io/my-design-system`. The docs base path follows the URL's path, so a site at a domain root needs no base path. The URL must be public https, with no query, fragment or credentials (`packages/registry/src/site-url.ts`). A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry, `llms.txt` or the export, or if they disagree on the origin.
 
 ```json
 {
   "registries": {
-    "@impravin22": "https://my-design-system.impravin22.dev/r/{name}.json"
+    "@impravin22": "https://impravin22.github.io/my-design-system/r/{name}.json"
   }
 }
 ```
 
 ```bash
-npx shadcn@latest add https://my-design-system.impravin22.dev/r/button.json
+npx shadcn@latest add https://impravin22.github.io/my-design-system/r/button.json
 ```
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/pages.yml`. It runs the same typecheck, lint, tests and guard as CI, then publishes `apps/docs/out` to GitHub Pages. It only ever publishes `main`. The repository's Pages source must be set to GitHub Actions.
 
 ## Components
 

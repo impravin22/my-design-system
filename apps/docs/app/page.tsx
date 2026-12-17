@@ -19,13 +19,12 @@ const swatches = [
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <p className="text-sm font-medium tracking-[0.18em] text-primary uppercase">Ink, milk, and amber</p>
-      <h1 className="mt-4 max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
+      <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
         A design system that changes brand without changing components.
       </h1>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
         Three token layers compile into CSS variables and Tailwind theme mappings. Twenty components read those
-        variables, so Light, Dark, High contrast, and the Blend n Bubbles brand all restyle the same code.
+        variables, so Light, Dark, High contrast, and the Blend N Bubbles brand all restyle the same code.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
@@ -60,7 +59,7 @@ export default function HomePage() {
         <article className="rounded-xl border border-border bg-card p-5 text-card-foreground">
           <h2 className="text-lg font-semibold">Plug-in brands</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Blend n Bubbles is a semantic token file registered beside the built-in themes. No component imports the
+            Blend N Bubbles is a semantic token file registered beside the built-in themes. No component imports the
             brand.
           </p>
         </article>

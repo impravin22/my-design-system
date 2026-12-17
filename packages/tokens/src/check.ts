@@ -9,7 +9,7 @@ const { themeCss, resolved } = await compileTokens();
 const lightPrimary = requireResolved(resolved, "light", "button.primary.background");
 const brandPrimary = requireResolved(resolved, "blend-n-bubbles", "button.primary.background");
 if (lightPrimary === brandPrimary) {
-  throw new Error("Blend n Bubbles primary matches the light theme. The brand plugin did not take effect.");
+  throw new Error("Blend N Bubbles primary matches the light theme. The brand plugin did not take effect.");
 }
 
 const lightBorder = requireResolved(resolved, "light", "button.border-width");

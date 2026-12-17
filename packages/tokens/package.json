@@ -12,7 +12,8 @@
       "default": "./src/index.ts"
     },
     "./theme.css": "./dist/theme.css",
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./base.tokens.json": "./src/tokens/base.tokens.json"
   },
   "files": [
     "dist",
@@ -22,11 +23,13 @@
     "build": "tsx src/build.ts",
     "check": "tsx src/check.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^24.10.2",
     "tsx": "^4.21.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }

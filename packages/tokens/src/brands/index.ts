@@ -8,8 +8,8 @@ import type { ThemeDefinition } from "../themes";
 export const brandThemes = [
   {
     id: "blend-n-bubbles",
-    label: "Blend n Bubbles",
-    description: "Warm milk-tea, caramel, and amber brand palette.",
+    label: "Blend N Bubbles",
+    description: "Deep teal, caramel, gold, and cream from the Blend N Bubbles site.",
     scheme: "light",
     source: "semantic/blend-n-bubbles.tokens.json",
     builtin: false,

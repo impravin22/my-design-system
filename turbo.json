@@ -4,7 +4,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "public/r/**", "public/llms.txt", ".next/**"]
+      "outputs": ["dist/**", "public/r/**", "public/llms.txt", ".next/**", "out/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"]

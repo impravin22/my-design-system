@@ -1,11 +1,14 @@
-const DEFAULT_SITE_URL = "https://my-design-system.impravin22.dev";
+// Imported by next.config.ts: keep this file free of "@/" aliases and React or Next.js imports.
+import { resolveBasePath, resolveSiteUrl } from "@impravin22/registry/site-url";
 
+/** Public origin of the docs site and registry, shared with the registry build. */
 export function getSiteUrl(): string {
-  const value = (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).trim().replace(/\/$/, "");
-  if (/localhost|127\.0\.0\.1/i.test(value)) {
-    throw new Error("NEXT_PUBLIC_SITE_URL must be a public origin.");
-  }
-  return value;
+  return resolveSiteUrl();
+}
+
+/** Path prefix the docs are served under, derived from the site URL. */
+export function getBasePath(): string {
+  return resolveBasePath();
 }
 
 export const githubUrl = "https://github.com/impravin22/my-design-system";
