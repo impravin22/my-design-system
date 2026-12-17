@@ -9,7 +9,7 @@ import { inputApi } from "./input.api";
 export { inputApi };
 
 const controlClass =
-  "h-10 w-full rounded-md border-solid bg-input-background px-3 text-sm text-input-foreground shadow-sm outline-none transition-colors border-input-border placeholder:text-input-placeholder focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive";
+  "h-10 w-full rounded-md border-solid bg-input-background px-3 text-sm text-input-foreground shadow-sm transition-colors border-input-border placeholder:text-input-placeholder focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive";
 
 export type InputProps = Omit<ComponentProps<typeof BaseInput>, "className"> & {
   className?: string | undefined;

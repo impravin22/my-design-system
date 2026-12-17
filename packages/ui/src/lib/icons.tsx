@@ -45,6 +45,50 @@ export function MinusIcon(props: IconProps) {
   );
 }
 
+/** Status icons from Lucide (ISC licence), drawn at the same 1.5 stroke on the 16 pixel grid. */
+function StatusIcon({ children, ...props }: IconProps) {
+  return (
+    <Icon viewBox="0 0 24 24" strokeWidth="2.25" {...props}>
+      {children}
+    </Icon>
+  );
+}
+
+export function InfoIcon(props: IconProps) {
+  return (
+    <StatusIcon {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </StatusIcon>
+  );
+}
+
+export function SuccessIcon(props: IconProps) {
+  return (
+    <StatusIcon {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+    </StatusIcon>
+  );
+}
+
+export function WarningIcon(props: IconProps) {
+  return (
+    <StatusIcon {...props}>
+      <path d="M12 3 22 20.5H2L12 3ZM12 10v4M12 17.25h.01" />
+    </StatusIcon>
+  );
+}
+
+export function ErrorIcon(props: IconProps) {
+  return (
+    <StatusIcon {...props}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m15 9-6 6M9 9l6 6" />
+    </StatusIcon>
+  );
+}
+
 export function Spinner({ className, ...props }: IconProps) {
   return (
     <svg

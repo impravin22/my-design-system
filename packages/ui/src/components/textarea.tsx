@@ -20,7 +20,7 @@ export function Textarea({ className, id, style, ...props }: TextareaProps) {
     <textarea
       data-slot="textarea"
       className={cn(
-        "min-h-24 w-full rounded-md border-solid bg-input-background px-3 py-2 text-sm text-input-foreground shadow-sm outline-none transition-colors border-input-border placeholder:text-input-placeholder focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
+        "min-h-24 w-full rounded-md border-solid bg-input-background px-3 py-2 text-sm text-input-foreground shadow-sm transition-colors border-input-border placeholder:text-input-placeholder focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive",
         className,
       )}
       style={{ borderWidth: "var(--ds-input-border-width, 1px)", ...style }}

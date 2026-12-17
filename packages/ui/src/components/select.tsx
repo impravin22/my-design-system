@@ -43,7 +43,7 @@ export function SelectTrigger({ className, id, disabled, children, ...props }: T
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cn(
-        "flex h-10 w-full items-center justify-between gap-2 rounded-md border-solid bg-input-background px-3 text-sm text-input-foreground shadow-sm outline-none border-input-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 data-placeholder:text-input-placeholder",
+        "flex h-10 w-full items-center justify-between gap-2 rounded-md border-solid bg-input-background px-3 text-sm text-input-foreground shadow-sm border-input-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 data-placeholder:text-input-placeholder",
         className,
       )}
       style={{ borderWidth: "var(--ds-input-border-width, 1px)" }}

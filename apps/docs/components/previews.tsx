@@ -5,6 +5,9 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
   AlertDialog,
   AlertDialogBody,
   AlertDialogClose,
@@ -64,6 +67,12 @@ import {
   SheetTitle,
   SheetTrigger,
   Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tab,
   TabPanel,
   Tabs,
@@ -410,6 +419,62 @@ function BadgePreview() {
   );
 }
 
+function AlertPreview() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Alert>
+        <AlertTitle>New Town opens at 11 today</AlertTitle>
+        <AlertDescription>Orders placed now are ready from 11:15.</AlertDescription>
+      </Alert>
+      <Alert tone="success">
+        <AlertTitle>Menu published</AlertTitle>
+        <AlertDescription>The new prices are live on every screen.</AlertDescription>
+      </Alert>
+      <Alert tone="warning">
+        <AlertTitle>Tapioca is running low</AlertTitle>
+        <AlertDescription>Order more before Friday.</AlertDescription>
+      </Alert>
+      <Alert tone="destructive">
+        <AlertTitle>Payment did not go through</AlertTitle>
+        <AlertDescription>Check the card number and try again.</AlertDescription>
+      </Alert>
+    </div>
+  );
+}
+
+const orders = [
+  { id: "1042", drink: "Brown sugar milk tea", cups: 2, variant: "success", status: "Ready" },
+  { id: "1043", drink: "Jasmine", cups: 1, variant: "neutral", status: "Making" },
+  { id: "1044", drink: "Oolong", cups: 3, variant: "warning", status: "On hold" },
+] as const;
+
+function TablePreview() {
+  return (
+    <Table caption="Orders waiting at the counter">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Order</TableHead>
+          <TableHead>Drink</TableHead>
+          <TableHead align="end">Cups</TableHead>
+          <TableHead>Status</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {orders.map((order) => (
+          <TableRow key={order.id}>
+            <TableHead scope="row">{order.id}</TableHead>
+            <TableCell>{order.drink}</TableCell>
+            <TableCell align="end">{order.cups}</TableCell>
+            <TableCell>
+              <Badge variant={order.variant}>{order.status}</Badge>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 const previews: Record<ComponentSlug, () => JSX.Element> = {
   button: ButtonPreview,
   input: InputPreview,
@@ -431,6 +496,8 @@ const previews: Record<ComponentSlug, () => JSX.Element> = {
   toast: ToastPreview,
   card: CardPreview,
   badge: BadgePreview,
+  alert: AlertPreview,
+  table: TablePreview,
 };
 
 export function ComponentPreview({ slug }: { slug: ComponentSlug }) {

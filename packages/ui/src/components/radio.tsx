@@ -48,7 +48,7 @@ export function Radio({ className, label, children, ...props }: RadioProps) {
       <RadioPrimitive.Root
         data-slot="radio"
         className={cn(
-          "flex size-4 items-center justify-center rounded-full border-solid border-input-border bg-input-background outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-disabled:opacity-50",
+          "flex size-4 items-center justify-center rounded-full border-solid border-input-border bg-input-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-disabled:opacity-50",
           className,
         )}
         style={{ borderWidth: "var(--ds-input-border-width, 1px)" }}

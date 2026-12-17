@@ -10,7 +10,7 @@ import { checkboxApi } from "./checkbox.api";
 export { checkboxApi };
 
 const boxClass =
-  "flex size-4 shrink-0 items-center justify-center rounded-[4px] border-solid border-input-border bg-input-background text-button-primary-foreground outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-checked:bg-button-primary data-indeterminate:border-button-primary data-indeterminate:bg-button-primary data-disabled:opacity-50";
+  "flex size-4 shrink-0 items-center justify-center rounded-[4px] border-solid border-input-border bg-input-background text-button-primary-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-checked:bg-button-primary data-indeterminate:border-button-primary data-indeterminate:bg-button-primary data-disabled:opacity-50";
 
 type RootProps = ComponentProps<typeof CheckboxPrimitive.Root>;
 

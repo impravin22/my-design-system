@@ -1,7 +1,10 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { FormEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { Alert, AlertTitle } from "../alert";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
 import { Description, Error, Field, Label } from "../field";
@@ -17,6 +20,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "../alert-dialog";
+import { Table, TableBody, TableCell, TableHead, TableRow } from "../table";
 import { Tabs, TabsList, Tab, TabPanel } from "../tabs";
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "../accordion";
 
@@ -94,6 +98,59 @@ describe("Button", () => {
     expect(control.tagName).not.toBe("BUTTON");
     await user.click(control);
     expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
+describe("Alert", () => {
+  it("interrupts only for a destructive message", () => {
+    render(
+      <>
+        <Alert tone="destructive"><AlertTitle>Payment failed</AlertTitle></Alert>
+        <Alert><AlertTitle>Opens at 11</AlertTitle></Alert>
+      </>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Payment failed");
+    expect(screen.getByRole("status")).toHaveTextContent("Opens at 11");
+  });
+});
+
+describe("focus ring", () => {
+  // Tailwind v4 outline-none sets the outline style that outline-2 reads, so the two cancel out.
+  const folder = path.resolve(import.meta.dirname, "..");
+  const files = readdirSync(folder).filter((file) => file.endsWith(".tsx"));
+
+  it.each(files)("%s never hides the ring it draws", (file) => {
+    const source = readFileSync(path.join(folder, file), "utf8");
+    const clashes = (source.match(/"[^"\n]*"/g) ?? []).filter(
+      (classes) => /(^|[\s"])outline-none/.test(classes) && /focus-(visible|within):outline-2/.test(classes),
+    );
+    expect(clashes).toEqual([]);
+  });
+});
+
+describe("Table", () => {
+  it("sends className to the frame, tableClassName to the table, and shows the caption on request", () => {
+    render(
+      <Table caption="Stock" showCaption className="max-h-40" tableClassName="table-fixed">
+        <TableBody><TableRow><TableCell>Pearls</TableCell></TableRow></TableBody>
+      </Table>,
+    );
+    expect(screen.getByRole("region", { name: "Stock" })).toHaveClass("max-h-40");
+    expect(screen.getByRole("table", { name: "Stock" })).toHaveClass("table-fixed");
+    expect(screen.getByText("Stock")).not.toHaveClass("sr-only");
+  });
+
+  it("names its scrolling frame after the caption and lets the keyboard reach it", async () => {
+    render(
+      <Table caption="Orders">
+        <TableBody><TableRow><TableHead scope="row">1042</TableHead><TableCell align="end">2</TableCell></TableRow></TableBody>
+      </Table>,
+    );
+    await userEvent.tab();
+    expect(screen.getByRole("region", { name: "Orders" })).toHaveFocus();
+    expect(screen.getByRole("table", { name: "Orders" })).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: "1042" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "2" })).toHaveClass("text-right", "tabular-nums");
   });
 });
 

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "../accordion";
+import { Alert, AlertDescription, AlertTitle } from "../alert";
 import { Badge } from "../badge";
 import { Button } from "../button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../card";
@@ -17,6 +18,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../popover";
 import { Radio, RadioGroup } from "../radio";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../select";
 import { Switch } from "../switch";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table";
 import { Tab, TabPanel, Tabs, TabsList } from "../tabs";
 import { Textarea } from "../textarea";
 import { ToastProvider, Toaster } from "../toast";
@@ -32,9 +34,8 @@ async function expectAccessible(ui: ReactElement) {
 }
 
 describe("accessibility", () => {
-  it("documents all 20 components from source metadata", () => {
-    expect(componentApi).toHaveLength(20);
-    expect(new Set(componentApi.map((component) => component.slug)).size).toBe(20);
+  it("documents every component once, from source metadata", () => {
+    expect(new Set(componentApi.map((component) => component.slug)).size).toBe(componentApi.length);
   });
 
   it("has no violations for buttons, fields, and choices", async () => {
@@ -57,6 +58,31 @@ describe("accessibility", () => {
         </RadioGroup>
         <Switch label="Notifications" />
       </form>,
+    );
+  });
+
+  it("has no violations for alerts and tables", async () => {
+    await expectAccessible(
+      <div>
+        <Alert tone="destructive">
+          <AlertTitle>Payment failed</AlertTitle>
+          <AlertDescription>Try again.</AlertDescription>
+        </Alert>
+        <Table caption="Orders">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Order</TableHead>
+              <TableHead align="end">Cups</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableHead scope="row">1042</TableHead>
+              <TableCell align="end">2</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>,
     );
   });
 

@@ -30,7 +30,7 @@ export function Tab({ className, ...props }: ComponentProps<typeof TabsPrimitive
     <TabsPrimitive.Tab
       data-slot="tab"
       className={cn(
-        "shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-active:border-primary data-active:text-foreground",
+        "shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 py-2 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-active:border-primary data-active:text-foreground",
         className,
       )}
       {...props}

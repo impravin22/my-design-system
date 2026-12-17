@@ -1,4 +1,5 @@
 import type { Accordion } from "./components/accordion";
+import type { AlertProps } from "./components/alert";
 import type { AlertDialog } from "./components/alert-dialog";
 import type { BadgeProps } from "./components/badge";
 import type { ButtonProps } from "./components/button";
@@ -14,6 +15,7 @@ import type { RadioProps } from "./components/radio";
 import type { SelectProps } from "./components/select";
 import type { Sheet } from "./components/sheet";
 import type { SwitchProps } from "./components/switch";
+import type { TableProps } from "./components/table";
 import type { Tabs } from "./components/tabs";
 import type { TextareaProps } from "./components/textarea";
 import type { ToastInput } from "./components/toast";
@@ -27,6 +29,7 @@ type Covers<Props, Names extends string> = Names extends keyof Props ? true : fa
 type ComponentPropsOf<T> = T extends (props: infer P) => unknown ? P : never;
 
 import { accordionApi } from "./components/accordion.api";
+import { alertApi } from "./components/alert.api";
 import { alertDialogApi } from "./components/alert-dialog.api";
 import { badgeApi } from "./components/badge.api";
 import { buttonApi } from "./components/button.api";
@@ -42,6 +45,7 @@ import { radioApi } from "./components/radio.api";
 import { selectApi } from "./components/select.api";
 import { sheetApi } from "./components/sheet.api";
 import { switchApi } from "./components/switch.api";
+import { tableApi } from "./components/table.api";
 import { tabsApi } from "./components/tabs.api";
 import { textareaApi } from "./components/textarea.api";
 import { toastApi } from "./components/toast.api";
@@ -67,5 +71,7 @@ type _Accordion = Expect<Covers<ComponentPropsOf<typeof Accordion>, PropNames<ty
 type _Toast = Expect<Covers<ToastInput, PropNames<typeof toastApi>>>;
 type _Card = Expect<Covers<ComponentPropsOf<typeof Card>, PropNames<typeof cardApi>>>;
 type _Badge = Expect<Covers<BadgeProps, PropNames<typeof badgeApi>>>;
+type _AlertMessage = Expect<Covers<AlertProps, PropNames<typeof alertApi>>>;
+type _Table = Expect<Covers<TableProps, PropNames<typeof tableApi>>>;
 
 export const apiSyncChecked = true;

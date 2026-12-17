@@ -14,7 +14,7 @@ const hankenGrotesk = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-han
 const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans", display: "swap", preload: false });
 
 const description =
-  "A public design system with three-layer W3C tokens, twenty accessible React components, and a shadcn-compatible registry.";
+  "A public design system with three-layer W3C tokens, accessible React components, and a shadcn-compatible registry.";
 
 const basePath = basePathFromEnv();
 

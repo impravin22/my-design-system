@@ -1,4 +1,5 @@
 import { accordionApi } from "./components/accordion.api";
+import { alertApi } from "./components/alert.api";
 import { alertDialogApi } from "./components/alert-dialog.api";
 import { badgeApi } from "./components/badge.api";
 import { buttonApi } from "./components/button.api";
@@ -14,6 +15,7 @@ import { radioApi } from "./components/radio.api";
 import { selectApi } from "./components/select.api";
 import { sheetApi } from "./components/sheet.api";
 import { switchApi } from "./components/switch.api";
+import { tableApi } from "./components/table.api";
 import { tabsApi } from "./components/tabs.api";
 import { textareaApi } from "./components/textarea.api";
 import { toastApi } from "./components/toast.api";
@@ -43,6 +45,8 @@ export const componentApi = [
   toastApi,
   cardApi,
   badgeApi,
+  alertApi,
+  tableApi,
 ] as const satisfies readonly ComponentDoc[];
 
 export type ComponentSlug = (typeof componentApi)[number]["slug"];

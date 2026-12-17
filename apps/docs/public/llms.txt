@@ -37,3 +37,5 @@ Site: https://impravin22.github.io/my-design-system
 - [Toast](https://impravin22.github.io/my-design-system/components/toast/): Transient status message. Mount ToastProvider and Toaster, then call useToast().toast().
 - [Card](https://impravin22.github.io/my-design-system/components/card/): Surface for a heading, body, and optional footer. Colors follow the card component tokens.
 - [Badge](https://impravin22.github.io/my-design-system/components/badge/): Compact status label.
+- [Alert](https://impravin22.github.io/my-design-system/components/alert/): Message that stays in the page until it is dealt with. Say what happened, then what to do. The icon is decorative, so the title must carry the meaning.
+- [Table](https://impravin22.github.io/my-design-system/components/table/): Rows to compare. It scrolls sideways inside its own frame, so the page never does. Set align="end" on a TableHead and its TableCells for numbers, and scope="row" on a TableHead that names its row.
