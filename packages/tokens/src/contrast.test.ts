@@ -73,3 +73,21 @@ describe.each([...builtinThemes, ...brandThemes].map((theme) => theme.id))("%s t
     expect(contrast(value(control), value(surface))).toBeGreaterThanOrEqual(AA_NON_TEXT);
   });
 });
+
+describe("secondary button edge", () => {
+  it("shows in High contrast, where the button has the colour of the page", async () => {
+    const { resolved } = await compileTokens();
+    const edge = requireResolved(resolved, "high-contrast", "button.secondary.border");
+    expect(requireResolved(resolved, "high-contrast", "button.secondary.background")).toBe(
+      requireResolved(resolved, "high-contrast", "color.background"),
+    );
+    expect(contrast(edge, requireResolved(resolved, "high-contrast", "color.background"))).toBeGreaterThanOrEqual(AA_NON_TEXT);
+  });
+
+  it("stays invisible in the other themes", async () => {
+    const { resolved } = await compileTokens();
+    for (const { theme, tokens } of resolved.filter((entry) => entry.theme.id !== "high-contrast")) {
+      expect(tokens.get("button.secondary.border"), theme.id).toBe("transparent");
+    }
+  });
+});

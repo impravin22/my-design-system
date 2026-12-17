@@ -37,6 +37,14 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
+export function MinusIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3.5 8h9" />
+    </Icon>
+  );
+}
+
 export function Spinner({ className, ...props }: IconProps) {
   return (
     <svg

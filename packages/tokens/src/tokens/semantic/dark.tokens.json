@@ -14,6 +14,7 @@
     "secondary": { "$value": "{color.neutral.800}" },
     "secondary-foreground": { "$value": "{color.neutral.50}" },
     "secondary-hover": { "$value": "{color.neutral.700}" },
+    "secondary-border": { "$value": "transparent" },
     "muted": { "$value": "{color.neutral.800}" },
     "muted-foreground": { "$value": "{color.neutral.400}" },
     "accent": { "$value": "{color.neutral.800}" },

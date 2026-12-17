@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { FormEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../button";
+import { Checkbox } from "../checkbox";
 import { Description, Error, Field, Label } from "../field";
 import { Input } from "../input";
 import { Textarea } from "../textarea";
@@ -93,6 +94,23 @@ describe("Button", () => {
     expect(control.tagName).not.toBe("BUTTON");
     await user.click(control);
     expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
+describe("Checkbox", () => {
+  const paths = (name: string): (string | null)[] =>
+    [...screen.getByRole("checkbox", { name }).querySelectorAll("path")].map((path) => path.getAttribute("d"));
+
+  it("draws a dash, not a tick, when only part of a group is chosen", () => {
+    render(
+      <>
+        <Checkbox label="All toppings" indeterminate />
+        <Checkbox label="Pearls" defaultChecked />
+      </>,
+    );
+    expect(screen.getByRole("checkbox", { name: "All toppings" })).toHaveAttribute("aria-checked", "mixed");
+    expect(paths("All toppings")).toEqual(["M3.5 8h9"]);
+    expect(paths("Pearls")).toEqual(["M3.5 8.5 6.5 11.5 12.5 4.5"]);
   });
 });
 

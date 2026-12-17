@@ -14,6 +14,7 @@
     "secondary": { "$value": "{color.bnb.spice-tint}" },
     "secondary-foreground": { "$value": "{color.bnb.deep-teal}" },
     "secondary-hover": { "$value": "{color.bnb.rule}" },
+    "secondary-border": { "$value": "transparent" },
     "muted": { "$value": "{color.bnb.spice-tint}" },
     "muted-foreground": { "$value": "{color.bnb.teal-soft}" },
     "accent": { "$value": "{color.bnb.light-terracotta}" },

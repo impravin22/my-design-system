@@ -58,6 +58,7 @@ const tailwindVars: Record<string, string> = {
   "button.secondary.background": "--color-button-secondary",
   "button.secondary.foreground": "--color-button-secondary-foreground",
   "button.secondary.hover": "--color-button-secondary-hover",
+  "button.secondary.border": "--color-button-secondary-border",
   "button.destructive.background": "--color-button-destructive",
   "button.destructive.foreground": "--color-button-destructive-foreground",
   "button.destructive.hover": "--color-button-destructive-hover",
