@@ -119,7 +119,7 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": "var(--font-sans-loaded, ui-sans-serif), ui-sans-serif, system-ui, sans-serif"
+        "$value": "var(--font-hanken-grotesk, \"Hanken Grotesk\"), ui-sans-serif, system-ui, sans-serif"
       },
       "mono": {
         "$value": "ui-monospace, SFMono-Regular, Menlo, monospace"

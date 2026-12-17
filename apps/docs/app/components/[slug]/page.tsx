@@ -1,6 +1,7 @@
 import { ComponentNav } from "@/components/component-nav";
 import { ComponentPreview } from "@/components/previews";
 import { PropsTable } from "@/components/props-table";
+import { shareImage } from "@/lib/share-image";
 import { pageUrl } from "@/lib/site";
 import { componentApi } from "@impravin22/ui/api";
 import type { Metadata } from "next";
@@ -20,9 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: component.name,
     description: component.description,
     alternates: { canonical: pageUrl(`/components/${component.slug}`) },
+    // A page's openGraph replaces the layout's, so the share image is named again.
     openGraph: {
       title: component.name,
       description: component.description,
+      images: [shareImage],
     },
   };
 }

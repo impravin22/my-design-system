@@ -25,9 +25,9 @@
     "success": { "$value": "{color.green.700}" },
     "success-foreground": { "$value": "{color.absolute.white}" },
     "warning": { "$value": "{color.amber.700}" },
-    "warning-foreground": { "$value": "{color.neutral.950}" },
+    "warning-foreground": { "$value": "{color.absolute.white}" },
     "border": { "$value": "{color.neutral.200}" },
-    "input": { "$value": "{color.neutral.300}" },
+    "input": { "$value": "{color.neutral.500}" },
     "ring": { "$value": "{color.blue.600}" },
     "overlay": { "$value": "#0e0e1280" }
   },
