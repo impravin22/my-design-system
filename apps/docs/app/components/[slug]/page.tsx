@@ -41,11 +41,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         <ComponentNav current={component.slug} />
       </aside>
       <article className="min-w-0">
-        <p className="font-mono text-xs text-muted-foreground">@impravin22/ui</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">{component.name}</h1>
+        <h1 className="text-4xl font-semibold tracking-tight">{component.name}</h1>
         <p className="mt-4 max-w-2xl text-muted-foreground">{component.description}</p>
         <section className="mt-8" aria-labelledby="preview-heading">
-          <h2 id="preview-heading" className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+          <h2 id="preview-heading" className="text-lg font-semibold">
             Preview
           </h2>
           <div className="mt-3 min-w-0 max-w-full rounded-xl border border-border bg-background p-4 sm:p-6">
@@ -53,7 +52,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           </div>
         </section>
         <section className="mt-10" aria-labelledby="props-heading">
-          <h2 id="props-heading" className="text-sm font-medium tracking-wide text-muted-foreground uppercase">
+          <h2 id="props-heading" className="text-lg font-semibold">
             Props
           </h2>
           <div className="mt-3">
