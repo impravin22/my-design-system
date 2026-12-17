@@ -43,6 +43,8 @@ const required = [
   "@theme inline",
   "--color-button-primary: var(--ds-button-primary-background);",
   "--ds-dialog-max-height:",
+  "--ds-radius-button:",
+  "--font-weight-medium: var(--ds-font-weight-medium);",
 ];
 
 for (const snippet of required) {

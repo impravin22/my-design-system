@@ -24,6 +24,20 @@ afterEach(() => {
 });
 
 describe("Button", () => {
+  it("takes its radius from the theme and lets className replace it", () => {
+    render(
+      <>
+        <Button>Themed</Button>
+        <Button className="rounded-none">Square</Button>
+      </>,
+    );
+    const themed = screen.getByRole("button", { name: "Themed" });
+    const square = screen.getByRole("button", { name: "Square" });
+    expect(themed.className).toContain("rounded-[var(--ds-button-radius,0.625rem)]");
+    expect(square.className).toContain("rounded-none");
+    expect(square.className).not.toContain("--ds-button-radius");
+  });
+
   it("defaults to type=button and does not submit a parent form", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());

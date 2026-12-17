@@ -29,13 +29,13 @@ export default function HomePage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/components"
-          className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-medium text-primary-foreground"
+          className="inline-flex h-11 items-center rounded-[var(--ds-button-radius,0.625rem)] bg-primary px-5 text-sm font-medium text-primary-foreground"
         >
           Browse components
         </Link>
         <a
           href={githubUrl}
-          className="inline-flex h-11 items-center rounded-md border border-border px-5 text-sm font-medium"
+          className="inline-flex h-11 items-center rounded-[var(--ds-button-radius,0.625rem)] border border-border px-5 text-sm font-medium"
         >
           View on GitHub
         </a>
