@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@impravin22/tokens/theme.css";
+
+@source "../";
+@source "../../../packages/ui/src";
+
+html {
+  background: var(--ds-color-background);
+  color: var(--ds-color-foreground);
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--ds-font-family-sans);
+}
+
+::selection {
+  background: var(--ds-color-primary);
+  color: var(--ds-color-primary-foreground);
+}

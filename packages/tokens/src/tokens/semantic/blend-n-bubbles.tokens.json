@@ -1,0 +1,38 @@
+{
+  "$description": "Blend n Bubbles brand theme. Warm milk-tea, caramel, and amber. Plug-in semantic layer only.",
+  "color": {
+    "$type": "color",
+    "background": { "$value": "{color.milk.50}" },
+    "foreground": { "$value": "{color.milk.950}" },
+    "card": { "$value": "#fffdf9" },
+    "card-foreground": { "$value": "{color.milk.950}" },
+    "popover": { "$value": "#fffdf9" },
+    "popover-foreground": { "$value": "{color.milk.950}" },
+    "primary": { "$value": "{color.boba.500}" },
+    "primary-foreground": { "$value": "{color.milk.50}" },
+    "primary-hover": { "$value": "{color.boba.600}" },
+    "secondary": { "$value": "{color.milk.100}" },
+    "secondary-foreground": { "$value": "{color.milk.900}" },
+    "secondary-hover": { "$value": "{color.milk.200}" },
+    "muted": { "$value": "{color.milk.100}" },
+    "muted-foreground": { "$value": "{color.milk.700}" },
+    "accent": { "$value": "{color.amber.100}" },
+    "accent-foreground": { "$value": "{color.milk.900}" },
+    "accent-hover": { "$value": "{color.amber.200}" },
+    "destructive": { "$value": "#9f2d2d" },
+    "destructive-foreground": { "$value": "{color.milk.50}" },
+    "destructive-hover": { "$value": "#7d2222" },
+    "success": { "$value": "{color.matcha.700}" },
+    "success-foreground": { "$value": "{color.milk.50}" },
+    "warning": { "$value": "{color.amber.700}" },
+    "warning-foreground": { "$value": "{color.milk.50}" },
+    "border": { "$value": "{color.milk.200}" },
+    "input": { "$value": "{color.milk.300}" },
+    "ring": { "$value": "{color.boba.500}" },
+    "overlay": { "$value": "#2a190d80" }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": { "$value": "1px" }
+  }
+}

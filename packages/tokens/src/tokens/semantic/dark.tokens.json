@@ -1,0 +1,38 @@
+{
+  "$description": "Dark theme semantic aliases.",
+  "color": {
+    "$type": "color",
+    "background": { "$value": "{color.neutral.950}" },
+    "foreground": { "$value": "{color.neutral.50}" },
+    "card": { "$value": "{color.neutral.900}" },
+    "card-foreground": { "$value": "{color.neutral.50}" },
+    "popover": { "$value": "{color.neutral.900}" },
+    "popover-foreground": { "$value": "{color.neutral.50}" },
+    "primary": { "$value": "{color.blue.400}" },
+    "primary-foreground": { "$value": "{color.neutral.950}" },
+    "primary-hover": { "$value": "{color.blue.300}" },
+    "secondary": { "$value": "{color.neutral.800}" },
+    "secondary-foreground": { "$value": "{color.neutral.50}" },
+    "secondary-hover": { "$value": "{color.neutral.700}" },
+    "muted": { "$value": "{color.neutral.800}" },
+    "muted-foreground": { "$value": "{color.neutral.400}" },
+    "accent": { "$value": "{color.neutral.800}" },
+    "accent-foreground": { "$value": "{color.neutral.50}" },
+    "accent-hover": { "$value": "{color.neutral.700}" },
+    "destructive": { "$value": "{color.red.500}" },
+    "destructive-foreground": { "$value": "{color.neutral.950}" },
+    "destructive-hover": { "$value": "{color.red.400}" },
+    "success": { "$value": "{color.green.400}" },
+    "success-foreground": { "$value": "{color.neutral.950}" },
+    "warning": { "$value": "{color.amber.400}" },
+    "warning-foreground": { "$value": "{color.neutral.950}" },
+    "border": { "$value": "{color.neutral.800}" },
+    "input": { "$value": "{color.neutral.700}" },
+    "ring": { "$value": "{color.blue.400}" },
+    "overlay": { "$value": "#000000b3" }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": { "$value": "1px" }
+  }
+}

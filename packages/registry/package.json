@@ -1,0 +1,28 @@
+{
+  "name": "@impravin22/registry",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "description": "shadcn-compatible copy-in registry for @impravin22/ui.",
+  "exports": {
+    ".": {
+      "types": "./src/build.ts",
+      "import": "./src/build.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsx src/build.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@impravin22/tokens": "workspace:*",
+    "@impravin22/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3"
+  }
+}

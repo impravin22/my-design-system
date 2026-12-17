@@ -1,0 +1,48 @@
+import { accordionApi } from "./components/accordion.api";
+import { alertDialogApi } from "./components/alert-dialog.api";
+import { badgeApi } from "./components/badge.api";
+import { buttonApi } from "./components/button.api";
+import { cardApi } from "./components/card.api";
+import { checkboxApi } from "./components/checkbox.api";
+import { comboboxApi } from "./components/combobox.api";
+import { dialogApi } from "./components/dialog.api";
+import { dropdownMenuApi } from "./components/dropdown-menu.api";
+import { fieldApi } from "./components/field.api";
+import { inputApi } from "./components/input.api";
+import { popoverApi } from "./components/popover.api";
+import { radioApi } from "./components/radio.api";
+import { selectApi } from "./components/select.api";
+import { sheetApi } from "./components/sheet.api";
+import { switchApi } from "./components/switch.api";
+import { tabsApi } from "./components/tabs.api";
+import { textareaApi } from "./components/textarea.api";
+import { toastApi } from "./components/toast.api";
+import { tooltipApi } from "./components/tooltip.api";
+import type { ComponentDoc } from "./lib/component-doc";
+
+export type { ComponentDoc, PropDoc } from "./lib/component-doc";
+
+export const componentApi = [
+  buttonApi,
+  inputApi,
+  textareaApi,
+  fieldApi,
+  checkboxApi,
+  radioApi,
+  switchApi,
+  selectApi,
+  comboboxApi,
+  dialogApi,
+  alertDialogApi,
+  sheetApi,
+  popoverApi,
+  tooltipApi,
+  dropdownMenuApi,
+  tabsApi,
+  accordionApi,
+  toastApi,
+  cardApi,
+  badgeApi,
+] as const satisfies readonly ComponentDoc[];
+
+export type ComponentSlug = (typeof componentApi)[number]["slug"];
