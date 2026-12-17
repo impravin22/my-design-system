@@ -1,0 +1,54 @@
+{
+  "$description": "Component tokens alias semantic (and, where the value is structural, base) tokens. Components read these names and never raw palette values.",
+  "button": {
+    "radius": { "$value": "{radius.md}", "$type": "dimension" },
+    "border-width": { "$value": "{border.width}", "$type": "dimension" },
+    "font-size": { "$value": "{font.size.sm}", "$type": "dimension" },
+    "primary": {
+      "background": { "$value": "{color.primary}", "$type": "color" },
+      "foreground": { "$value": "{color.primary-foreground}", "$type": "color" },
+      "hover": { "$value": "{color.primary-hover}", "$type": "color" }
+    },
+    "secondary": {
+      "background": { "$value": "{color.secondary}", "$type": "color" },
+      "foreground": { "$value": "{color.secondary-foreground}", "$type": "color" },
+      "hover": { "$value": "{color.secondary-hover}", "$type": "color" }
+    },
+    "destructive": {
+      "background": { "$value": "{color.destructive}", "$type": "color" },
+      "foreground": { "$value": "{color.destructive-foreground}", "$type": "color" },
+      "hover": { "$value": "{color.destructive-hover}", "$type": "color" }
+    }
+  },
+  "input": {
+    "background": { "$value": "{color.background}", "$type": "color" },
+    "foreground": { "$value": "{color.foreground}", "$type": "color" },
+    "border": { "$value": "{color.input}", "$type": "color" },
+    "placeholder": { "$value": "{color.muted-foreground}", "$type": "color" },
+    "radius": { "$value": "{radius.md}", "$type": "dimension" },
+    "border-width": { "$value": "{border.width}", "$type": "dimension" }
+  },
+  "badge": {
+    "radius": { "$value": "{radius.full}", "$type": "dimension" },
+    "font-size": { "$value": "{font.size.xs}", "$type": "dimension" }
+  },
+  "card": {
+    "background": { "$value": "{color.card}", "$type": "color" },
+    "foreground": { "$value": "{color.card-foreground}", "$type": "color" },
+    "border": { "$value": "{color.border}", "$type": "color" },
+    "radius": { "$value": "{radius.lg}", "$type": "dimension" },
+    "shadow": { "$value": "{shadow.md}", "$type": "shadow" }
+  },
+  "dialog": {
+    "background": { "$value": "{color.popover}", "$type": "color" },
+    "foreground": { "$value": "{color.popover-foreground}", "$type": "color" },
+    "border": { "$value": "{color.border}", "$type": "color" },
+    "overlay": { "$value": "{color.overlay}", "$type": "color" },
+    "radius": { "$value": "{radius.lg}", "$type": "dimension" },
+    "max-height": { "$value": "min(85dvh, 40rem)", "$type": "dimension" }
+  },
+  "focus": {
+    "ring": { "$value": "{color.ring}", "$type": "color" },
+    "width": { "$value": "2px", "$type": "dimension" }
+  }
+}

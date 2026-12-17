@@ -1,0 +1,38 @@
+{
+  "$description": "High-contrast theme. Foreground and borders stay at the extremes of the ramp.",
+  "color": {
+    "$type": "color",
+    "background": { "$value": "{color.absolute.black}" },
+    "foreground": { "$value": "{color.absolute.white}" },
+    "card": { "$value": "{color.absolute.black}" },
+    "card-foreground": { "$value": "{color.absolute.white}" },
+    "popover": { "$value": "{color.absolute.black}" },
+    "popover-foreground": { "$value": "{color.absolute.white}" },
+    "primary": { "$value": "{color.absolute.yellow}" },
+    "primary-foreground": { "$value": "{color.absolute.black}" },
+    "primary-hover": { "$value": "#fff3a3" },
+    "secondary": { "$value": "{color.absolute.black}" },
+    "secondary-foreground": { "$value": "{color.absolute.white}" },
+    "secondary-hover": { "$value": "#1a1a1a" },
+    "muted": { "$value": "#1a1a1a" },
+    "muted-foreground": { "$value": "{color.absolute.white}" },
+    "accent": { "$value": "{color.absolute.black}" },
+    "accent-foreground": { "$value": "{color.absolute.yellow}" },
+    "accent-hover": { "$value": "#1a1a1a" },
+    "destructive": { "$value": "#ff6b6b" },
+    "destructive-foreground": { "$value": "{color.absolute.black}" },
+    "destructive-hover": { "$value": "#ff9b9b" },
+    "success": { "$value": "#7dffa3" },
+    "success-foreground": { "$value": "{color.absolute.black}" },
+    "warning": { "$value": "{color.absolute.yellow}" },
+    "warning-foreground": { "$value": "{color.absolute.black}" },
+    "border": { "$value": "{color.absolute.white}" },
+    "input": { "$value": "{color.absolute.white}" },
+    "ring": { "$value": "{color.absolute.yellow}" },
+    "overlay": { "$value": "#000000e6" }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": { "$value": "2px" }
+  }
+}
