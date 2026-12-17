@@ -1,12 +1,12 @@
 import { componentApi } from "@impravin22/ui/api";
-import { githubUrl, getSiteUrl } from "@/lib/site";
+import { githubUrl, getSiteUrl, pageUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Overview",
   description: "Tokens, themes, and accessible components for product interfaces.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: pageUrl("/") },
 };
 
 const swatches = [
