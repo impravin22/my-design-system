@@ -71,7 +71,7 @@ export function AccordionTrigger({ className, children, ...props }: ComponentPro
         type="button"
         aria-controls={props["aria-controls"] ?? panelId ?? undefined}
         className={cn(
-          "group flex flex-1 items-center justify-between gap-3 py-3 text-left text-sm font-medium outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "group flex flex-1 items-center justify-between gap-3 py-3 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
           className,
         )}
       >

@@ -27,7 +27,7 @@ export function Switch({ className, label, children, id, ...props }: SwitchProps
     <SwitchPrimitive.Root
       data-slot="switch"
       className={cn(
-        "inline-flex h-6 w-10 shrink-0 items-center rounded-full border-solid border-input-border bg-muted p-0.5 outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-checked:bg-button-primary data-disabled:opacity-50",
+        "inline-flex h-6 w-10 shrink-0 items-center rounded-full border-solid border-input-border bg-muted p-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:border-button-primary data-checked:bg-button-primary data-disabled:opacity-50",
         className,
       )}
       style={{ borderWidth: "var(--ds-input-border-width, 1px)" }}

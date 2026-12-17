@@ -1,6 +1,8 @@
 "use client";
 
 export { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "./components/accordion";
+export { Alert, AlertDescription, AlertTitle } from "./components/alert";
+export type { AlertProps } from "./components/alert";
 export {
   AlertDialog,
   AlertDialogBody,
@@ -60,6 +62,8 @@ export {
 } from "./components/sheet";
 export { Switch } from "./components/switch";
 export type { SwitchProps } from "./components/switch";
+export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./components/table";
+export type { TableProps } from "./components/table";
 export { Tab, TabPanel, Tabs, TabsList } from "./components/tabs";
 export { Textarea } from "./components/textarea";
 export type { TextareaProps } from "./components/textarea";

@@ -1,6 +1,6 @@
 # My Design System
 
-A public design system monorepo: three-layer W3C design tokens, twenty accessible React components, a shadcn-compatible registry, and a documentation site.
+A public design system monorepo: three-layer W3C design tokens, accessible React components, a shadcn-compatible registry, and a documentation site.
 
 Repository: [github.com/impravin22/my-design-system](https://github.com/impravin22/my-design-system)
 

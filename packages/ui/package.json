@@ -115,6 +115,16 @@
       "types": "./src/components/badge.tsx",
       "import": "./src/components/badge.tsx",
       "default": "./src/components/badge.tsx"
+    },
+    "./alert": {
+      "types": "./src/components/alert.tsx",
+      "import": "./src/components/alert.tsx",
+      "default": "./src/components/alert.tsx"
+    },
+    "./table": {
+      "types": "./src/components/table.tsx",
+      "import": "./src/components/table.tsx",
+      "default": "./src/components/table.tsx"
     }
   },
   "peerDependencies": {

@@ -23,7 +23,7 @@ export default function HomePage() {
         A design system that changes brand without changing components.
       </h1>
       <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-        Three token layers compile into CSS variables and Tailwind theme mappings. Twenty components read those
+        Three token layers compile into CSS variables and Tailwind theme mappings. The components read those
         variables, so Light, Dark, High contrast, and the Blend N Bubbles brand all restyle the same code.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
@@ -50,7 +50,7 @@ export default function HomePage() {
       </ul>
       <section className="mt-16 grid gap-6 md:grid-cols-3">
         <article className="rounded-xl border border-border bg-card p-5 text-card-foreground">
-          <h2 className="text-lg font-semibold">20 components</h2>
+          <h2 className="text-lg font-semibold">{componentApi.length} components</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Buttons, fields, overlays, and navigation, each with a live preview and a props table generated from the
             component source.
