@@ -1,5 +1,6 @@
 import { githubUrl } from "@/lib/site";
 import Link from "next/link";
+import { SystemMark } from "./system-mark";
 import { ThemeSwitcher } from "./theme-switcher";
 
 export function SiteHeader() {
@@ -8,9 +9,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-            <span className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
-              Bn
-            </span>
+            <SystemMark className="size-6 text-primary" />
             My Design System
           </Link>
           <nav className="flex items-center gap-4 text-sm text-muted-foreground">

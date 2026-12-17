@@ -1,50 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { baseOverrides, compileTokens, requireResolved, type RawToken, type ResolvedTheme } from "./compile";
+import { AA_NON_TEXT, AA_TEXT, contrast } from "./contrast";
 import type { ThemeDefinition } from "./themes";
 
 const BRAND = "blend-n-bubbles";
-const AA_TEXT = 4.5;
-const AA_NON_TEXT = 3;
-
-function channel(value: number): number {
-  const scaled = value / 255;
-  return scaled <= 0.03928 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
-}
-
-function luminance(hex: string): number {
-  const match = /^#([0-9a-f]{6})$/i.exec(hex);
-  const digits = match?.[1];
-  if (!digits) throw new Error(`Expected an opaque #rrggbb colour, got ${hex}.`);
-  const part = (offset: number): number => channel(parseInt(digits.slice(offset, offset + 2), 16));
-  return 0.2126 * part(0) + 0.7152 * part(2) + 0.0722 * part(4);
-}
-
-/** WCAG 2.1 contrast ratio between two opaque colours. */
-function contrast(first: string, second: string): number {
-  const firstLuminance = luminance(first);
-  const secondLuminance = luminance(second);
-  const light = Math.max(firstLuminance, secondLuminance);
-  const dark = Math.min(firstLuminance, secondLuminance);
-  return (light + 0.05) / (dark + 0.05);
-}
-
-describe("contrast", () => {
-  it("matches the WCAG reference values", () => {
-    expect(contrast("#ffffff", "#000000")).toBeCloseTo(21, 5);
-    expect(contrast("#333333", "#333333")).toBe(1);
-    expect(contrast("#767676", "#ffffff")).toBeCloseTo(4.54, 2);
-  });
-
-  it("is symmetric", () => {
-    expect(contrast("#003333", "#f9f6f0")).toBe(contrast("#f9f6f0", "#003333"));
-  });
-
-  it("rejects colours it cannot measure", () => {
-    expect(() => contrast("#00272780", "#ffffff")).toThrow("opaque");
-    expect(() => contrast("teal", "#ffffff")).toThrow("opaque");
-  });
-});
-
 describe("Blend N Bubbles theme", () => {
   let themes: ResolvedTheme[];
   let base: Map<string, string>;
@@ -128,45 +87,6 @@ describe("Blend N Bubbles theme", () => {
   it("offers warning as a fill only, because True Ochre is too light for text", () => {
     expect(contrast(brand("color.warning"), brand("color.background"))).toBeLessThan(AA_NON_TEXT);
     expect(contrast(brand("color.warning-foreground"), brand("color.warning"))).toBeGreaterThanOrEqual(AA_TEXT);
-  });
-
-  it.each([
-    ["color.foreground", "color.background"],
-    ["color.card-foreground", "color.card"],
-    ["color.popover-foreground", "color.popover"],
-    ["color.primary-foreground", "color.primary"],
-    ["color.primary-foreground", "color.primary-hover"],
-    ["color.secondary-foreground", "color.secondary"],
-    ["color.secondary-foreground", "color.secondary-hover"],
-    ["color.muted-foreground", "color.muted"],
-    ["color.muted-foreground", "color.background"],
-    ["color.muted-foreground", "color.card"],
-    ["color.accent-foreground", "color.accent"],
-    ["color.accent-foreground", "color.accent-hover"],
-    ["color.destructive-foreground", "color.destructive"],
-    ["color.destructive-foreground", "color.destructive-hover"],
-    ["color.success-foreground", "color.success"],
-    ["color.warning-foreground", "color.warning"],
-    ["color.primary", "color.background"],
-    ["color.primary", "color.card"],
-    ["color.primary", "color.popover"],
-    ["color.primary", "color.muted"],
-    ["color.foreground", "color.muted"],
-    ["color.muted-foreground", "color.popover"],
-    ["color.destructive", "color.background"],
-    ["color.destructive", "color.card"],
-    ["color.destructive", "color.popover"],
-  ])("%s on %s meets WCAG AA for text", (text, surface) => {
-    expect(contrast(brand(text), brand(surface))).toBeGreaterThanOrEqual(AA_TEXT);
-  });
-
-  it.each([
-    ["color.input", "color.background"],
-    ["color.ring", "color.background"],
-    ["color.ring", "color.card"],
-    ["color.input", "color.muted"],
-  ])("%s against %s meets WCAG AA for controls", (control, surface) => {
-    expect(contrast(brand(control), brand(surface))).toBeGreaterThanOrEqual(AA_NON_TEXT);
   });
 });
 

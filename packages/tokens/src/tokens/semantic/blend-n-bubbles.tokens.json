@@ -1,5 +1,5 @@
 {
-  "$description": "Blend N Bubbles brand theme: the palette of the 2026 identity, with the roles, typeface, weights and corner radii of the public site's light theme. The site has no success or warning state, so those use the identity's own Midnight Meadow and True Ochre, and destructive-hover is the shared red.900. Warning is a fill only: True Ochre is too light for text or borders, so pair it with warning-foreground. Every text pair meets WCAG AA (see src/brand.test.ts).",
+  "$description": "Blend N Bubbles brand theme: the palette of the 2026 identity, with the roles, typeface, weights and corner radii of the public site's light theme. The site has no success or warning state, so those use the identity's own Midnight Meadow and True Ochre, and destructive-hover is the shared red.900. Warning is a fill only: True Ochre is too light for text or borders, so pair it with warning-foreground. Every text pair meets WCAG AA (see src/contrast.test.ts).",
   "color": {
     "$type": "color",
     "background": { "$value": "{color.bnb.paper}" },

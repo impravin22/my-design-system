@@ -27,7 +27,7 @@
     "warning": { "$value": "{color.amber.400}" },
     "warning-foreground": { "$value": "{color.neutral.950}" },
     "border": { "$value": "{color.neutral.800}" },
-    "input": { "$value": "{color.neutral.700}" },
+    "input": { "$value": "{color.neutral.400}" },
     "ring": { "$value": "{color.blue.400}" },
     "overlay": { "$value": "#000000b3" }
   },
