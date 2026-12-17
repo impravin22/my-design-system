@@ -1,9 +1,12 @@
 import { ComponentNav } from "@/components/component-nav";
 import { ComponentPreview } from "@/components/previews";
 import { PropsTable } from "@/components/props-table";
+import { pageUrl } from "@/lib/site";
 import { componentApi } from "@impravin22/ui/api";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return componentApi.map((component) => ({ slug: component.slug }));
@@ -16,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: component.name,
     description: component.description,
-    alternates: { canonical: `/components/${component.slug}` },
+    alternates: { canonical: pageUrl(`/components/${component.slug}`) },
     openGraph: {
       title: component.name,
       description: component.description,

@@ -1,3 +1,4 @@
+import { pageUrl } from "@/lib/site";
 import { componentApi } from "@impravin22/ui/api";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Components",
   description: "Live previews and props for every v1 component.",
-  alternates: { canonical: "/components" },
+  alternates: { canonical: pageUrl("/components") },
 };
 
 export default function ComponentsPage() {

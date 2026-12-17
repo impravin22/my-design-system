@@ -1,8 +1,8 @@
 /**
  * The one public origin for the docs site and the shadcn registry.
  *
- * Imported by the registry build and by apps/docs, including apps/docs/next.config.ts, so it must
- * stay free of dependencies and path aliases.
+ * Imported by the registry build and by apps/docs/lib/site.ts, so it must stay free of
+ * dependencies and path aliases. The docs base path is set separately by NEXT_PUBLIC_BASE_PATH.
  */
 
 export const DEFAULT_SITE_URL = "https://impravin22.github.io/my-design-system";
@@ -90,12 +90,4 @@ export function resolveSiteUrl(env: Env = process.env): string {
     );
   }
   return first?.url ?? DEFAULT_SITE_URL;
-}
-
-/**
- * Path prefix the site is served under: "/my-design-system" for the GitHub Pages address, "" for
- * a site at a domain root, which is what Next.js expects for no base path.
- */
-export function resolveBasePath(env: Env = process.env): string {
-  return new URL(resolveSiteUrl(env)).pathname.replace(/\/+$/, "");
 }

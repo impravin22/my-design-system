@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node ../../scripts/copy-registry-to-docs.mjs",
-    "build": "next build",
+    "build": "next build && node ../../scripts/write-docs-nojekyll.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint ."
   },

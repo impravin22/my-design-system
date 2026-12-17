@@ -1,11 +1,16 @@
 import type { NextConfig } from "next";
-import { getBasePath } from "./lib/site";
+import { basePathFromEnv } from "./lib/base-path";
+
+const basePath = basePathFromEnv();
 
 const nextConfig: NextConfig = {
-  // Static HTML export for GitHub Pages. The base path follows the site URL (REGISTRY_URL or
-  // NEXT_PUBLIC_SITE_URL), so a move to a domain root only needs a new URL.
   output: "export",
-  basePath: getBasePath(),
+  images: { unoptimized: true },
+  // Same prefix for routes and `/_next` assets. Empty keeps local dev at `/`.
+  basePath,
+  assetPrefix: basePath,
+  // `route/index.html` so GitHub Pages serves `/route/` without a rewrite.
+  trailingSlash: true,
   transpilePackages: ["@impravin22/ui", "@impravin22/tokens", "@impravin22/registry"],
   poweredByHeader: false,
 };

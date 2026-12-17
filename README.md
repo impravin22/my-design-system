@@ -4,7 +4,7 @@ A public design system monorepo: three-layer W3C design tokens, twenty accessibl
 
 Repository: [github.com/impravin22/my-design-system](https://github.com/impravin22/my-design-system)
 
-Documentation and registry: [impravin22.github.io/my-design-system](https://impravin22.github.io/my-design-system), hosted on GitHub Pages.
+Documentation and registry: [impravin22.github.io/my-design-system](https://impravin22.github.io/my-design-system/)
 
 ## Stack
 
@@ -44,11 +44,13 @@ pnpm build
 pnpm dev
 ```
 
-`pnpm build` compiles tokens, writes the registry, and exports the docs site as static files to `apps/docs/out`. The docs are served under the site URL's path, so `pnpm dev` opens at `http://localhost:3000/my-design-system`. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
+`pnpm build` compiles tokens, writes the registry, and exports the docs site as static files to `apps/docs/out`. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
 
 ## Registry
 
-`REGISTRY_URL` or `NEXT_PUBLIC_SITE_URL` sets the public origin written into registry JSON, `llms.txt` and the docs. If both are set they must match. The default is `https://impravin22.github.io/my-design-system`. The docs base path follows the URL's path, so a site at a domain root needs no base path. The URL must be public https, with no query, fragment or credentials (`packages/registry/src/site-url.ts`). A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry, `llms.txt` or the export, or if they disagree on the origin.
+`REGISTRY_URL` or `NEXT_PUBLIC_SITE_URL` sets the public site URL written into registry JSON, `llms.txt` and the docs. If both are set they must match. The default is `https://impravin22.github.io/my-design-system`. The URL must be public https, with no query, fragment or credentials (`packages/registry/src/site-url.ts`), so a loopback host fails the build. CI fails if `localhost` or `127.0.0.1` appears in the built registry, `llms.txt` or the export, or if they disagree on the origin.
+
+`NEXT_PUBLIC_BASE_PATH` sets the Next.js `basePath` and `assetPrefix`. An empty value serves local dev at `/`. The GitHub Pages workflow sets `/my-design-system`.
 
 ```json
 {
@@ -62,9 +64,9 @@ pnpm dev
 npx shadcn@latest add https://impravin22.github.io/my-design-system/r/button.json
 ```
 
-## Deploy
+## GitHub Pages
 
-Every push to `main` runs `.github/workflows/pages.yml`. It runs the same typecheck, lint, tests and guard as CI, then publishes `apps/docs/out` to GitHub Pages. It only ever publishes `main`. The repository's Pages source must be set to GitHub Actions.
+The docs app is a static export. Pushes to `main` run `.github/workflows/pages.yml`, which runs the same typecheck, lint, tests and guard as CI, builds the workspace, registry, and `apps/docs/out`, then deploys that directory to [https://impravin22.github.io/my-design-system/](https://impravin22.github.io/my-design-system/). It only ever publishes `main`. In the repository settings, set Pages → Build and deployment → Source to GitHub Actions.
 
 ## Components
 

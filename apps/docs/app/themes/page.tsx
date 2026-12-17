@@ -1,11 +1,12 @@
 import { ThemeApply } from "@/components/theme-card";
+import { pageUrl } from "@/lib/site";
 import { themes } from "@impravin22/tokens";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Themes",
   description: "Light, Dark, High contrast, and the Blend N Bubbles brand theme.",
-  alternates: { canonical: "/themes" },
+  alternates: { canonical: pageUrl("/themes") },
 };
 
 export default function ThemesPage() {

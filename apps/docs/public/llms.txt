@@ -8,8 +8,8 @@ Site: https://impravin22.github.io/my-design-system
 ## Docs
 
 - [Overview](https://impravin22.github.io/my-design-system/): tokens, themes, and installation
-- [Themes](https://impravin22.github.io/my-design-system/themes): Light, Dark, High contrast, and the Blend N Bubbles brand
-- [Components](https://impravin22.github.io/my-design-system/components): live previews and props
+- [Themes](https://impravin22.github.io/my-design-system/themes/): Light, Dark, High contrast, and the Blend N Bubbles brand
+- [Components](https://impravin22.github.io/my-design-system/components/): live previews and props
 
 ## Registry
 
@@ -17,23 +17,23 @@ Site: https://impravin22.github.io/my-design-system
 
 ## Components
 
-- [Button](https://impravin22.github.io/my-design-system/components/button): Action button that defaults to type="button", and exposes a loading state that sets aria-busy and blocks interaction on native and composed elements.
-- [Input](https://impravin22.github.io/my-design-system/components/input): Single-line text field. Inside Field, it receives the label id and only the description or error ids that are rendered.
-- [Textarea](https://impravin22.github.io/my-design-system/components/textarea): Multi-line text field with the same Field labelling rules as Input.
-- [Field](https://impravin22.github.io/my-design-system/components/field): Label, description, and error for a single control. aria-describedby only includes description and error ids that are actually rendered.
-- [Checkbox](https://impravin22.github.io/my-design-system/components/checkbox): Binary choice with an optional indeterminate state.
-- [Radio](https://impravin22.github.io/my-design-system/components/radio): Single choice from a RadioGroup. The group carries description and error references from Field.
-- [Switch](https://impravin22.github.io/my-design-system/components/switch): On/off control for an immediate setting.
-- [Select](https://impravin22.github.io/my-design-system/components/select): Chooses one value from a list. The loading prop sets aria-busy on the trigger and disables it so the control cannot be opened early.
-- [Combobox](https://impravin22.github.io/my-design-system/components/combobox): Filterable list. The input keeps its accessible name and Field description wiring.
-- [Dialog](https://impravin22.github.io/my-design-system/components/dialog): Modal dialog. The popup is capped with max-height and Dialog.Body scrolls, so tall content stays on screen.
-- [AlertDialog](https://impravin22.github.io/my-design-system/components/alert-dialog): Confirmation dialog that keeps a scrolling body inside a viewport-capped popup.
-- [Sheet](https://impravin22.github.io/my-design-system/components/sheet): Edge panel. It fills the viewport height and scrolls inside the body instead of growing off screen.
-- [Popover](https://impravin22.github.io/my-design-system/components/popover): Floating panel anchored to a trigger.
-- [Tooltip](https://impravin22.github.io/my-design-system/components/tooltip): Short label for an icon or truncated control. Wrap a group in TooltipProvider.
-- [DropdownMenu](https://impravin22.github.io/my-design-system/components/dropdown-menu): Menu of actions anchored to a button.
-- [Tabs](https://impravin22.github.io/my-design-system/components/tabs): Switches between panels. The tab list scrolls horizontally instead of overflowing on a narrow viewport.
-- [Accordion](https://impravin22.github.io/my-design-system/components/accordion): Stacked disclosures. Arrow keys, Home, and End move between headers. Multiple and disabled items are supported.
-- [Toast](https://impravin22.github.io/my-design-system/components/toast): Transient status message. Mount ToastProvider and Toaster, then call useToast().toast().
-- [Card](https://impravin22.github.io/my-design-system/components/card): Surface for a heading, body, and optional footer. Colors follow the card component tokens.
-- [Badge](https://impravin22.github.io/my-design-system/components/badge): Compact status label.
+- [Button](https://impravin22.github.io/my-design-system/components/button/): Action button that defaults to type="button", and exposes a loading state that sets aria-busy and blocks interaction on native and composed elements.
+- [Input](https://impravin22.github.io/my-design-system/components/input/): Single-line text field. Inside Field, it receives the label id and only the description or error ids that are rendered.
+- [Textarea](https://impravin22.github.io/my-design-system/components/textarea/): Multi-line text field with the same Field labelling rules as Input.
+- [Field](https://impravin22.github.io/my-design-system/components/field/): Label, description, and error for a single control. aria-describedby only includes description and error ids that are actually rendered.
+- [Checkbox](https://impravin22.github.io/my-design-system/components/checkbox/): Binary choice with an optional indeterminate state.
+- [Radio](https://impravin22.github.io/my-design-system/components/radio/): Single choice from a RadioGroup. The group carries description and error references from Field.
+- [Switch](https://impravin22.github.io/my-design-system/components/switch/): On/off control for an immediate setting.
+- [Select](https://impravin22.github.io/my-design-system/components/select/): Chooses one value from a list. The loading prop sets aria-busy on the trigger and disables it so the control cannot be opened early.
+- [Combobox](https://impravin22.github.io/my-design-system/components/combobox/): Filterable list. The input keeps its accessible name and Field description wiring.
+- [Dialog](https://impravin22.github.io/my-design-system/components/dialog/): Modal dialog. The popup is capped with max-height and Dialog.Body scrolls, so tall content stays on screen.
+- [AlertDialog](https://impravin22.github.io/my-design-system/components/alert-dialog/): Confirmation dialog that keeps a scrolling body inside a viewport-capped popup.
+- [Sheet](https://impravin22.github.io/my-design-system/components/sheet/): Edge panel. It fills the viewport height and scrolls inside the body instead of growing off screen.
+- [Popover](https://impravin22.github.io/my-design-system/components/popover/): Floating panel anchored to a trigger.
+- [Tooltip](https://impravin22.github.io/my-design-system/components/tooltip/): Short label for an icon or truncated control. Wrap a group in TooltipProvider.
+- [DropdownMenu](https://impravin22.github.io/my-design-system/components/dropdown-menu/): Menu of actions anchored to a button.
+- [Tabs](https://impravin22.github.io/my-design-system/components/tabs/): Switches between panels. The tab list scrolls horizontally instead of overflowing on a narrow viewport.
+- [Accordion](https://impravin22.github.io/my-design-system/components/accordion/): Stacked disclosures. Arrow keys, Home, and End move between headers. Multiple and disabled items are supported.
+- [Toast](https://impravin22.github.io/my-design-system/components/toast/): Transient status message. Mount ToastProvider and Toaster, then call useToast().toast().
+- [Card](https://impravin22.github.io/my-design-system/components/card/): Surface for a heading, body, and optional footer. Colors follow the card component tokens.
+- [Badge](https://impravin22.github.io/my-design-system/components/badge/): Compact status label.

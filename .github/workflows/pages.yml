@@ -1,4 +1,4 @@
-name: Pages
+name: Deploy docs to GitHub Pages
 
 on:
   push:
@@ -14,11 +14,18 @@ concurrency:
 
 jobs:
   build:
-    name: Check and build docs and registry
+    name: Check and build static docs export
     # Only main is published, also when the workflow is started by hand.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      pages: read
+    env:
+      NEXT_PUBLIC_BASE_PATH: /my-design-system
+      NEXT_PUBLIC_SITE_URL: https://impravin22.github.io/my-design-system
+      REGISTRY_URL: https://impravin22.github.io/my-design-system
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -36,6 +43,9 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
       - name: Install
         run: pnpm install --frozen-lockfile
 
@@ -49,9 +59,7 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # The site and registry origin default to https://impravin22.github.io/my-design-system,
-      # and the docs base path follows it (packages/registry/src/site-url.ts).
-      - name: Build tokens, registry, and static docs
+      - name: Build workspace, registry, and static docs export
         run: pnpm build
 
       - name: Check tokens
@@ -59,6 +67,18 @@ jobs:
 
       - name: Guard registry, llms.txt, and the export
         run: pnpm guard
+
+      - name: Confirm Pages export
+        run: |
+          test -f apps/docs/out/.nojekyll
+          test -d apps/docs/out/_next
+          test -f apps/docs/out/index.html
+          test -f apps/docs/out/llms.txt
+          test -f apps/docs/out/robots.txt
+          test -f apps/docs/out/sitemap.xml
+          test -f apps/docs/out/favicon.ico
+          test -f apps/docs/out/r/index.json
+          test -f apps/docs/out/r/button.json
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -78,6 +98,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

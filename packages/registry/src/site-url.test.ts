@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SITE_URL, normaliseSiteUrl, resolveBasePath, resolveSiteUrl } from "./site-url";
+import { DEFAULT_SITE_URL, normaliseSiteUrl, resolveSiteUrl } from "./site-url";
 
 describe("resolveSiteUrl", () => {
   it("defaults to the GitHub Pages address when neither variable is set", () => {
@@ -121,36 +121,5 @@ describe("normaliseSiteUrl", () => {
 
   it("names the variable in its errors", () => {
     expect(() => normaliseSiteUrl("http://x.example.com", "REGISTRY_URL")).toThrow(/^REGISTRY_URL must be/);
-  });
-});
-
-describe("resolveBasePath", () => {
-  it("is the repository path for the default GitHub Pages address", () => {
-    expect(resolveBasePath({})).toBe("/my-design-system");
-  });
-
-  it("is empty for a site at a domain root", () => {
-    expect(resolveBasePath({ NEXT_PUBLIC_SITE_URL: "https://docs.example.com/" })).toBe("");
-  });
-
-  it("keeps nested paths without a trailing slash", () => {
-    expect(resolveBasePath({ REGISTRY_URL: "https://example.com/a/b/" })).toBe("/a/b");
-  });
-
-  it.each([
-    {},
-    { REGISTRY_URL: "https://docs.example.com/" },
-    { NEXT_PUBLIC_SITE_URL: "https://Example.com:443/x/y//" },
-  ])("always matches the Next.js basePath shape for %j", (env) => {
-    expect(resolveBasePath(env)).toMatch(/^(\/[A-Za-z0-9._~-]+)*$/);
-  });
-
-  it("agrees with the site URL's path", () => {
-    const env = { REGISTRY_URL: "https://docs.example.com/design/" };
-    expect(resolveSiteUrl(env)).toBe(`https://docs.example.com${resolveBasePath(env)}`);
-  });
-
-  it("throws the same error as the site URL for an invalid value", () => {
-    expect(() => resolveBasePath({ NEXT_PUBLIC_SITE_URL: "https://localhost" })).toThrow("must be a public origin");
   });
 });
