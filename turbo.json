@@ -1,10 +1,10 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["REGISTRY_URL", "NEXT_PUBLIC_SITE_URL"],
+  "globalEnv": ["REGISTRY_URL", "NEXT_PUBLIC_SITE_URL", "NEXT_PUBLIC_BASE_PATH"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", "public/r/**", "public/llms.txt", ".next/**"]
+      "outputs": ["dist/**", "public/r/**", "public/llms.txt", ".next/**", "out/**", "out/.nojekyll"]
     },
     "typecheck": {
       "dependsOn": ["^build"]

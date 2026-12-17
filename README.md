@@ -4,7 +4,7 @@ A public design system monorepo: three-layer W3C design tokens, twenty accessibl
 
 Repository: [github.com/impravin22/my-design-system](https://github.com/impravin22/my-design-system)
 
-Documentation and registry origin: [my-design-system.impravin22.dev](https://my-design-system.impravin22.dev)
+Documentation and registry: [impravin22.github.io/my-design-system](https://impravin22.github.io/my-design-system/)
 
 ## Stack
 
@@ -48,19 +48,25 @@ pnpm dev
 
 ## Registry
 
-`REGISTRY_URL` (and `NEXT_PUBLIC_SITE_URL`) set the public origin written into registry JSON and `llms.txt`. Both default to `https://my-design-system.impravin22.dev`. A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry or `llms.txt`.
+`REGISTRY_URL` (and `NEXT_PUBLIC_SITE_URL`) set the public site URL written into registry JSON and `llms.txt`. Both default to `https://impravin22.github.io/my-design-system`. Override either one to point a build at a different host. A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry or `llms.txt`.
+
+`NEXT_PUBLIC_BASE_PATH` sets the Next.js `basePath` and `assetPrefix`. An empty value serves local dev at `/`. The GitHub Pages workflow sets `/my-design-system`.
 
 ```json
 {
   "registries": {
-    "@impravin22": "https://my-design-system.impravin22.dev/r/{name}.json"
+    "@impravin22": "https://impravin22.github.io/my-design-system/r/{name}.json"
   }
 }
 ```
 
 ```bash
-npx shadcn@latest add https://my-design-system.impravin22.dev/r/button.json
+npx shadcn@latest add https://impravin22.github.io/my-design-system/r/button.json
 ```
+
+## GitHub Pages
+
+The docs app is a static export. Pushes to `main` run `.github/workflows/pages.yml`, which builds the workspace, registry, and `apps/docs/out`, then deploys that directory to [https://impravin22.github.io/my-design-system/](https://impravin22.github.io/my-design-system/). In the repository settings, set Pages → Build and deployment → Source to GitHub Actions.
 
 ## Components
 

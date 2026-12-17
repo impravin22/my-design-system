@@ -1,0 +1,80 @@
+name: Deploy docs to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static docs export
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build workspace, registry, and static docs export
+        env:
+          NEXT_PUBLIC_BASE_PATH: /my-design-system
+          NEXT_PUBLIC_SITE_URL: https://impravin22.github.io/my-design-system
+          REGISTRY_URL: https://impravin22.github.io/my-design-system
+        run: pnpm build
+
+      - name: Guard registry and llms.txt
+        run: pnpm guard
+
+      - name: Confirm Pages export
+        run: |
+          test -f apps/docs/out/.nojekyll
+          test -d apps/docs/out/_next
+          test -f apps/docs/out/index.html
+          test -f apps/docs/out/llms.txt
+          test -f apps/docs/out/robots.txt
+          test -f apps/docs/out/sitemap.xml
+          test -f apps/docs/out/favicon.ico
+          test -f apps/docs/out/r/index.json
+          test -f apps/docs/out/r/button.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/docs/out
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

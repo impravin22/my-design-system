@@ -12,7 +12,7 @@ const themeCssPath = path.join(repoRoot, "packages/tokens/dist/theme.css");
 const llmsPath = path.join(repoRoot, "apps/docs/public/llms.txt");
 const registryLlmsPath = path.join(repoRoot, "packages/registry/public/llms.txt");
 
-const DEFAULT_SITE_URL = "https://my-design-system.impravin22.dev";
+const DEFAULT_SITE_URL = "https://impravin22.github.io/my-design-system";
 const GITHUB_URL = "https://github.com/impravin22/my-design-system";
 
 function siteUrl(): string {
@@ -229,8 +229,14 @@ for (const item of items) {
   await writeJson(docsRegistryDir, item.name, payload);
 }
 
+const pageUrl = (pathname: string) => {
+  if (pathname === "/" || pathname === "") return `${origin}/`;
+  const route = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return `${origin}${route.replace(/\/+$/, "")}/`;
+};
+
 const componentLines = componentApi
-  .map((component) => `- [${component.name}](${origin}/components/${component.slug}): ${component.description}`)
+  .map((component) => `- [${component.name}](${pageUrl(`/components/${component.slug}`)}): ${component.description}`)
   .join("\n");
 
 const llms = `# My Design System
@@ -242,9 +248,9 @@ Site: ${origin}
 
 ## Docs
 
-- [Overview](${origin}/): tokens, themes, and installation
-- [Themes](${origin}/themes): Light, Dark, High contrast, and the Blend n Bubbles brand
-- [Components](${origin}/components): live previews and props
+- [Overview](${pageUrl("/")}): tokens, themes, and installation
+- [Themes](${pageUrl("/themes")}): Light, Dark, High contrast, and the Blend n Bubbles brand
+- [Components](${pageUrl("/components")}): live previews and props
 
 ## Registry
 

@@ -1,16 +1,17 @@
-import { getSiteUrl } from "@/lib/site";
+import { pageUrl } from "@/lib/site";
 import { componentApi } from "@impravin22/ui/api";
 import type { MetadataRoute } from "next";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = getSiteUrl();
   const now = new Date();
   return [
-    { url: origin, lastModified: now },
-    { url: `${origin}/themes`, lastModified: now },
-    { url: `${origin}/components`, lastModified: now },
+    { url: pageUrl("/"), lastModified: now },
+    { url: pageUrl("/themes"), lastModified: now },
+    { url: pageUrl("/components"), lastModified: now },
     ...componentApi.map((component) => ({
-      url: `${origin}/components/${component.slug}`,
+      url: pageUrl(`/components/${component.slug}`),
       lastModified: now,
     })),
   ];
