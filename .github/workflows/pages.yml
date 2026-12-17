@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -16,38 +14,58 @@ concurrency:
 
 jobs:
   build:
-    name: Build static docs export
+    name: Check and build static docs export
+    # Only main is published, also when the workflow is started by hand.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      pages: read
+    env:
+      NEXT_PUBLIC_BASE_PATH: /my-design-system
+      NEXT_PUBLIC_SITE_URL: https://impravin22.github.io/my-design-system
+      REGISTRY_URL: https://impravin22.github.io/my-design-system
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           version: 10.33.4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: pnpm
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # The same gates as CI, so a commit that fails them is never published.
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
       - name: Build workspace, registry, and static docs export
-        env:
-          NEXT_PUBLIC_BASE_PATH: /my-design-system
-          NEXT_PUBLIC_SITE_URL: https://impravin22.github.io/my-design-system
-          REGISTRY_URL: https://impravin22.github.io/my-design-system
         run: pnpm build
 
-      - name: Guard registry and llms.txt
+      - name: Check tokens
+        run: pnpm check
+
+      - name: Guard registry, llms.txt, and the export
         run: pnpm guard
 
       - name: Confirm Pages export
@@ -63,18 +81,23 @@ jobs:
           test -f apps/docs/out/r/button.json
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/docs/out
 
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

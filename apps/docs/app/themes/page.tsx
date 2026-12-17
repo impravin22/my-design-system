@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Themes",
-  description: "Light, Dark, High contrast, and the Blend n Bubbles brand theme.",
+  description: "Light, Dark, High contrast, and the Blend N Bubbles brand theme.",
   alternates: { canonical: pageUrl("/themes") },
 };
 

@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath,
   // `route/index.html` so GitHub Pages serves `/route/` without a rewrite.
   trailingSlash: true,
-  transpilePackages: ["@impravin22/ui", "@impravin22/tokens"],
+  transpilePackages: ["@impravin22/ui", "@impravin22/tokens", "@impravin22/registry"],
   poweredByHeader: false,
 };
 

@@ -28,7 +28,7 @@ Documentation and registry: [impravin22.github.io/my-design-system](https://impr
 
 ## Themes
 
-Built-in themes are Light, Dark, and High contrast. Blend n Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
+Built-in themes are Light, Dark, and High contrast. Blend N Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. Its colours are copied from the brand's own site, and `pnpm test` checks them and their WCAG AA contrast. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
 
 ```html
 <html data-theme="blend-n-bubbles">
@@ -44,11 +44,11 @@ pnpm build
 pnpm dev
 ```
 
-`pnpm build` compiles tokens, writes the registry, and builds the docs site. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
+`pnpm build` compiles tokens, writes the registry, and exports the docs site as static files to `apps/docs/out`. `pnpm check` confirms the token output still matches the source. `pnpm test` runs Vitest and axe.
 
 ## Registry
 
-`REGISTRY_URL` (and `NEXT_PUBLIC_SITE_URL`) set the public site URL written into registry JSON and `llms.txt`. Both default to `https://impravin22.github.io/my-design-system`. Override either one to point a build at a different host. A loopback host is rejected at build time, and CI fails if `localhost` or `127.0.0.1` appears in the built registry or `llms.txt`.
+`REGISTRY_URL` or `NEXT_PUBLIC_SITE_URL` sets the public site URL written into registry JSON, `llms.txt` and the docs. If both are set they must match. The default is `https://impravin22.github.io/my-design-system`. The URL must be public https, with no query, fragment or credentials (`packages/registry/src/site-url.ts`), so a loopback host fails the build. CI fails if `localhost` or `127.0.0.1` appears in the built registry, `llms.txt` or the export, or if they disagree on the origin.
 
 `NEXT_PUBLIC_BASE_PATH` sets the Next.js `basePath` and `assetPrefix`. An empty value serves local dev at `/`. The GitHub Pages workflow sets `/my-design-system`.
 
@@ -66,7 +66,7 @@ npx shadcn@latest add https://impravin22.github.io/my-design-system/r/button.jso
 
 ## GitHub Pages
 
-The docs app is a static export. Pushes to `main` run `.github/workflows/pages.yml`, which builds the workspace, registry, and `apps/docs/out`, then deploys that directory to [https://impravin22.github.io/my-design-system/](https://impravin22.github.io/my-design-system/). In the repository settings, set Pages → Build and deployment → Source to GitHub Actions.
+The docs app is a static export. Pushes to `main` run `.github/workflows/pages.yml`, which runs the same typecheck, lint, tests and guard as CI, builds the workspace, registry, and `apps/docs/out`, then deploys that directory to [https://impravin22.github.io/my-design-system/](https://impravin22.github.io/my-design-system/). It only ever publishes `main`. In the repository settings, set Pages → Build and deployment → Source to GitHub Actions.
 
 ## Components
 

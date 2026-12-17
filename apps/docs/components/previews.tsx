@@ -89,7 +89,7 @@ const longCopy = [
   "The dialog height is capped with the dialog max-height token, which resolves to the smaller of 85dvh and 40rem.",
   "The header and footer stay in view. Only this body scrolls, so a long confirmation never pushes actions off the screen.",
   "Switch to High contrast and the border grows to the semantic border width without a component change.",
-  "Blend n Bubbles swaps the primary color for caramel while this layout stays exactly the same.",
+  "Blend N Bubbles swaps the primary color for deep teal while this layout stays exactly the same.",
   "Keyboard users can tab from the trigger into the dialog, then to the close action, and dismiss with Escape.",
   "The overlay uses the theme overlay token, so dark and high-contrast dim the page differently.",
 ];

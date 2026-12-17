@@ -8,7 +8,7 @@ Site: https://impravin22.github.io/my-design-system
 ## Docs
 
 - [Overview](https://impravin22.github.io/my-design-system/): tokens, themes, and installation
-- [Themes](https://impravin22.github.io/my-design-system/themes/): Light, Dark, High contrast, and the Blend n Bubbles brand
+- [Themes](https://impravin22.github.io/my-design-system/themes/): Light, Dark, High contrast, and the Blend N Bubbles brand
 - [Components](https://impravin22.github.io/my-design-system/components/): live previews and props
 
 ## Registry
