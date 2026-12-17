@@ -69,18 +69,23 @@
       "950": { "$value": "#451a03" }
     },
     "bnb": {
-      "$description": "Blend N Bubbles brand colours, copied from the brand's own site (impravin22/blendnbubbles: src/index.css :root and the theme-color meta tags). Not derived or recalled.",
-      "teal": { "$value": "#003333", "$description": "Site --primary." },
-      "teal-deep": { "$value": "#002727", "$description": "Site theme-color, dark." },
-      "caramel": { "$value": "#bb8750", "$description": "Site --secondary." },
-      "caramel-ink": { "$value": "#8a5a2e", "$description": "Site --accent-text." },
-      "gold": { "$value": "#ceaa67", "$description": "Site --secondary-light." },
-      "orange": { "$value": "#ff9933", "$description": "Site --accent." },
-      "cream": { "$value": "#f9f6f0", "$description": "Site --background." },
-      "blush": { "$value": "#f9e4db", "$description": "Site theme-color, light." },
-      "ink": { "$value": "#333333", "$description": "Site --text." },
-      "ink-soft": { "$value": "#666666", "$description": "Site --light-text." },
-      "white": { "$value": "#ffffff", "$description": "Site --card-bg." }
+      "$description": "Blend N Bubbles 2026 identity, agreed on 25 November 2026. The named palette comes from the identity file (blendnbubbles: social/brand/identity-2026/brand.py); the rest are the public site's light theme (src/site/site.css :root).",
+      "deep-teal": { "$value": "#002727", "$description": "Identity: Deep Teal. The mark, text and main actions." },
+      "light-terracotta": { "$value": "#f9e4db", "$description": "Identity: Light Terracotta. The logo's ground." },
+      "bubble": { "$value": "#ba5b4a", "$description": "Identity: the logo's bubble on light grounds." },
+      "deep-spice": { "$value": "#cb6c42", "$description": "Identity: Deep Spice. The bubble on Deep Teal." },
+      "cream": { "$value": "#f1e3c8", "$description": "Identity: Cream." },
+      "midnight-meadow": { "$value": "#4f5f3d", "$description": "Identity: Midnight Meadow." },
+      "true-ochre": { "$value": "#d2953c", "$description": "Identity: True Ochre." },
+      "burnt-toffee": { "$value": "#8d5d3f", "$description": "Identity: Burnt Toffee." },
+      "paper": { "$value": "#fffaf7", "$description": "Site --paper." },
+      "spice-tint": { "$value": "#f3d6ca", "$description": "Site --paper-3." },
+      "teal-soft": { "$value": "#3e5453", "$description": "Site --ink-2." },
+      "teal-raised": { "$value": "#0f4443", "$description": "Site --action-hover." },
+      "rule": { "$value": "#e5cfc4", "$description": "Site --rule." },
+      "edge": { "$value": "#7d6a62", "$description": "Site --edge." },
+      "terracotta": { "$value": "#a1452f", "$description": "Site --accent and --focus." },
+      "error": { "$value": "#a12a1c", "$description": "Site --error." }
     },
     "absolute": {
       "white": { "$value": "#ffffff" },
@@ -114,7 +119,7 @@
     "family": {
       "$type": "fontFamily",
       "sans": {
-        "$value": "var(--font-sans-loaded), ui-sans-serif, system-ui, sans-serif"
+        "$value": "var(--font-sans-loaded, ui-sans-serif), ui-sans-serif, system-ui, sans-serif"
       },
       "mono": {
         "$value": "ui-monospace, SFMono-Regular, Menlo, monospace"

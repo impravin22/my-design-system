@@ -34,5 +34,9 @@
   "border": {
     "$type": "dimension",
     "width": { "$value": "2px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "button": { "$value": "{radius.md}" }
   }
 }

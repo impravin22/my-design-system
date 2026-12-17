@@ -1,38 +1,54 @@
 {
-  "$description": "Blend N Bubbles brand theme: deep teal, caramel, gold, orange and cream from the brand's own site. Plug-in semantic layer only. Status colours follow the light theme, except warning text, which is white here because the light theme's dark text fails AA on amber. Hovers use only colours the site defines, so primary and accent hovers shift less than in the built-in themes. Every text pair meets WCAG AA (see src/contrast.test.ts).",
+  "$description": "Blend N Bubbles brand theme: the palette of the 2026 identity, with the roles, typeface, weights and corner radii of the public site's light theme. The site has no success or warning state, so those use the identity's own Midnight Meadow and True Ochre, and destructive-hover is the shared red.900. Warning is a fill only: True Ochre is too light for text or borders, so pair it with warning-foreground. Every text pair meets WCAG AA (see src/brand.test.ts).",
   "color": {
     "$type": "color",
-    "background": { "$value": "{color.bnb.cream}" },
-    "foreground": { "$value": "{color.bnb.ink}" },
-    "card": { "$value": "{color.bnb.white}" },
-    "card-foreground": { "$value": "{color.bnb.ink}" },
-    "popover": { "$value": "{color.bnb.white}" },
-    "popover-foreground": { "$value": "{color.bnb.ink}" },
-    "primary": { "$value": "{color.bnb.teal}" },
-    "primary-foreground": { "$value": "{color.bnb.white}" },
-    "primary-hover": { "$value": "{color.bnb.teal-deep}" },
-    "secondary": { "$value": "{color.bnb.caramel}" },
-    "secondary-foreground": { "$value": "{color.bnb.teal-deep}" },
-    "secondary-hover": { "$value": "{color.bnb.gold}" },
-    "muted": { "$value": "{color.bnb.blush}" },
-    "muted-foreground": { "$value": "{color.bnb.ink-soft}" },
-    "accent": { "$value": "{color.bnb.orange}" },
-    "accent-foreground": { "$value": "{color.bnb.teal-deep}" },
-    "accent-hover": { "$value": "{color.bnb.gold}" },
-    "destructive": { "$value": "{color.red.700}" },
-    "destructive-foreground": { "$value": "{color.absolute.white}" },
-    "destructive-hover": { "$value": "{color.red.800}" },
-    "success": { "$value": "{color.green.700}" },
-    "success-foreground": { "$value": "{color.absolute.white}" },
-    "warning": { "$value": "{color.amber.700}" },
-    "warning-foreground": { "$value": "{color.absolute.white}" },
-    "border": { "$value": "{color.bnb.gold}" },
-    "input": { "$value": "{color.bnb.caramel-ink}" },
-    "ring": { "$value": "{color.bnb.teal}" },
+    "background": { "$value": "{color.bnb.paper}" },
+    "foreground": { "$value": "{color.bnb.deep-teal}" },
+    "card": { "$value": "{color.bnb.light-terracotta}" },
+    "card-foreground": { "$value": "{color.bnb.deep-teal}" },
+    "popover": { "$value": "{color.bnb.paper}" },
+    "popover-foreground": { "$value": "{color.bnb.deep-teal}" },
+    "primary": { "$value": "{color.bnb.deep-teal}" },
+    "primary-foreground": { "$value": "{color.bnb.light-terracotta}" },
+    "primary-hover": { "$value": "{color.bnb.teal-raised}" },
+    "secondary": { "$value": "{color.bnb.spice-tint}" },
+    "secondary-foreground": { "$value": "{color.bnb.deep-teal}" },
+    "secondary-hover": { "$value": "{color.bnb.rule}" },
+    "muted": { "$value": "{color.bnb.spice-tint}" },
+    "muted-foreground": { "$value": "{color.bnb.teal-soft}" },
+    "accent": { "$value": "{color.bnb.light-terracotta}" },
+    "accent-foreground": { "$value": "{color.bnb.deep-teal}" },
+    "accent-hover": { "$value": "{color.bnb.spice-tint}" },
+    "destructive": { "$value": "{color.bnb.error}" },
+    "destructive-foreground": { "$value": "{color.bnb.paper}" },
+    "destructive-hover": { "$value": "{color.red.900}" },
+    "success": { "$value": "{color.bnb.midnight-meadow}" },
+    "success-foreground": { "$value": "{color.bnb.paper}" },
+    "warning": { "$value": "{color.bnb.true-ochre}" },
+    "warning-foreground": { "$value": "{color.bnb.deep-teal}" },
+    "border": { "$value": "{color.bnb.rule}" },
+    "input": { "$value": "{color.bnb.edge}" },
+    "ring": { "$value": "{color.bnb.terracotta}" },
     "overlay": { "$value": "#00272780" }
   },
   "border": {
     "$type": "dimension",
     "width": { "$value": "1px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "button": { "$value": "{radius.full}" },
+    "md": { "$value": "0.5rem", "$description": "Site --r-in: fields and inner surfaces." },
+    "lg": { "$value": "1rem", "$description": "Site --r: cards and panels." }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": "var(--font-open-sans, \"Open Sans\"), ui-sans-serif, system-ui, sans-serif" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "medium": { "$value": "600", "$description": "The public site sets Open Sans in 400 and 600 only." }
+    }
   }
 }

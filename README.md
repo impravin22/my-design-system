@@ -28,7 +28,7 @@ Documentation and registry: [impravin22.github.io/my-design-system](https://impr
 
 ## Themes
 
-Built-in themes are Light, Dark, and High contrast. Blend N Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. Its colours are copied from the brand's own site, and `pnpm test` checks them and their WCAG AA contrast. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
+Built-in themes are Light, Dark, and High contrast. Blend N Bubbles is a brand plugin: a semantic token file registered in `packages/tokens/src/brands/index.ts`. It carries the palette of the brand's 2026 identity and the typeface, label weight and corner radii of its public site. `pnpm test` checks the palette and its WCAG AA contrast. Load Open Sans yourself and expose it as `--font-open-sans` on the element that has `data-theme`, as `apps/docs/app/layout.tsx` does. Set `data-theme` on the document element only: a built-in theme nested inside a brand theme would keep the brand's type and radii. Components never mention the brand. They read component tokens, which alias semantic tokens, which alias the palette.
 
 ```html
 <html data-theme="blend-n-bubbles">

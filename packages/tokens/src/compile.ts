@@ -20,6 +20,9 @@ export interface ResolvedTheme {
 
 const REFERENCE_SOURCE = "\\{([a-zA-Z0-9.-]+)\\}";
 
+/** Base tokens a brand theme may replace for itself: typeface, weights and corner radii. */
+const BRAND_OVERRIDES = /^(font\.(family|weight)|radius)\./;
+
 const tailwindVars: Record<string, string> = {
   "color.background": "--color-background",
   "color.foreground": "--color-foreground",
@@ -69,6 +72,7 @@ const tailwindVars: Record<string, string> = {
   "radius.full": "--radius-full",
   "font.family.sans": "--font-sans",
   "font.family.mono": "--font-mono",
+  "font.weight.medium": "--font-weight-medium",
   "shadow.sm": "--shadow-sm",
   "shadow.md": "--shadow-md",
   "shadow.lg": "--shadow-lg",
@@ -168,6 +172,24 @@ function declarationBlock(selector: string, lines: string[], scheme?: string): s
   return `${selector} {\n${body.join("\n")}\n}`;
 }
 
+/**
+ * The base tokens a theme replaces for itself. Built-in themes share the whole base layer, and a
+ * brand may only replace its type and radii, so a brand can never change spacing or another palette.
+ */
+export function baseOverrides(
+  theme: ThemeDefinition,
+  layer: ReadonlyMap<string, RawToken>,
+  base: ReadonlyMap<string, RawToken>,
+): Set<string> {
+  const overrides = [...layer.keys()].filter((tokenPath) => base.has(tokenPath));
+  for (const tokenPath of overrides) {
+    if (theme.builtin || !BRAND_OVERRIDES.test(tokenPath)) {
+      throw new Error(`Theme "${theme.id}" cannot override base token ${tokenPath}.`);
+    }
+  }
+  return new Set(overrides);
+}
+
 export async function loadLayers(): Promise<{
   base: Map<string, RawToken>;
   component: Map<string, RawToken>;
@@ -198,7 +220,10 @@ export async function compileTokens(): Promise<{
   for (const theme of themes) {
     const layer = semantic.get(theme.id);
     if (!layer) throw new Error(`Missing semantic layer for ${theme.id}.`);
-    for (const tokenPath of layer.keys()) semanticPaths.add(tokenPath);
+    const overrides = baseOverrides(theme, layer, base);
+    for (const tokenPath of layer.keys()) {
+      if (!overrides.has(tokenPath)) semanticPaths.add(tokenPath);
+    }
   }
 
   for (const theme of themes) {
@@ -219,7 +244,9 @@ export async function compileTokens(): Promise<{
     if (!layer) throw new Error(`Missing semantic layer for ${theme.id}.`);
     const merged = mergeTokens(base, layer, component);
     const resolved = resolveTokens(merged);
-    for (const tokenPath of base.keys()) resolved.delete(tokenPath);
+    for (const tokenPath of base.keys()) {
+      if (!layer.has(tokenPath)) resolved.delete(tokenPath);
+    }
     resolvedThemes.push({ theme, tokens: resolved });
   }
 

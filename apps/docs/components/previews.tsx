@@ -81,15 +81,15 @@ import type { ComponentSlug } from "@impravin22/ui/api";
 import type { JSX } from "react";
 
 const triggerClass =
-  "inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground";
+  "inline-flex h-10 items-center rounded-[var(--ds-button-radius,0.625rem)] bg-primary px-4 text-sm font-medium text-primary-foreground";
 const quietClass =
-  "inline-flex h-10 items-center rounded-md border border-border bg-background px-4 text-sm font-medium text-foreground";
+  "inline-flex h-10 items-center rounded-[var(--ds-button-radius,0.625rem)] border border-border bg-background px-4 text-sm font-medium text-foreground";
 
 const longCopy = [
   "The dialog height is capped with the dialog max-height token, which resolves to the smaller of 85dvh and 40rem.",
   "The header and footer stay in view. Only this body scrolls, so a long confirmation never pushes actions off the screen.",
   "Switch to High contrast and the border grows to the semantic border width without a component change.",
-  "Blend N Bubbles swaps the primary color for deep teal while this layout stays exactly the same.",
+  "Blend N Bubbles brings its own colors, typeface, and corner radii while this layout stays the same.",
   "Keyboard users can tab from the trigger into the dialog, then to the close action, and dismiss with Escape.",
   "The overlay uses the theme overlay token, so dark and high-contrast dim the page differently.",
 ];

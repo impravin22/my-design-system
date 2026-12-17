@@ -10,7 +10,7 @@ import { buttonApi } from "./button.api";
 export { buttonApi };
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 border-solid whitespace-nowrap rounded-md font-medium select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 border-solid whitespace-nowrap rounded-[var(--ds-button-radius,0.625rem)] font-medium select-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 aria-busy:cursor-progress [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {

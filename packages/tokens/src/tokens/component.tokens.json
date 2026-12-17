@@ -1,7 +1,7 @@
 {
   "$description": "Component tokens alias semantic (and, where the value is structural, base) tokens. Components read these names and never raw palette values.",
   "button": {
-    "radius": { "$value": "{radius.md}", "$type": "dimension" },
+    "radius": { "$value": "{radius.button}", "$type": "dimension" },
     "border-width": { "$value": "{border.width}", "$type": "dimension" },
     "font-size": { "$value": "{font.size.sm}", "$type": "dimension" },
     "primary": {
