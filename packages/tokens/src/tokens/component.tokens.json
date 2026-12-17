@@ -12,7 +12,8 @@
     "secondary": {
       "background": { "$value": "{color.secondary}", "$type": "color" },
       "foreground": { "$value": "{color.secondary-foreground}", "$type": "color" },
-      "hover": { "$value": "{color.secondary-hover}", "$type": "color" }
+      "hover": { "$value": "{color.secondary-hover}", "$type": "color" },
+      "border": { "$value": "{color.secondary-border}", "$type": "color" }
     },
     "destructive": {
       "background": { "$value": "{color.destructive}", "$type": "color" },

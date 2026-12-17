@@ -4,7 +4,7 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useFieldControl } from "../lib/field-context";
-import { CheckIcon } from "../lib/icons";
+import { CheckIcon, MinusIcon } from "../lib/icons";
 import { checkboxApi } from "./checkbox.api";
 
 export { checkboxApi };
@@ -38,7 +38,7 @@ export function Checkbox({ className, label, id, children, ...props }: CheckboxP
       aria-invalid={field["aria-invalid"]}
     >
       <CheckboxPrimitive.Indicator className="flex data-unchecked:hidden">
-        <CheckIcon className="size-3" />
+        {props.indeterminate ? <MinusIcon className="size-3" /> : <CheckIcon className="size-3" />}
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

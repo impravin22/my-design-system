@@ -14,6 +14,7 @@
     "secondary": { "$value": "{color.absolute.black}" },
     "secondary-foreground": { "$value": "{color.absolute.white}" },
     "secondary-hover": { "$value": "#1a1a1a" },
+    "secondary-border": { "$value": "{color.absolute.white}" },
     "muted": { "$value": "#1a1a1a" },
     "muted-foreground": { "$value": "{color.absolute.white}" },
     "accent": { "$value": "{color.absolute.black}" },
