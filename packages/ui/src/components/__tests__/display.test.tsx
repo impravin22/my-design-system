@@ -85,6 +85,23 @@ describe("Progress", () => {
     expect(screen.getByText("25%")).toBeInTheDocument();
   });
 
+  it("writes the number the same way wherever it runs, unless told otherwise", () => {
+    render(
+      <>
+        <Progress label="Uploading photos" value={25} />
+        <Progress label="Fotos werden geladen" value={25} locale="de-DE" />
+      </>,
+    );
+    expect(screen.getByRole("progressbar", { name: "Uploading photos" })).toHaveAttribute("aria-valuetext", "25%");
+    expect(screen.getByRole("progressbar", { name: "Fotos werden geladen" })).toHaveAttribute("aria-valuetext", "25\u00a0%");
+  });
+
+  it("counts a value that is not a number as the start", () => {
+    render(<Progress label="Uploading photos" value={Number.NaN} />);
+    expect(screen.getByRole("progressbar", { name: "Uploading photos" })).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.getByText("0%")).toBeInTheDocument();
+  });
+
   it("respects another range", () => {
     render(<Progress label="Cups made" value={3} max={12} />);
     const bar = screen.getByRole("progressbar", { name: "Cups made" });
@@ -125,6 +142,8 @@ describe("Avatar", () => {
     );
     expect(screen.getByRole("img", { name: "Mei Lin" })).toHaveTextContent("ML");
     expect(screen.getByTestId("nobody")).toHaveTextContent("");
+    expect(screen.getByTestId("nobody")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("nobody")).not.toHaveAttribute("role");
   });
 });
 
@@ -145,13 +164,30 @@ describe("Tag", () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
 
-  it("takes a label in another language", () => {
+  it("takes the word for remove in another language", () => {
     render(
-      <Tag onRemove={() => undefined} removeLabel="Quitar menos hielo">
+      <Tag onRemove={() => undefined} removeLabel="Quitar">
         Menos hielo
       </Tag>,
     );
-    expect(screen.getByRole("button", { name: "Quitar menos hielo" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Quitar Menos hielo" })).toBeInTheDocument();
+  });
+
+  it("names the button after text that is not a plain string", () => {
+    render(
+      <Tag onRemove={() => undefined}>
+        <strong>2</strong> pearls
+      </Tag>,
+    );
+    expect(screen.getByRole("button", { name: "Remove 2 pearls" })).toBeInTheDocument();
+  });
+
+  it("calls back with nothing, not with the click", async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    render(<Tag onRemove={onRemove}>Less ice</Tag>);
+    await user.click(screen.getByRole("button", { name: "Remove Less ice" }));
+    expect(onRemove).toHaveBeenCalledWith();
   });
 });
 
@@ -207,6 +243,22 @@ describe("Breadcrumb", () => {
     expect(screen.getByText("Order 1042").tagName).toBe("SPAN");
   });
 
+  it("gives the current item its id and data attributes, and no address", () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbItem href="/">Home</BreadcrumbItem>
+        <BreadcrumbItem current id="here" data-page="menu" href="/menu">
+          Menu
+        </BreadcrumbItem>
+      </Breadcrumb>,
+    );
+    const here = screen.getByText("Menu");
+    expect(here).toHaveAttribute("id", "here");
+    expect(here).toHaveAttribute("data-page", "menu");
+    expect(here).not.toHaveAttribute("href");
+    expect(screen.getByRole("list")).toBeInTheDocument();
+  });
+
   it("takes another name and keeps its arrows out of the reading order", () => {
     render(
       <Breadcrumb aria-label="You are here">
@@ -230,6 +282,24 @@ describe("EmptyState", () => {
     expect(screen.getByRole("heading", { level: 3, name: "No orders yet" })).toBeInTheDocument();
     expect(screen.getByText("The first one will show up here by itself.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Take an order" })).toBeInTheDocument();
+  });
+
+  it("shows a description that is a number or a block", () => {
+    render(
+      <>
+        <EmptyState title="Orders today" description={0} />
+        <EmptyState
+          title="No stores yet"
+          description={
+            <ul>
+              <li>Barrackpore</li>
+            </ul>
+          }
+        />
+      </>,
+    );
+    expect(screen.getByText("0")).toBeInTheDocument();
+    expect(screen.getByText("Barrackpore").closest("p")).toBeNull();
   });
 
   it("takes the heading level of the page it sits in and hides its picture", () => {

@@ -99,7 +99,7 @@ import {
   useToast,
 } from "@impravin22/ui";
 import type { ComponentSlug } from "@impravin22/ui/api";
-import { useRef, useState, type JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 
 const triggerClass =
   "inline-flex h-10 items-center rounded-[var(--ds-button-radius,0.625rem)] bg-primary px-4 text-sm font-medium text-primary-foreground";
@@ -512,7 +512,7 @@ function SkeletonPreview() {
 function ProgressPreview() {
   return (
     <div className="grid gap-6 sm:grid-cols-3">
-      <Progress label="Uploading photos" value={25} />
+      <Progress label="Resizing photos" value={25} />
       <Progress label="Uploading photos" value={60} />
       <Progress label="Photos uploaded" value={100} />
     </div>
@@ -550,10 +550,24 @@ function TagPreview() {
   const [tags, setTags] = useState(startingTags);
   const group = useRef<HTMLDivElement>(null);
 
+  const focusAt = useRef<number | null>(null);
+
+  // The pressed button is gone after each change, so focus moves to its neighbour instead of being lost.
+  useEffect(() => {
+    if (focusAt.current === null) return;
+    const buttons = group.current?.querySelectorAll("button") ?? [];
+    buttons[Math.min(focusAt.current, buttons.length - 1)]?.focus();
+    focusAt.current = null;
+  }, [tags]);
+
   const remove = (tag: string) => {
-    setTags((current) => current.filter((item) => item !== tag));
-    // The pressed button is gone, so focus moves to the next one instead of being lost.
-    requestAnimationFrame(() => group.current?.querySelector("button")?.focus());
+    focusAt.current = tags.indexOf(tag);
+    setTags(tags.filter((item) => item !== tag));
+  };
+
+  const putBack = () => {
+    focusAt.current = 0;
+    setTags(startingTags);
   };
 
   return (
@@ -565,7 +579,7 @@ function TagPreview() {
         </Tag>
       ))}
       {tags.length < startingTags.length ? (
-        <Button variant="ghost" size="sm" onClick={() => setTags(startingTags)}>
+        <Button variant="ghost" size="sm" onClick={putBack}>
           Put them back
         </Button>
       ) : null}

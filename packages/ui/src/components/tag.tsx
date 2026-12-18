@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { CloseIcon } from "../lib/icons";
 import { tagApi } from "./tag.api";
@@ -10,8 +10,9 @@ export type TagProps = ComponentProps<"span"> & {
   removeLabel?: string | undefined;
 };
 
-export function Tag({ className, children, onRemove, removeLabel, ...props }: TagProps) {
-  const label = removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove");
+export function Tag({ className, children, onRemove, removeLabel = "Remove", ...props }: TagProps) {
+  const textId = useId();
+  const buttonId = useId();
 
   return (
     <span
@@ -23,12 +24,17 @@ export function Tag({ className, children, onRemove, removeLabel, ...props }: Ta
       )}
       {...props}
     >
-      <span className="truncate">{children}</span>
+      <span id={textId} className="truncate">
+        {children}
+      </span>
       {onRemove ? (
         <button
           type="button"
-          aria-label={label}
-          onClick={onRemove}
+          id={buttonId}
+          aria-label={removeLabel}
+          // Its own word, then the tag text: "Remove Less ice".
+          aria-labelledby={`${buttonId} ${textId}`}
+          onClick={() => onRemove()}
           className="flex size-5 shrink-0 items-center justify-center rounded-full hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
         >
           <CloseIcon className="size-3" />

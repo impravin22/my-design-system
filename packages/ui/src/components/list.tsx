@@ -14,7 +14,7 @@ export function List({ className, ...props }: ComponentProps<"ul">) {
   return <ul data-slot="list" role="list" className={cn("divide-y divide-border", className)} {...props} />;
 }
 
-export type ListItemProps = Omit<ComponentProps<"li">, "title"> & {
+export type ListItemProps = Omit<ComponentProps<"li">, "title" | "children"> & {
   title: ReactNode;
   description?: ReactNode;
   trailing?: ReactNode;

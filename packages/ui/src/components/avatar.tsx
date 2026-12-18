@@ -34,7 +34,9 @@ function initialsOf(name: string, count: 1 | 2): string {
 }
 
 export function Avatar({ className, name, src, size = "md", decorative = false, ...props }: AvatarProps) {
-  const naming = decorative ? { "aria-hidden": true } : { role: "img", "aria-label": name };
+  // With no name there is nothing to announce, and an image without a name is a fault.
+  const hidden = decorative || name.trim() === "";
+  const naming = hidden ? { "aria-hidden": true } : { role: "img", "aria-label": name };
 
   return (
     <AvatarPrimitive.Root

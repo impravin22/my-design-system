@@ -11,17 +11,19 @@ export type EmptyStateProps = Omit<ComponentProps<"div">, "title"> & {
   titleAs?: "h2" | "h3" | "h4" | "p" | undefined;
 };
 
+const shown = (node: ReactNode) => node !== undefined && node !== null && node !== false && node !== "";
+
 export function EmptyState({ className, title, description, icon, titleAs: Title = "h3", children, ...props }: EmptyStateProps) {
   return (
     <div data-slot="empty-state" className={cn("flex flex-col items-center gap-4 p-8 text-center", className)} {...props}>
-      {icon ? (
+      {shown(icon) ? (
         <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-6">
           {icon}
         </span>
       ) : null}
       <div className="grid max-w-sm gap-1">
         <Title className="text-base font-semibold text-foreground">{title}</Title>
-        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+        {shown(description) ? <div className="text-sm text-muted-foreground">{description}</div> : null}
       </div>
       {children}
     </div>
