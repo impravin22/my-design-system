@@ -12,6 +12,7 @@ import {
   Bento,
   BentoTile,
   Button,
+  ButtonLink,
   CallToAction,
   Carousel,
   EmptyState,
@@ -52,12 +53,11 @@ const matchaLatte = drinks[4];
 function ShopHeader({ base = "" }: Placed) {
   return (
     <SiteHeader
-      label="Shop"
       brand={<a href={to(base, "top")}>Blend N Bubbles</a>}
       actions={
-        <Button size="sm" nativeButton={false} render={<a href={to(base, "visit")} />}>
+        <ButtonLink size="sm" href={to(base, "visit")}>
           Order
-        </Button>
+        </ButtonLink>
       }
     >
       {places.map((place) => (
@@ -78,12 +78,12 @@ function ShopHero({ base = "", titleAs = "h1" }: Placed & { titleAs?: "h1" | "h2
       note="Feeder Road, Barrackpore. Open every day from 12 noon to 10 pm."
       actions={
         <>
-          <Button size="lg" nativeButton={false} render={<a href={to(base, "visit")} />}>
+          <ButtonLink size="lg" href={to(base, "visit")}>
             Order a drink
-          </Button>
-          <Button size="lg" variant="outline" nativeButton={false} render={<a href={to(base, "menu")} />}>
+          </ButtonLink>
+          <ButtonLink size="lg" variant="outline" href={to(base, "menu")}>
             See the menu
-          </Button>
+          </ButtonLink>
         </>
       }
       media={
@@ -105,16 +105,16 @@ function ShopAnchors({ base = "" }: Placed) {
   return <AnchorLinks links={places.map((place) => ({ href: to(base, place.id), label: place.label }))} />;
 }
 
-function ShopFeatures({ base = "" }: Placed) {
+function ShopFeatures({ base = "", titleAs = "h3" }: Placed & { titleAs?: "h2" | "h3" }) {
   return (
     <FeatureList>
-      <Feature title="Made to order" action={<Link href={to(base, "visit")}>Find the shop</Link>}>
+      <Feature titleAs={titleAs} title="Made to order" action={<Link href={to(base, "visit")}>Find the shop</Link>}>
         Taiwanese bubble tea, made to order in Barrackpore.
       </Feature>
-      <Feature title="Seven kinds of drink" action={<Link href={to(base, "menu")}>See the menu</Link>}>
+      <Feature titleAs={titleAs} title="Seven kinds of drink" action={<Link href={to(base, "menu")}>See the menu</Link>}>
         Milk tea, fruit tea, soda, coffee, smoothies, matcha and chocolate.
       </Feature>
-      <Feature title="Drinks that earn drinks" action={<Link href={to(base, "more")}>See how it works</Link>}>
+      <Feature titleAs={titleAs} title="Drinks that earn drinks" action={<Link href={to(base, "more")}>See how it works</Link>}>
         Join in one order.
       </Feature>
     </FeatureList>
@@ -132,7 +132,7 @@ const shelfHeading = (
   </>
 );
 
-function MenuShelf({ state = "ready", base = "" }: Placed & { state?: MenuState }) {
+function MenuShelf({ state = "ready", base = "", onRetry }: Placed & { state?: MenuState; onRetry?: () => void }) {
   if (state === "error") {
     return (
       <div>
@@ -141,7 +141,7 @@ function MenuShelf({ state = "ready", base = "" }: Placed & { state?: MenuState 
           <AlertTitle>The menu did not load</AlertTitle>
           <AlertDescription>
             <p>Check the connection and try again.</p>
-            <Button size="sm" variant="outline" className="mt-3">
+            <Button size="sm" variant="outline" className="mt-3" onClick={onRetry}>
               Try again
             </Button>
           </AlertDescription>
@@ -155,9 +155,9 @@ function MenuShelf({ state = "ready", base = "" }: Placed & { state?: MenuState 
       <div>
         {shelfHeading}
         <EmptyState className="mt-8" title="The menu is being changed" description="New drinks will show up here by themselves.">
-          <Button variant="outline" nativeButton={false} render={<a href={to(base, "visit")} />}>
+          <ButtonLink variant="outline" href={to(base, "visit")}>
             Ask at the counter
-          </Button>
+          </ButtonLink>
         </EmptyState>
       </div>
     );
@@ -248,13 +248,18 @@ function ShopQuestions() {
   );
 }
 
-function ShopCallToAction() {
+/** A map search for the shop by name, so no address of ours can go stale. */
+const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=Blend+N+Bubbles+Barrackpore";
+
+function ShopCallToAction({ base = "" }: Placed) {
   return (
     <CallToAction title="Come by for a cup" description="Shop 6, 68/16 Feeder Road, Barrackpore. Open every day from 12 noon to 10 pm.">
-      <Button size="lg">Get directions</Button>
-      <Button size="lg" variant="outline">
-        Message us on WhatsApp
-      </Button>
+      <ButtonLink size="lg" href={DIRECTIONS}>
+        Get directions
+      </ButtonLink>
+      <ButtonLink size="lg" variant="outline" href={to(base, "menu")}>
+        See the menu
+      </ButtonLink>
     </CallToAction>
   );
 }
@@ -333,7 +338,7 @@ export const sectionPreviews = {
   carousel: () => <MenuShelf base={TEMPLATE} />,
   bento: () => <ShopBento base={TEMPLATE} />,
   quote: ShopQuote,
-  "call-to-action": ShopCallToAction,
+  "call-to-action": () => <ShopCallToAction base={TEMPLATE} />,
   "site-header": () => <ShopHeader base={TEMPLATE} />,
   "site-footer": () => <ShopFooter base={TEMPLATE} />,
   "search-bar": MenuSearch,
@@ -373,10 +378,10 @@ export function ShopPage() {
         <ShopHero />
         <ShopAnchors />
         <section aria-label="What to expect" className="py-16">
-          <ShopFeatures />
+          <ShopFeatures titleAs="h2" />
         </section>
         <section id="menu" aria-label="On the menu" className="scroll-mt-24 py-8">
-          <MenuShelf state={menuState} />
+          <MenuShelf state={menuState} onRetry={() => setMenuState("ready")} />
         </section>
         <section id="more" aria-label="Stores and events" className="scroll-mt-24 py-16">
           <ShopBento />

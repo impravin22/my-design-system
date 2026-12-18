@@ -13,6 +13,12 @@ export { carouselApi };
 const SHARE_OF_WIDTH = 0.8;
 const EDGE_SLACK = 1;
 
+/** Right-to-left strips count their scroll backwards, so only the distance matters. */
+function endsOf(strip: HTMLElement): { start: boolean; end: boolean } {
+  const travelled = Math.abs(strip.scrollLeft);
+  return { start: travelled <= EDGE_SLACK, end: travelled + strip.clientWidth >= strip.scrollWidth - EDGE_SLACK };
+}
+
 export type CarouselProps = Omit<ComponentProps<"div">, "children"> & {
   label: string;
   heading?: ReactNode;
@@ -41,10 +47,9 @@ export function Carousel({
   const measure = useCallback(() => {
     const strip = track.current;
     if (!strip) return;
-    // Right-to-left strips count their scroll backwards.
-    const travelled = Math.abs(strip.scrollLeft);
-    setAtStart(travelled <= EDGE_SLACK);
-    setAtEnd(travelled + strip.clientWidth >= strip.scrollWidth - EDGE_SLACK);
+    const ends = endsOf(strip);
+    setAtStart(ends.start);
+    setAtEnd(ends.end);
   }, []);
 
   useEffect(() => {
@@ -53,12 +58,17 @@ export function Carousel({
     if (!strip || typeof ResizeObserver === "undefined") return undefined;
     const watcher = new ResizeObserver(measure);
     watcher.observe(strip);
+    // An item that grows changes how far there is to scroll without changing the strip's own size.
+    for (const item of strip.children) watcher.observe(item);
     return () => watcher.disconnect();
   }, [measure, items.length]);
 
   const step = (direction: 1 | -1) => {
     const strip = track.current;
-    if (!strip || (direction === -1 ? atStart : atEnd)) return;
+    if (!strip) return;
+    // Read where it is now. The state can be a moment behind the strip.
+    const ends = endsOf(strip);
+    if (direction === -1 ? ends.start : ends.end) return;
     const forward = getComputedStyle(strip).direction === "rtl" ? -1 : 1;
     const calm = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     strip.scrollBy({ left: direction * forward * strip.clientWidth * SHARE_OF_WIDTH, behavior: calm ? "auto" : "smooth" });

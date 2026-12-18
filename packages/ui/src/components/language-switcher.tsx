@@ -20,11 +20,22 @@ export type LanguageSwitcherProps = {
   defaultValue?: string | undefined;
   onValueChange?: ((code: string) => void) | undefined;
   label?: string | undefined;
+  name?: string | undefined;
+  disabled?: boolean | undefined;
   className?: string | undefined;
 };
 
 /** Each language is written in itself, so a reader who is lost can still find their own. */
-export function LanguageSwitcher({ languages, value, defaultValue, onValueChange, label = "Language", className }: LanguageSwitcherProps) {
+export function LanguageSwitcher({
+  languages,
+  value,
+  defaultValue,
+  onValueChange,
+  label = "Language",
+  name,
+  disabled,
+  className,
+}: LanguageSwitcherProps) {
   const labelId = useId();
 
   return (
@@ -35,13 +46,20 @@ export function LanguageSwitcher({ languages, value, defaultValue, onValueChange
       <Select
         value={value}
         defaultValue={defaultValue}
-        items={languages.map((language) => ({ value: language.code, label: language.name }))}
+        name={name}
+        disabled={disabled}
         onValueChange={(next) => {
           if (typeof next === "string") onValueChange?.(next);
         }}
       >
         <SelectTrigger aria-labelledby={labelId}>
-          <SelectValue />
+          <SelectValue>
+            {(code: unknown) => {
+              const chosen = languages.find((language) => language.code === code);
+              // The name is read in its own language here as well as in the list.
+              return chosen ? <span lang={chosen.code}>{chosen.name}</span> : null;
+            }}
+          </SelectValue>
         </SelectTrigger>
         <SelectContent>
           {languages.map((language) => (

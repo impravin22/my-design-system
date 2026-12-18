@@ -10,5 +10,7 @@ export const languageSwitcherApi = {
     { name: "defaultValue", type: "string", description: "The code to start with." },
     { name: "onValueChange", type: "(code: string) => void", description: "Called with the code that was chosen." },
     { name: "label", type: "string", defaultValue: '"Language"', description: "Shown above the control, and names it." },
+    { name: "name", type: "string", description: "Sends the code with a form." },
+    { name: "disabled", type: "boolean", defaultValue: "false", description: "Stops the choice from changing." },
   ],
 } as const satisfies ComponentDoc;

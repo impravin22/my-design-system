@@ -6,7 +6,7 @@ export const searchBarApi = {
   description: "A search form with one field and one button. Without onSearch it is a plain form that goes to its action, so it works before any script loads.",
   props: [
     { name: "label", type: "string", required: true, description: "Names the field for screen readers. It is not shown." },
-    { name: "onSearch", type: "(query: string) => void", description: "Called with the trimmed text when the form is sent. The page then stays where it is." },
+    { name: "onSearch", type: "(query: string) => void", description: "Called with the trimmed text when the form is sent. The page then stays where it is, and action is not used." },
     { name: "onValueChange", type: "(value: string) => void", description: "Called on every key, for results that update as you type." },
     { name: "value", type: "string", description: "The text, when the parent keeps it." },
     { name: "defaultValue", type: "string", description: "The text to start with." },

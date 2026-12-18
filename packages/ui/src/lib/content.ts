@@ -12,7 +12,8 @@ export function hasRenderableContent(node: ReactNode): boolean {
   if (typeof node === "string") return node.trim().length > 0;
   if (typeof node === "number") return true;
   if (Array.isArray(node)) return node.some((child) => hasRenderableContent(child));
-  return isValidElement(node);
+  // Elements, and what a server component hands over in their place, are shown.
+  return true;
 }
 
 function partOf(element: ReactElement): FieldPart | undefined {

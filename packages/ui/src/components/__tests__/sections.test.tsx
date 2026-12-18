@@ -4,7 +4,7 @@ import { axe } from "jest-axe";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AnchorLinks } from "../anchor-links";
 import { Bento, BentoTile } from "../bento";
-import { Button } from "../button";
+import { Button, ButtonLink } from "../button";
 import { CallToAction } from "../call-to-action";
 import { Carousel } from "../carousel";
 import { Feature, FeatureList } from "../feature-list";
@@ -85,6 +85,40 @@ describe("AnchorLinks", () => {
     const nav = screen.getByRole("navigation", { name: "Sections" });
     expect(within(nav).getByRole("link", { name: "Visit" })).toHaveAttribute("aria-current", "location");
     expect(within(nav).getByRole("link", { name: "Menu" })).not.toHaveAttribute("aria-current");
+
+    const menu = document.getElementById("menu");
+    act(() => report([{ isIntersecting: true, target: menu } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
+    expect(within(nav).getByRole("link", { name: "Menu" })).toHaveAttribute("aria-current", "location");
+    expect(within(nav).getByRole("link", { name: "Visit" })).not.toHaveAttribute("aria-current");
+
+    act(() =>
+      report(
+        [
+          { isIntersecting: false, target: menu },
+          { isIntersecting: false, target: visit },
+        ] as unknown as IntersectionObserverEntry[],
+        {} as IntersectionObserver,
+      ),
+    );
+    expect(within(nav).queryByRole("link", { current: "location" })).not.toBeInTheDocument();
+  });
+
+  it("finds a section whose address is written with percent signs", () => {
+    const observe = vi.fn();
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe = observe;
+        disconnect = vi.fn();
+      },
+    );
+    render(
+      <>
+        <AnchorLinks links={[{ href: "#%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", label: "Menu" }]} />
+        <section id="মেনু" />
+      </>,
+    );
+    expect(observe).toHaveBeenCalledWith(document.getElementById("মেনু"));
   });
 });
 
@@ -115,6 +149,15 @@ describe("ProductCard", () => {
     expect(within(card).getByText("Bright Thai milk tea.")).toBeInTheDocument();
     expect(within(card).getByText("Iced ₹179")).toBeInTheDocument();
     expect(within(card).queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("lets a button inside it take its own click", async () => {
+    const user = userEvent.setup();
+    const onAdd = vi.fn();
+    render(<ProductCard title="Thai Sunset" href="#thai-sunset" price={<Button onClick={onAdd}>Add</Button>} />);
+    await user.click(screen.getByRole("button", { name: "Add" }));
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Add" }).closest("div")).toHaveClass("[&_button]:z-10");
   });
 
   it("links its name when it has somewhere to go, and can use a router link", () => {
@@ -183,6 +226,22 @@ describe("Carousel", () => {
     expect(scrollBy).toHaveBeenCalledWith({ left: 320, behavior: "smooth" });
   });
 
+  it("acts on where the strip is now, not on what it last measured", async () => {
+    const user = userEvent.setup();
+    shelf();
+    const strip = screen.getByRole("list", { name: "Drinks on the menu" });
+    const scrollBy = vi.fn();
+    strip.scrollBy = scrollBy;
+    // The content grew without a scroll or a resize, so the buttons still say it is at its end.
+    Object.defineProperties(strip, {
+      scrollWidth: { configurable: true, value: 1000 },
+      clientWidth: { configurable: true, value: 400 },
+      scrollLeft: { configurable: true, writable: true, value: 0 },
+    });
+    await user.click(screen.getByRole("button", { name: "More drinks" }));
+    expect(scrollBy).toHaveBeenCalledTimes(1);
+  });
+
   it("does not glide for someone who asked for less motion", async () => {
     const user = userEvent.setup();
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduce") }));
@@ -193,6 +252,27 @@ describe("Carousel", () => {
     sized(strip, 0);
     await user.click(screen.getByRole("button", { name: "More drinks" }));
     expect(scrollBy).toHaveBeenCalledWith({ left: 320, behavior: "auto" });
+  });
+});
+
+describe("ButtonLink", () => {
+  it("looks like a button and stays a link", () => {
+    render(
+      <>
+        <ButtonLink href="/order" size="lg">
+          Order a drink
+        </ButtonLink>
+        <ButtonLink render={<a href="/menu" data-router="yes" />} variant="outline">
+          See the menu
+        </ButtonLink>
+      </>,
+    );
+    const order = screen.getByRole("link", { name: "Order a drink" });
+    expect(order).toHaveAttribute("href", "/order");
+    expect(order).not.toHaveAttribute("role");
+    expect(order.style.borderWidth).toBe("var(--ds-button-border-width, 1px)");
+    expect(screen.getByRole("link", { name: "See the menu" })).toHaveAttribute("data-router", "yes");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
 
@@ -353,6 +433,18 @@ describe("LanguageSwitcher", () => {
     await user.click(bengali);
     expect(onValueChange).toHaveBeenCalledWith("bn");
     expect(trigger).toHaveTextContent("বাংলা");
+    expect(within(trigger).getByText("বাংলা")).toHaveAttribute("lang", "bn");
+  });
+
+  it("sends its code with a form, and can be switched off", () => {
+    render(
+      <form data-testid="form">
+        <LanguageSwitcher languages={languages} defaultValue="bn" name="language" />
+        <LanguageSwitcher languages={languages} defaultValue="en" label="Second language" disabled />
+      </form>,
+    );
+    expect(new FormData(screen.getByTestId<HTMLFormElement>("form")).get("language")).toBe("bn");
+    expect(screen.getByRole("combobox", { name: "Second language" })).toBeDisabled();
   });
 
   it("takes its name in another language", () => {

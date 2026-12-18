@@ -5,7 +5,7 @@ import { heroApi } from "./hero.api";
 
 export { heroApi };
 
-export type HeroProps = Omit<ComponentProps<"section">, "title"> & {
+export type HeroProps = Omit<ComponentProps<"section">, "title" | "children"> & {
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;

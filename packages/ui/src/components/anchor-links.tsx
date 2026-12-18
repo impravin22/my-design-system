@@ -25,14 +25,20 @@ function useSectionInView(ids: string): string | undefined {
 
   useEffect(() => {
     if (ids === "" || typeof IntersectionObserver === "undefined") return undefined;
+    const order = ids.split(BETWEEN_IDS);
+    const visible = new Set<string>();
     const watcher = new IntersectionObserver(
       (entries) => {
-        const seen = entries.find((entry) => entry.isIntersecting);
-        if (seen) setInView(seen.target.id);
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        // The first one down the page wins, and none is marked once they have all left.
+        setInView(order.find((id) => visible.has(id)));
       },
       { rootMargin: READING_BAND },
     );
-    for (const id of ids.split(BETWEEN_IDS)) {
+    for (const id of order) {
       const section = document.getElementById(id);
       if (section) watcher.observe(section);
     }
@@ -42,20 +48,34 @@ function useSectionInView(ids: string): string | undefined {
   return inView;
 }
 
-/** Links to places on the same page. The one in view is marked for the eye and for screen readers. */
+/** The id an href points at on this page. An address written with percent signs is read back first. */
+function idOf(href: string): string | undefined {
+  if (!href.startsWith("#") || href.length < 2) return undefined;
+  try {
+    return decodeURIComponent(href.slice(1));
+  } catch {
+    return href.slice(1);
+  }
+}
+
+/**
+ * Links to places on the same page. The one in view is marked for the eye and for screen readers.
+ * The sections have to be on the page when the links mount.
+ */
 export function AnchorLinks({ className, links, ...props }: AnchorLinksProps) {
-  const ids = links.flatMap((link) => (link.href.startsWith("#") && link.href.length > 1 ? [link.href.slice(1)] : []));
+  const ids = links.flatMap((link) => idOf(link.href) ?? []);
   const inView = useSectionInView(ids.join(BETWEEN_IDS));
 
   return (
     <nav data-slot="anchor-links" aria-label="On this page" className={cn("overflow-x-auto border-b border-border", className)} {...props}>
       {/* The role is written out because Safari drops list semantics once the bullets are gone. */}
       <ul role="list" className="flex gap-6 text-sm">
-        {links.map((link) => (
-          <li key={link.href} className="shrink-0">
+        {links.map((link, index) => (
+          // Two links may share an address, so the place is part of the key.
+          <li key={`${link.href} ${index}`} className="shrink-0">
             <a
               href={link.href}
-              aria-current={inView !== undefined && link.href === `#${inView}` ? "location" : undefined}
+              aria-current={inView !== undefined && idOf(link.href) === inView ? "location" : undefined}
               className="inline-block border-b-2 border-solid border-transparent py-3 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:text-foreground"
             >
               {link.label}
