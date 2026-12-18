@@ -19,6 +19,9 @@ export function SiteHeader() {
             <Link href="/themes" className="hover:text-foreground">
               Themes
             </Link>
+            <Link href="/templates" className="hover:text-foreground">
+              Templates
+            </Link>
             <a href={githubUrl} className="hover:text-foreground">
               GitHub
             </a>

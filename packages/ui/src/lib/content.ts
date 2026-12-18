@@ -1,5 +1,10 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 
+/** A key for a child placed in a list: its own when it has one, otherwise its place. */
+export function childKey(child: ReactNode, index: number): string | number {
+  return isValidElement(child) && child.key !== null ? child.key : index;
+}
+
 export type FieldPart = "label" | "description" | "error";
 
 export function hasRenderableContent(node: ReactNode): boolean {

@@ -237,7 +237,7 @@ export function Calendar({
             <tr key={week.find((iso) => iso !== null)}>
               {week.map((iso, column) =>
                 iso === null ? (
-                  // eslint-disable-next-line react/no-array-index-key -- a blank cell has nothing else to tell it apart
+                  // A blank cell has nothing but its place to tell it apart.
                   <td key={`blank-${column}`} role="gridcell" className="p-0" />
                 ) : (
                   <td key={iso} role="gridcell" aria-selected={iso === selected} className="p-0">
