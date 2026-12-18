@@ -12,6 +12,7 @@ export const searchBarApi = {
     { name: "defaultValue", type: "string", description: "The text to start with." },
     { name: "placeholder", type: "string", description: "Examples of what to type, not the label." },
     { name: "name", type: "string", defaultValue: '"q"', description: "Name the text is sent under." },
+    { name: "inputProps", type: "InputProps", description: "Anything else for the field, such as autoFocus, maxLength or a ref." },
     { name: "buttonLabel", type: "string", defaultValue: '"Search"', description: "Words on the button." },
   ],
 } as const satisfies ComponentDoc;

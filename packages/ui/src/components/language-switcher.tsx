@@ -36,13 +36,13 @@ export function LanguageSwitcher({
   disabled,
   className,
 }: LanguageSwitcherProps) {
-  const labelId = useId();
+  const triggerId = useId();
 
   return (
     <div data-slot="language-switcher" className={cn("grid gap-2", className)}>
-      <span id={labelId} className="text-sm font-medium text-foreground">
+      <label htmlFor={triggerId} className="text-sm font-medium text-foreground">
         {label}
-      </span>
+      </label>
       <Select
         value={value}
         defaultValue={defaultValue}
@@ -52,7 +52,7 @@ export function LanguageSwitcher({
           if (typeof next === "string") onValueChange?.(next);
         }}
       >
-        <SelectTrigger aria-labelledby={labelId}>
+        <SelectTrigger id={triggerId}>
           <SelectValue>
             {(code: unknown) => {
               const chosen = languages.find((language) => language.code === code);

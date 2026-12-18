@@ -28,14 +28,14 @@ export type BentoTileProps = ComponentProps<"div"> & {
 
 /**
  * A tile keeps its first child at the top and its last at the bottom.
- * Links take the tile's own text colour, and the edge only shows in the High contrast theme.
+ * The edge only shows in the High contrast theme. On a primary or accent tile, give a Link the class text-inherit.
  */
 export function BentoTile({ className, tone = "muted", size = "small", ...props }: BentoTileProps) {
   return (
     <div
       data-slot="bento-tile"
       className={cn(
-        "flex min-w-0 flex-col justify-between gap-8 rounded-xl border border-solid border-button-secondary-border p-6 sm:p-8 [&_a]:text-inherit",
+        "flex min-w-0 flex-col justify-between gap-8 rounded-xl border border-solid border-button-secondary-border p-6 sm:p-8",
         tones[tone],
         sizes[size],
         className,

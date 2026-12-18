@@ -11,15 +11,16 @@ const tones = {
   muted: "bg-muted text-foreground",
 } as const;
 
-export type CallToActionProps = Omit<ComponentProps<"section">, "title"> & {
+export type CallToActionProps = Omit<ComponentProps<"section">, "title" | "children"> & {
   title: ReactNode;
   description?: ReactNode;
+  actions?: ReactNode;
   tone?: keyof typeof tones | undefined;
   titleAs?: "h2" | "h3" | undefined;
 };
 
-/** The band that closes a page: what to do next, said once. Its children are the actions. */
-export function CallToAction({ className, title, description, tone = "secondary", titleAs: Title = "h2", children, ...props }: CallToActionProps) {
+/** The band that closes a page: what to do next, said once. */
+export function CallToAction({ className, title, description, tone = "secondary", titleAs: Title = "h2", actions, ...props }: CallToActionProps) {
   const titleId = useId();
 
   return (
@@ -39,7 +40,7 @@ export function CallToAction({ className, title, description, tone = "secondary"
         </Title>
         {hasRenderableContent(description) ? <div className="mt-3 max-w-md">{description}</div> : null}
       </div>
-      {hasRenderableContent(children) ? <div className="flex shrink-0 flex-wrap gap-3">{children}</div> : null}
+      {hasRenderableContent(actions) ? <div className="flex shrink-0 flex-wrap gap-3">{actions}</div> : null}
     </section>
   );
 }

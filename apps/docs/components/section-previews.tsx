@@ -27,8 +27,10 @@ import {
   Segment,
   SegmentedControl,
   SiteFooter,
+  SiteFooterLink,
   SiteFooterList,
   SiteHeader,
+  SiteHeaderLink,
   Skeleton,
 } from "@impravin22/ui";
 import type { ComponentSlug } from "@impravin22/ui/api";
@@ -47,8 +49,10 @@ function DrinkPhoto({ drink, alt = "", eager = false, className }: { drink: Drin
   return <img src={photo(drink.slug)} alt={alt} width={PHOTO_WIDTH} height={PHOTO_HEIGHT} loading={eager ? "eager" : "lazy"} className={className} />;
 }
 
-const thaiSunset = drinks[1];
-const matchaLatte = drinks[4];
+/** Looked up by name, so the picture and its description cannot drift apart if the list is reordered. */
+const drinkCalled = (slug: Drink["slug"]): Drink => drinks.find((drink) => drink.slug === slug) ?? drinks[0];
+const thaiSunset = drinkCalled("thai-sunset");
+const matchaLatte = drinkCalled("kyoto-matcha-latte");
 
 function ShopHeader({ base = "" }: Placed) {
   return (
@@ -61,9 +65,9 @@ function ShopHeader({ base = "" }: Placed) {
       }
     >
       {places.map((place) => (
-        <a key={place.id} href={to(base, place.id)}>
+        <SiteHeaderLink key={place.id} href={to(base, place.id)}>
           {place.label}
-        </a>
+        </SiteHeaderLink>
       ))}
     </SiteHeader>
   );
@@ -88,12 +92,12 @@ function ShopHero({ base = "", titleAs = "h1" }: Placed & { titleAs?: "h1" | "h2
       }
       media={
         <>
-          <DrinkPhoto drink={thaiSunset} eager alt="Thai Sunset, a Thai milk tea over tapioca pearls" className="ml-auto aspect-[4/5] w-4/5 rounded-xl object-cover" />
+          <DrinkPhoto drink={thaiSunset} eager alt="Thai Sunset, a Thai milk tea over tapioca pearls" className="ms-auto aspect-[4/5] w-4/5 rounded-xl object-cover" />
           <DrinkPhoto
             drink={matchaLatte}
             eager
             alt="Kyoto Matcha Latte, layered green over ice"
-            className="absolute bottom-8 left-0 aspect-[4/5] w-2/5 rounded-xl border-4 border-solid border-background object-cover shadow-lg"
+            className="absolute start-0 bottom-8 aspect-[4/5] w-2/5 rounded-xl border-4 border-solid border-background object-cover shadow-lg"
           />
         </>
       }
@@ -105,18 +109,27 @@ function ShopAnchors({ base = "" }: Placed) {
   return <AnchorLinks links={places.map((place) => ({ href: to(base, place.id), label: place.label }))} />;
 }
 
-function ShopFeatures({ base = "", titleAs = "h3" }: Placed & { titleAs?: "h2" | "h3" }) {
+function ShopFeatures({ base = "", titleAs = "h2" }: Placed & { titleAs?: "h2" | "h3" }) {
   return (
     <FeatureList>
-      <Feature titleAs={titleAs} title="Made to order" action={<Link href={to(base, "visit")}>Find the shop</Link>}>
-        Taiwanese bubble tea, made to order in Barrackpore.
-      </Feature>
-      <Feature titleAs={titleAs} title="Seven kinds of drink" action={<Link href={to(base, "menu")}>See the menu</Link>}>
-        Milk tea, fruit tea, soda, coffee, smoothies, matcha and chocolate.
-      </Feature>
-      <Feature titleAs={titleAs} title="Drinks that earn drinks" action={<Link href={to(base, "more")}>See how it works</Link>}>
-        Join in one order.
-      </Feature>
+      <Feature
+        titleAs={titleAs}
+        title="Made to order"
+        description="Taiwanese bubble tea, made to order in Barrackpore."
+        actions={<Link href={to(base, "visit")}>Find the shop</Link>}
+      />
+      <Feature
+        titleAs={titleAs}
+        title="Seven kinds of drink"
+        description="Milk tea, fruit tea, soda, coffee, smoothies, matcha and chocolate."
+        actions={<Link href={to(base, "menu")}>See the menu</Link>}
+      />
+      <Feature
+        titleAs={titleAs}
+        title="Drinks that earn drinks"
+        description="Join in one order."
+        actions={<Link href={to(base, "more")}>See how it works</Link>}
+      />
     </FeatureList>
   );
 }
@@ -201,7 +214,9 @@ function ShopBento({ base = "" }: Placed) {
         <div>
           <p className="max-w-sm text-lg">Our second shop opens soon. The opening date goes on Instagram first.</p>
           <p className="mt-4">
-            <Link href={to(base, "visit")}>See the new shop</Link>
+            <Link href={to(base, "visit")} className="text-inherit">
+              See the new shop
+            </Link>
           </p>
         </div>
       </BentoTile>
@@ -217,7 +232,9 @@ function ShopBento({ base = "" }: Placed) {
           <p className="mt-2 text-sm">50 to 200 cups for birthdays, weddings, fests and offices.</p>
         </div>
         <p className="text-sm">
-          <Link href={to(base, "visit")}>Plan an event</Link>
+          <Link href={to(base, "visit")} className="text-inherit">
+            Plan an event
+          </Link>
         </p>
       </BentoTile>
     </Bento>
@@ -253,14 +270,20 @@ const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=Blend+N+Bubb
 
 function ShopCallToAction({ base = "" }: Placed) {
   return (
-    <CallToAction title="Come by for a cup" description="Shop 6, 68/16 Feeder Road, Barrackpore. Open every day from 12 noon to 10 pm.">
-      <ButtonLink size="lg" href={DIRECTIONS}>
-        Get directions
-      </ButtonLink>
-      <ButtonLink size="lg" variant="outline" href={to(base, "menu")}>
-        See the menu
-      </ButtonLink>
-    </CallToAction>
+    <CallToAction
+      title="Come by for a cup"
+      description="Shop 6, 68/16 Feeder Road, Barrackpore. Open every day from 12 noon to 10 pm."
+      actions={
+        <>
+          <ButtonLink size="lg" href={DIRECTIONS}>
+            Get directions
+          </ButtonLink>
+          <ButtonLink size="lg" variant="outline" href={to(base, "menu")}>
+            See the menu
+          </ButtonLink>
+        </>
+      }
+    />
   );
 }
 
@@ -268,14 +291,14 @@ function ShopFooter({ base = "" }: Placed) {
   return (
     <SiteFooter brand="Blend N Bubbles" description="Taiwanese bubble tea, made to order in Barrackpore.">
       <SiteFooterList title="Shop">
-        <a href={to(base, "menu")}>Menu</a>
-        <a href={to(base, "visit")}>Order</a>
-        <a href={to(base, "more")}>Loyalty</a>
+        <SiteFooterLink href={to(base, "menu")}>Menu</SiteFooterLink>
+        <SiteFooterLink href={to(base, "visit")}>Order</SiteFooterLink>
+        <SiteFooterLink href={to(base, "more")}>Loyalty</SiteFooterLink>
       </SiteFooterList>
       <SiteFooterList title="About">
-        <a href={to(base, "story")}>Story</a>
-        <a href={to(base, "more")}>Stores</a>
-        <a href={to(base, "more")}>Events</a>
+        <SiteFooterLink href={to(base, "story")}>Story</SiteFooterLink>
+        <SiteFooterLink href={to(base, "more")}>Stores</SiteFooterLink>
+        <SiteFooterLink href={to(base, "more")}>Events</SiteFooterLink>
       </SiteFooterList>
     </SiteFooter>
   );
@@ -333,7 +356,7 @@ function ProductCardPreview() {
 export const sectionPreviews = {
   hero: () => <ShopHero base={TEMPLATE} titleAs="h2" />,
   "anchor-links": () => <ShopAnchors base={TEMPLATE} />,
-  "feature-list": () => <ShopFeatures base={TEMPLATE} />,
+  "feature-list": () => <ShopFeatures base={TEMPLATE} titleAs="h3" />,
   "product-card": ProductCardPreview,
   carousel: () => <MenuShelf base={TEMPLATE} />,
   bento: () => <ShopBento base={TEMPLATE} />,
@@ -378,21 +401,24 @@ export function ShopPage() {
         <ShopHero />
         <ShopAnchors />
         <section aria-label="What to expect" className="py-16">
-          <ShopFeatures titleAs="h2" />
+          <ShopFeatures />
         </section>
-        <section id="menu" aria-label="On the menu" className="scroll-mt-24 py-8">
+        <section id="menu" aria-label="On the menu" className="scroll-mt-36 py-8">
           <MenuShelf state={menuState} onRetry={() => setMenuState("ready")} />
         </section>
-        <section id="more" aria-label="Stores and events" className="scroll-mt-24 py-16">
+        <section id="more" aria-labelledby="more-heading" className="scroll-mt-36 py-16">
+          <h2 id="more-heading" className="mb-8 text-3xl font-semibold">
+            Stores and events
+          </h2>
           <ShopBento />
         </section>
-        <section id="story" aria-label="Our story" className="scroll-mt-24 py-16">
+        <section id="story" aria-label="Our story" className="scroll-mt-36 py-16">
           <ShopQuote />
         </section>
         <section aria-labelledby="questions-heading" className="py-16">
           <ShopQuestions />
         </section>
-        <div id="visit" className="scroll-mt-24">
+        <div id="visit" className="scroll-mt-36">
           <ShopCallToAction />
         </div>
         <section aria-labelledby="parts-heading" className="py-16">

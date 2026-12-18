@@ -1,3 +1,6 @@
+"use client";
+
+import { useRender } from "@base-ui/react/use-render";
 import { Children, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { childKey, hasRenderableContent } from "../lib/content";
@@ -22,14 +25,11 @@ export function SiteHeader({ className, brand, actions, label = "Main", children
       className={cn("flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-border py-4", className)}
       {...props}
     >
-      <div className="text-lg font-semibold text-foreground [&_a]:rounded-sm">{brand}</div>
+      <div className="text-lg font-semibold text-foreground">{brand}</div>
       {places.length > 0 ? (
         <nav aria-label={label} className="order-3 w-full sm:order-none sm:w-auto">
           {/* The role is written out because Safari drops list semantics once the bullets are gone. */}
-          <ul
-            role="list"
-            className="flex flex-wrap gap-x-6 gap-y-2 text-sm [&_a]:rounded-sm [&_a]:text-muted-foreground [&_a:hover]:text-foreground [&_a[aria-current=page]]:font-medium [&_a[aria-current=page]]:text-foreground"
-          >
+          <ul role="list" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {places.map((place, index) => (
               <li key={childKey(place, index)}>{place}</li>
             ))}
@@ -39,4 +39,23 @@ export function SiteHeader({ className, brand, actions, label = "Main", children
       {hasRenderableContent(actions) ? <div className="flex items-center gap-2">{actions}</div> : null}
     </header>
   );
+}
+
+export type SiteHeaderLinkProps = useRender.ComponentProps<"a">;
+
+/** One place in the header. It carries its own look, so a class of yours on it still wins. */
+export function SiteHeaderLink({ render, className, ...props }: SiteHeaderLinkProps) {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: {
+      "data-slot": "site-header-link",
+      ...props,
+      className: cn(
+        "rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "[&[aria-current]]:font-medium [&[aria-current]]:text-foreground forced-colors:[&[aria-current]]:underline",
+        className,
+      ),
+    },
+  });
 }

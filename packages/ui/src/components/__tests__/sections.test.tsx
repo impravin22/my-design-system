@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -13,12 +13,13 @@ import { LanguageSwitcher } from "../language-switcher";
 import { ProductCard } from "../product-card";
 import { Quote } from "../quote";
 import { SearchBar } from "../search-bar";
-import { SiteFooter, SiteFooterList } from "../site-footer";
-import { SiteHeader } from "../site-header";
+import { SiteFooter, SiteFooterLink, SiteFooterList } from "../site-footer";
+import { SiteHeader, SiteHeaderLink } from "../site-header";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  Reflect.deleteProperty(document.documentElement, "scrollHeight");
 });
 
 describe("Hero", () => {
@@ -52,73 +53,68 @@ describe("AnchorLinks", () => {
     { href: "#visit", label: "Visit" },
   ];
 
+  /** jsdom lays nothing out, so each section is told where its top is, and the page how long it is. */
+  const place = (tops: Record<string, number>, pageHeight = 5000) => {
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: pageHeight });
+    for (const [id, top] of Object.entries(tops)) {
+      const section = document.getElementById(id);
+      if (section) section.getBoundingClientRect = () => ({ top }) as DOMRect;
+    }
+    fireEvent.scroll(window);
+  };
+  const marked = () => screen.queryAllByRole("link", { current: "location" }).map((link) => link.textContent);
+  const page = (
+    <>
+      <AnchorLinks links={links} />
+      <section id="menu" />
+      <section id="visit" />
+    </>
+  );
+
   it("is a named set of links to places on the page", () => {
-    render(<AnchorLinks links={links} />);
-    const nav = screen.getByRole("navigation", { name: "On this page" });
-    expect(within(nav).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["#menu", "#visit"]);
-    expect(within(nav).getByRole("link", { name: "Menu" })).not.toHaveAttribute("aria-current");
-  });
-
-  it("marks the section that is in view", () => {
-    let report: IntersectionObserverCallback = () => undefined;
-    const observe = vi.fn();
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(callback: IntersectionObserverCallback) {
-          report = callback;
-        }
-        observe = observe;
-        disconnect = vi.fn();
-      },
-    );
-    render(
-      <>
-        <AnchorLinks links={links} aria-label="Sections" />
-        <section id="menu" />
-        <section id="visit" />
-      </>,
-    );
-    expect(observe).toHaveBeenCalledTimes(2);
-    const visit = document.getElementById("visit");
-    act(() => report([{ isIntersecting: true, target: visit } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
+    render(<AnchorLinks links={links} aria-label="Sections" />);
     const nav = screen.getByRole("navigation", { name: "Sections" });
-    expect(within(nav).getByRole("link", { name: "Visit" })).toHaveAttribute("aria-current", "location");
-    expect(within(nav).getByRole("link", { name: "Menu" })).not.toHaveAttribute("aria-current");
-
-    const menu = document.getElementById("menu");
-    act(() => report([{ isIntersecting: true, target: menu } as unknown as IntersectionObserverEntry], {} as IntersectionObserver));
-    expect(within(nav).getByRole("link", { name: "Menu" })).toHaveAttribute("aria-current", "location");
-    expect(within(nav).getByRole("link", { name: "Visit" })).not.toHaveAttribute("aria-current");
-
-    act(() =>
-      report(
-        [
-          { isIntersecting: false, target: menu },
-          { isIntersecting: false, target: visit },
-        ] as unknown as IntersectionObserverEntry[],
-        {} as IntersectionObserver,
-      ),
-    );
-    expect(within(nav).queryByRole("link", { current: "location" })).not.toBeInTheDocument();
+    expect(within(nav).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["#menu", "#visit"]);
+    expect(marked()).toEqual([]);
   });
 
-  it("finds a section whose address is written with percent signs", () => {
-    const observe = vi.fn();
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        observe = observe;
-        disconnect = vi.fn();
-      },
-    );
-    render(
+  it("marks the section being read, and none above the first or once it is left behind", () => {
+    render(page);
+    place({ menu: 900, visit: 1800 });
+    expect(marked()).toEqual([]);
+    place({ menu: 100, visit: 1000 });
+    expect(marked()).toEqual(["Menu"]);
+    place({ menu: -900, visit: 50 });
+    expect(marked()).toEqual(["Visit"]);
+    place({ menu: 900, visit: 1800 });
+    expect(marked()).toEqual([]);
+  });
+
+  it("marks a short last section at the very end of the page", () => {
+    render(page);
+    // The page is as long as the screen, so the last section can never reach the reading line.
+    place({ menu: -400, visit: 500 }, window.innerHeight);
+    expect(marked()).toEqual(["Visit"]);
+  });
+
+  it("finds a section that arrives later, and one whose address is written with percent signs", () => {
+    const { rerender } = render(<AnchorLinks links={[{ href: "#%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", label: "Menu" }]} />);
+    rerender(
       <>
         <AnchorLinks links={[{ href: "#%E0%A6%AE%E0%A7%87%E0%A6%A8%E0%A7%81", label: "Menu" }]} />
         <section id="মেনু" />
       </>,
     );
-    expect(observe).toHaveBeenCalledWith(document.getElementById("মেনু"));
+    place({ মেনু: 10 });
+    expect(marked()).toEqual(["Menu"]);
+  });
+
+  it("stops listening when it leaves the page", () => {
+    const stop = vi.spyOn(window, "removeEventListener");
+    const { unmount } = render(page);
+    unmount();
+    expect(stop.mock.calls.map((call) => call[0])).toEqual(expect.arrayContaining(["scroll", "resize"]));
+    stop.mockRestore();
   });
 });
 
@@ -126,16 +122,12 @@ describe("FeatureList", () => {
   it("gives each feature a heading, its text and an action", () => {
     render(
       <FeatureList>
-        <Feature title="Made to order" action={<a href="#visit">Find the shop</a>}>
-          Taiwanese bubble tea, made to order.
-        </Feature>
-        <Feature title="Seven kinds of drink" titleAs="h2">
-          Milk tea, fruit tea and more.
-        </Feature>
+        <Feature title="Made to order" description="Taiwanese bubble tea, made to order." actions={<a href="#visit">Find the shop</a>} />
+        <Feature title="Seven kinds of drink" titleAs="h3" description="Milk tea, fruit tea and more." />
       </FeatureList>,
     );
-    expect(screen.getByRole("heading", { level: 3, name: "Made to order" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Seven kinds of drink" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Made to order" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Seven kinds of drink" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Find the shop" })).toHaveAttribute("href", "#visit");
     expect(screen.getByText("Milk tea, fruit tea and more.")).toBeInTheDocument();
   });
@@ -191,10 +183,15 @@ describe("Carousel", () => {
     fireEvent.scroll(strip);
   };
 
-  it("is a named list that takes focus, with one item for each child", () => {
+  it("is a named list with one item for each child, and takes focus once there is something to scroll", () => {
     shelf();
     const strip = screen.getByRole("list", { name: "Drinks on the menu" });
+    // jsdom gives it no size, so everything is in view: no tab stop, and the buttons are hidden.
+    expect(strip).not.toHaveAttribute("tabindex");
+    expect(screen.getByRole("button", { name: "More drinks", hidden: true }).parentElement).toHaveClass("hidden");
+    sized(strip, 0);
     expect(strip).toHaveAttribute("tabindex", "0");
+    expect(screen.getByRole("button", { name: "More drinks" }).parentElement).not.toHaveClass("hidden");
     expect(within(strip).getAllByRole("listitem")).toHaveLength(3);
     expect(screen.getByRole("heading", { name: "On the menu" })).toBeInTheDocument();
   });
@@ -238,8 +235,27 @@ describe("Carousel", () => {
       clientWidth: { configurable: true, value: 400 },
       scrollLeft: { configurable: true, writable: true, value: 0 },
     });
-    await user.click(screen.getByRole("button", { name: "More drinks" }));
+    await user.click(screen.getByRole("button", { name: "More drinks", hidden: true }));
     expect(scrollBy).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows nothing when it has nothing to show", () => {
+    const { container } = render(<Carousel label="Drinks on the menu">{[]}</Carousel>);
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("moves the other way in right-to-left text", async () => {
+    const user = userEvent.setup();
+    shelf();
+    const strip = screen.getByRole("list", { name: "Drinks on the menu" });
+    strip.style.direction = "rtl";
+    const scrollBy = vi.fn();
+    strip.scrollBy = scrollBy;
+    sized(strip, -300);
+    await user.click(screen.getByRole("button", { name: "More drinks" }));
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: -320, behavior: "smooth" });
+    await user.click(screen.getByRole("button", { name: "Earlier drinks" }));
+    expect(scrollBy).toHaveBeenLastCalledWith({ left: 320, behavior: "smooth" });
   });
 
   it("does not glide for someone who asked for less motion", async () => {
@@ -314,15 +330,17 @@ describe("Quote", () => {
 
 describe("CallToAction", () => {
   it("is a region named by its heading, with its actions", () => {
-    render(
-      <CallToAction title="Come by for a cup" description="Open every day.">
-        <Button>Get directions</Button>
-      </CallToAction>,
-    );
+    render(<CallToAction title="Come by for a cup" description="Open every day." actions={<Button>Get directions</Button>} />);
     const band = screen.getByRole("region", { name: "Come by for a cup" });
     expect(within(band).getByRole("heading", { level: 2, name: "Come by for a cup" })).toBeInTheDocument();
     expect(within(band).getByText("Open every day.")).toBeInTheDocument();
     expect(within(band).getByRole("button", { name: "Get directions" })).toBeInTheDocument();
+  });
+
+  it("can sit lower in the outline, and needs nothing but a title", () => {
+    render(<CallToAction title="Order ahead" titleAs="h3" />);
+    expect(screen.getByRole("heading", { level: 3, name: "Order ahead" })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
 
@@ -330,10 +348,12 @@ describe("SiteHeader", () => {
   it("is a banner with the name, a named list of places and an action", () => {
     render(
       <SiteHeader brand={<a href="/">Blend N Bubbles</a>} actions={<Button>Order</Button>}>
-        <a href="/menu" aria-current="page">
+        <SiteHeaderLink href="/menu" aria-current="page">
           Menu
-        </a>
-        <a href="/story">Story</a>
+        </SiteHeaderLink>
+        <SiteHeaderLink render={<a href="/story" data-router="yes" />} className="text-destructive">
+          Story
+        </SiteHeaderLink>
       </SiteHeader>,
     );
     const banner = screen.getByRole("banner");
@@ -342,6 +362,11 @@ describe("SiteHeader", () => {
     expect(within(nav).getAllByRole("listitem")).toHaveLength(2);
     expect(within(nav).getByRole("link", { name: "Menu" })).toHaveAttribute("aria-current", "page");
     expect(within(banner).getByRole("button", { name: "Order" })).toBeInTheDocument();
+    // A class of the consumer's wins over the link's own colour, and a router link keeps its own attributes.
+    const story = within(nav).getByRole("link", { name: "Story" });
+    expect(story).toHaveClass("text-destructive");
+    expect(story).not.toHaveClass("text-muted-foreground");
+    expect(story).toHaveAttribute("data-router", "yes");
   });
 
   it("has no navigation without places, and takes another name for it", () => {
@@ -349,7 +374,7 @@ describe("SiteHeader", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     rerender(
       <SiteHeader brand="Blend N Bubbles" label="Shop">
-        <a href="/menu">Menu</a>
+        <SiteHeaderLink href="/menu">Menu</SiteHeaderLink>
       </SiteHeader>,
     );
     expect(screen.getByRole("navigation", { name: "Shop" })).toBeInTheDocument();
@@ -357,23 +382,30 @@ describe("SiteHeader", () => {
 });
 
 describe("SiteFooter", () => {
-  it("closes the page with the name and lists of links named by their titles", () => {
+  it("closes the page with the name and one navigation holding lists named by their titles", () => {
     render(
       <SiteFooter brand="Blend N Bubbles" description="Taiwanese bubble tea, made to order.">
         <SiteFooterList title="Shop">
-          <a href="/menu">Menu</a>
-          <a href="/order">Order</a>
+          <SiteFooterLink href="/menu">Menu</SiteFooterLink>
+          <SiteFooterLink href="/order">Order</SiteFooterLink>
         </SiteFooterList>
         <SiteFooterList title="About">
-          <a href="/story">Story</a>
+          <SiteFooterLink href="/story">Story</SiteFooterLink>
         </SiteFooterList>
       </SiteFooter>,
     );
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText("Taiwanese bubble tea, made to order.")).toBeInTheDocument();
-    const shop = within(footer).getByRole("navigation", { name: "Shop" });
-    expect(within(shop).getAllByRole("listitem")).toHaveLength(2);
-    expect(within(footer).getByRole("navigation", { name: "About" })).toBeInTheDocument();
+    expect(within(footer).getAllByRole("navigation")).toHaveLength(1);
+    const nav = within(footer).getByRole("navigation", { name: "Footer" });
+    expect(within(within(nav).getByRole("list", { name: "Shop" })).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(nav).getByRole("list", { name: "About" })).toBeInTheDocument();
+    expect(within(nav).getByRole("link", { name: "Order" })).toHaveAttribute("href", "/order");
+  });
+
+  it("has no navigation without lists", () => {
+    render(<SiteFooter brand="Blend N Bubbles" />);
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 });
 
@@ -383,7 +415,7 @@ describe("SearchBar", () => {
     const onSearch = vi.fn();
     const onValueChange = vi.fn();
     render(<SearchBar label="Search the menu" placeholder="Matcha, mango" onSearch={onSearch} onValueChange={onValueChange} />);
-    const field = within(screen.getByRole("search")).getByRole("searchbox", { name: "Search the menu" });
+    const field = within(screen.getByRole("search", { name: "Search the menu" })).getByRole("searchbox", { name: "Search the menu" });
     await user.type(field, "  matcha ");
     expect(onValueChange).toHaveBeenLastCalledWith("  matcha ");
     await user.click(screen.getByRole("button", { name: "Search" }));
@@ -401,6 +433,15 @@ describe("SearchBar", () => {
     const submitted = fireEvent.submit(form);
     expect(submitted).toBe(true);
     expect(screen.getByRole("button", { name: "Find" })).toHaveAttribute("type", "submit");
+  });
+
+  it("reads a field sent under another name, and passes other things on to the field", async () => {
+    const user = userEvent.setup();
+    const onSearch = vi.fn();
+    render(<SearchBar label="Search the menu" name="drink" defaultValue="mango" onSearch={onSearch} inputProps={{ maxLength: 20 }} />);
+    expect(screen.getByRole("searchbox")).toHaveAttribute("maxlength", "20");
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(onSearch).toHaveBeenCalledWith("mango");
   });
 
   it("can be kept by its parent", async () => {
@@ -458,15 +499,13 @@ describe("sections", () => {
     const { container } = render(
       <>
         <SiteHeader brand={<a href="/">Blend N Bubbles</a>} actions={<Button>Order</Button>}>
-          <a href="/menu">Menu</a>
+          <SiteHeaderLink href="/menu">Menu</SiteHeaderLink>
         </SiteHeader>
         <main>
           <Hero title="Every bubble tells a story" description="Taiwanese bubble tea." media={<img src="/t.webp" alt="Thai Sunset" />} />
           <AnchorLinks links={[{ href: "#menu", label: "Menu" }]} />
           <FeatureList>
-            <Feature title="Made to order" titleAs="h2">
-              Made to order in Barrackpore.
-            </Feature>
+            <Feature title="Made to order" description="Made to order in Barrackpore." />
           </FeatureList>
           <section id="menu" aria-label="Menu">
             <Carousel label="Drinks on the menu" heading={<h2>On the menu</h2>}>
@@ -480,15 +519,13 @@ describe("sections", () => {
             </BentoTile>
           </Bento>
           <Quote source="Our story">Started by three Indians living in Taiwan.</Quote>
-          <CallToAction title="Come by for a cup">
-            <Button>Get directions</Button>
-          </CallToAction>
+          <CallToAction title="Come by for a cup" actions={<Button>Get directions</Button>} />
           <SearchBar label="Search the menu" />
           <LanguageSwitcher languages={[{ code: "en", name: "English" }]} defaultValue="en" />
         </main>
         <SiteFooter brand="Blend N Bubbles">
           <SiteFooterList title="Shop">
-            <a href="/menu">Menu</a>
+            <SiteFooterLink href="/menu">Menu</SiteFooterLink>
           </SiteFooterList>
         </SiteFooter>
       </>,

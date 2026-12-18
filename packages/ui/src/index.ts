@@ -102,10 +102,10 @@ export {
 } from "./components/sheet";
 export { SideNavigation, SideNavigationItem } from "./components/side-navigation";
 export type { SideNavigationItemProps, SideNavigationProps } from "./components/side-navigation";
-export { SiteFooter, SiteFooterList } from "./components/site-footer";
-export type { SiteFooterListProps, SiteFooterProps } from "./components/site-footer";
-export { SiteHeader } from "./components/site-header";
-export type { SiteHeaderProps } from "./components/site-header";
+export { SiteFooter, SiteFooterLink, SiteFooterList } from "./components/site-footer";
+export type { SiteFooterLinkProps, SiteFooterListProps, SiteFooterProps } from "./components/site-footer";
+export { SiteHeader, SiteHeaderLink } from "./components/site-header";
+export type { SiteHeaderLinkProps, SiteHeaderProps } from "./components/site-header";
 export { Skeleton } from "./components/skeleton";
 export type { SkeletonProps } from "./components/skeleton";
 export { Slider } from "./components/slider";

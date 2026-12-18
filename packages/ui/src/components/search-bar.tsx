@@ -3,7 +3,7 @@
 import { useId, type ComponentProps } from "react";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
-import { Input } from "./input";
+import { Input, type InputProps } from "./input";
 import { searchBarApi } from "./search-bar.api";
 
 export { searchBarApi };
@@ -17,6 +17,7 @@ export type SearchBarProps = Omit<ComponentProps<"form">, "onSubmit" | "children
   defaultValue?: string | undefined;
   onValueChange?: ((value: string) => void) | undefined;
   onSearch?: ((query: string) => void) | undefined;
+  inputProps?: Omit<InputProps, "id" | "type" | "name" | "value" | "defaultValue" | "onChange" | "placeholder"> | undefined;
 };
 
 /** A search form. Without onSearch it is a plain form that goes to its action, so it works before any script loads. */
@@ -30,6 +31,7 @@ export function SearchBar({
   defaultValue,
   onValueChange,
   onSearch,
+  inputProps,
   ...props
 }: SearchBarProps) {
   const inputId = useId();
@@ -38,6 +40,7 @@ export function SearchBar({
     <form
       data-slot="search-bar"
       role="search"
+      aria-label={label}
       className={cn("flex gap-2", className)}
       {...props}
       onSubmit={(event) => {
@@ -51,6 +54,7 @@ export function SearchBar({
         {label}
       </label>
       <Input
+        {...inputProps}
         id={inputId}
         type="search"
         name={name}

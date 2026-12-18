@@ -63,6 +63,10 @@ export function Carousel({
     return () => watcher.disconnect();
   }, [measure, items.length]);
 
+  if (items.length === 0) return null;
+  // With everything in view there is nothing to scroll, so it takes no focus and shows no buttons.
+  const still = atStart && atEnd;
+
   const step = (direction: 1 | -1) => {
     const strip = track.current;
     if (!strip) return;
@@ -79,14 +83,14 @@ export function Carousel({
       <div className="flex items-end justify-between gap-6">
         <div className="min-w-0">{hasRenderableContent(heading) ? heading : null}</div>
         {/* At an end a button stays focusable and says so, because a disabled one would drop keyboard focus. */}
-        <div className="flex shrink-0 gap-2">
+        <div className={cn("flex shrink-0 gap-2", still && "hidden")}>
           <Button
             variant="outline"
             size="icon"
             aria-label={previousLabel}
             aria-disabled={atStart ? true : undefined}
             onClick={() => step(-1)}
-            className="aria-disabled:cursor-default aria-disabled:opacity-50"
+            className="aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-background"
           >
             <ChevronLeftIcon className="rtl:-scale-x-100" />
           </Button>
@@ -96,7 +100,7 @@ export function Carousel({
             aria-label={nextLabel}
             aria-disabled={atEnd ? true : undefined}
             onClick={() => step(1)}
-            className="aria-disabled:cursor-default aria-disabled:opacity-50"
+            className="aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-background"
           >
             <ChevronRightIcon className="rtl:-scale-x-100" />
           </Button>
@@ -106,13 +110,13 @@ export function Carousel({
       <ul
         ref={track}
         role="list"
-        tabIndex={0}
+        tabIndex={still ? undefined : 0}
         aria-label={label}
         onScroll={measure}
-        className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto rounded-lg pb-4 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="-mx-1 mt-7 flex snap-x snap-mandatory scroll-px-1 gap-6 overflow-x-auto rounded-lg px-1 pt-1 pb-4 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         {items.map((item, index) => (
-          <li key={childKey(item, index)} className={cn("w-56 shrink-0 snap-start sm:w-64", itemClassName)}>
+          <li key={childKey(item, index)} className={cn("w-60 shrink-0 snap-start", itemClassName)}>
             {item}
           </li>
         ))}

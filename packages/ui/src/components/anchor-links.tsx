@@ -16,37 +16,9 @@ export type AnchorLinksProps = Omit<ComponentProps<"nav">, "children"> & {
 };
 
 const BETWEEN_IDS = "\n";
-/** A band a little above the middle of the screen, where the eye is while reading. */
-const READING_BAND = "-40% 0px -55% 0px";
-
-/** The id of the section in the reading band. Ids come as one string, so a new array each render does not start it again. */
-function useSectionInView(ids: string): string | undefined {
-  const [inView, setInView] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    if (ids === "" || typeof IntersectionObserver === "undefined") return undefined;
-    const order = ids.split(BETWEEN_IDS);
-    const visible = new Set<string>();
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        }
-        // The first one down the page wins, and none is marked once they have all left.
-        setInView(order.find((id) => visible.has(id)));
-      },
-      { rootMargin: READING_BAND },
-    );
-    for (const id of order) {
-      const section = document.getElementById(id);
-      if (section) watcher.observe(section);
-    }
-    return () => watcher.disconnect();
-  }, [ids]);
-
-  return inView;
-}
+/** A section counts as reached once its top has passed this share of the screen height. */
+const READING_LINE = 0.35;
+const END_SLACK = 2;
 
 /** The id an href points at on this page. An address written with percent signs is read back first. */
 function idOf(href: string): string | undefined {
@@ -59,9 +31,46 @@ function idOf(href: string): string | undefined {
 }
 
 /**
- * Links to places on the same page. The one in view is marked for the eye and for screen readers.
- * The sections have to be on the page when the links mount.
+ * The section being read: the lowest one whose top has passed the reading line.
+ * At the very end of the page a short last section may never reach the line, so the lowest one on screen wins.
  */
+function sectionInView(ids: readonly string[]): string | undefined {
+  const line = window.innerHeight * READING_LINE;
+  const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - END_SLACK;
+  let reached: { id: string; top: number } | undefined;
+  let lowestOnScreen: { id: string; top: number } | undefined;
+  for (const id of ids) {
+    const section = document.getElementById(id);
+    if (!section) continue;
+    const top = section.getBoundingClientRect().top;
+    if (top <= line && (!reached || top > reached.top)) reached = { id, top };
+    if (top < window.innerHeight && (!lowestOnScreen || top > lowestOnScreen.top)) lowestOnScreen = { id, top };
+  }
+  return atEnd && lowestOnScreen ? lowestOnScreen.id : reached?.id;
+}
+
+/** Ids come as one string, so a new array on each render does not start the listeners again. */
+function useSectionInView(ids: string): string | undefined {
+  const [inView, setInView] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    if (ids === "") return undefined;
+    const order = ids.split(BETWEEN_IDS);
+    // Sections are looked up on each read, so one that arrives later is still found.
+    const read = () => setInView(sectionInView(order));
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [ids]);
+
+  return inView;
+}
+
+/** Links to places on the same page. The section being read is marked for the eye and for screen readers. */
 export function AnchorLinks({ className, links, ...props }: AnchorLinksProps) {
   const ids = links.flatMap((link) => idOf(link.href) ?? []);
   const inView = useSectionInView(ids.join(BETWEEN_IDS));
@@ -76,7 +85,7 @@ export function AnchorLinks({ className, links, ...props }: AnchorLinksProps) {
             <a
               href={link.href}
               aria-current={inView !== undefined && idOf(link.href) === inView ? "location" : undefined}
-              className="inline-block border-b-2 border-solid border-transparent py-3 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:text-foreground"
+              className="inline-block border-b-2 border-solid border-transparent py-3 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:font-medium aria-[current=location]:text-foreground forced-colors:aria-[current=location]:border-[Highlight]"
             >
               {link.label}
             </a>
