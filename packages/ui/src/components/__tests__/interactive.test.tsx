@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Calendar, DatePicker } from "../date-picker";
 import { Description, Field, Label } from "../field";
@@ -53,7 +54,68 @@ describe("Pagination", () => {
     expect(within(bar).getByRole("link", { name: "Page 12" })).toHaveAttribute("href", "?page=12");
     expect(within(bar).getByRole("link", { name: "Page 2" })).not.toHaveAttribute("aria-current");
     expect(within(bar).getByRole("link", { name: "Next page" })).toHaveAttribute("href", "?page=2");
-    expect(within(bar).getByRole("button", { name: "Previous page" })).toBeDisabled();
+    expect(within(bar).getByRole("button", { name: "Previous page" })).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("builds addresses from a template a server component can pass", () => {
+    render(<Pagination page={2} count={3} hrefTemplate="/orders?page={page}&from={page}" />);
+    expect(screen.getByRole("link", { name: "Page 3" })).toHaveAttribute("href", "/orders?page=3&from=3");
+    expect(screen.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", "/orders?page=1&from=1");
+  });
+
+  it("leaves this page alone when a link is opened in a new tab", async () => {
+    const user = userEvent.setup();
+    const onPageChange = vi.fn();
+    render(
+      <Pagination
+        page={2}
+        count={3}
+        getHref={(page) => `?page=${page}`}
+        onPageChange={onPageChange}
+        linkRender={<a onClick={(event) => event.preventDefault()} />}
+      />,
+    );
+    await user.keyboard("{Meta>}");
+    await user.click(screen.getByRole("link", { name: "Page 3" }));
+    await user.keyboard("{/Meta}");
+    expect(onPageChange).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("link", { name: "Page 3" }));
+    expect(onPageChange).toHaveBeenCalledWith(3);
+  });
+
+  it("keeps keyboard focus when it reaches an end", async () => {
+    const user = userEvent.setup();
+    function Orders() {
+      const [page, setPage] = useState(2);
+      return <Pagination page={page} count={3} onPageChange={setPage} />;
+    }
+    render(<Orders />);
+    const previous = screen.getByRole("button", { name: "Previous page" });
+    previous.focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    expect(previous).toHaveFocus();
+  });
+
+  it("moves focus to the current page when the link that was used is replaced", async () => {
+    const user = userEvent.setup();
+    function Orders() {
+      const [page, setPage] = useState(2);
+      return (
+        <Pagination
+          page={page}
+          count={3}
+          getHref={(shown) => `?page=${shown}`}
+          onPageChange={setPage}
+          linkRender={<a onClick={(event) => event.preventDefault()} />}
+        />
+      );
+    }
+    render(<Orders />);
+    screen.getByRole("link", { name: "Previous page" }).focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("link", { name: "Page 1" })).toHaveFocus();
   });
 
   it("uses buttons and reports the page when there is no address to keep", async () => {
@@ -73,7 +135,7 @@ describe("Pagination", () => {
     const onPageChange = vi.fn();
     render(<Pagination page={12} count={12} onPageChange={onPageChange} />);
     const next = screen.getByRole("button", { name: "Next page" });
-    expect(next).toBeDisabled();
+    expect(next).toHaveAttribute("aria-disabled", "true");
     await user.click(next);
     expect(onPageChange).not.toHaveBeenCalled();
   });
@@ -95,7 +157,7 @@ describe("Pagination", () => {
         page={2}
         count={3}
         getHref={(page) => `/orders/${page}`}
-        render={<a data-router="yes" />}
+        linkRender={<a data-router="yes" />}
         previousLabel="Back"
         nextLabel="On"
         pageLabel={(page) => `Sheet ${page}`}
@@ -172,10 +234,29 @@ describe("SegmentedControl", () => {
     const onValueChange = vi.fn();
     render(strip(onValueChange));
     await user.click(screen.getByRole("radio", { name: "This month" }));
-    expect(onValueChange).toHaveBeenLastCalledWith("month", expect.anything());
+    expect(onValueChange).toHaveBeenLastCalledWith("month");
     expect(screen.getByRole("radio", { name: "This month" })).toBeChecked();
     await user.keyboard("{ArrowLeft}");
     expect(screen.getByRole("radio", { name: "This week" })).toBeChecked();
+  });
+});
+
+describe("SegmentedControl in a form", () => {
+  it("hands its handler a string, and takes its help text from a field", async () => {
+    const user = userEvent.setup();
+    const chosen: string[] = [];
+    render(
+      <Field>
+        <SegmentedControl label="Period" defaultValue="today" onValueChange={(value) => chosen.push(value.toUpperCase())}>
+          <Segment value="today">Today</Segment>
+          <Segment value="week">This week</Segment>
+        </SegmentedControl>
+        <Description>Sales are counted from midnight.</Description>
+      </Field>,
+    );
+    expect(screen.getByRole("radiogroup", { name: "Period" })).toHaveAccessibleDescription("Sales are counted from midnight.");
+    await user.click(screen.getByRole("radio", { name: "This week" }));
+    expect(chosen).toEqual(["WEEK"]);
   });
 });
 
@@ -283,13 +364,65 @@ describe("Calendar", () => {
     render(<Calendar defaultValue="2026-12-21" min="2026-12-19" max="2026-12-23" onValueChange={onValueChange} />);
     expect(day("18 December 2026")).toBeDisabled();
     expect(day("24 December 2026")).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Previous month" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Next month" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Previous month" })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "Next month" })).toHaveAttribute("aria-disabled", "true");
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("grid", { name: "December 2026" })).toBeInTheDocument();
     await user.click(day("24 December 2026"));
     expect(onValueChange).not.toHaveBeenCalled();
     day("21 December 2026").focus();
     await user.keyboard("{PageDown}");
     expect(day("23 December 2026")).toHaveFocus();
+  });
+
+  it("leaves focus on a month button after a key that went nowhere", async () => {
+    const user = userEvent.setup();
+    render(<Calendar defaultValue="2026-12-21" />);
+    day("21 December 2026").focus();
+    await user.keyboard("{Home}");
+    expect(day("21 December 2026")).toHaveFocus();
+    const next = screen.getByRole("button", { name: "Next month" });
+    await user.click(next);
+    expect(screen.getByRole("grid", { name: "January 2027" })).toBeInTheDocument();
+    expect(next).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("grid", { name: "February 2027" })).toBeInTheDocument();
+    expect(next).toHaveFocus();
+  });
+
+  it("leaves the browser its own keys", async () => {
+    const user = userEvent.setup();
+    render(<Calendar defaultValue="2026-12-21" />);
+    day("21 December 2026").focus();
+    await user.keyboard("{Alt>}{ArrowLeft}{/Alt}{Control>}{PageDown}{/Control}");
+    expect(day("21 December 2026")).toHaveFocus();
+    expect(screen.getByRole("grid", { name: "December 2026" })).toBeInTheDocument();
+  });
+
+  it("says which day is chosen on the day itself", () => {
+    render(<Calendar defaultValue="2026-12-21" />);
+    expect(day("21 December 2026")).toHaveAttribute("aria-pressed", "true");
+    expect(day("22 December 2026")).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("stays on the last day it can write", async () => {
+    const user = userEvent.setup();
+    render(<Calendar defaultValue="9999-12-31" />);
+    day("31 December 9999").focus();
+    await user.keyboard("{ArrowRight}{PageDown}");
+    await user.click(screen.getByRole("button", { name: "Next month" }));
+    expect(screen.getByRole("grid", { name: "December 9999" })).toBeInTheDocument();
+  });
+
+  it("ignores a last day that comes before the first", () => {
+    render(<Calendar defaultValue="2026-12-21" min="2026-12-20" max="2026-12-01" />);
+    expect(day("19 December 2026")).toBeDisabled();
+    expect(day("25 December 2026")).toBeEnabled();
+  });
+
+  it("falls back to its own language for one the runtime does not know", () => {
+    render(<Calendar defaultValue="2026-12-21" locale="en_GB" />);
+    expect(screen.getByRole("grid", { name: "December 2026" })).toBeInTheDocument();
   });
 
   it("marks today, and opens on today when it has no value", () => {
@@ -368,6 +501,62 @@ describe("DatePicker", () => {
     );
     const trigger = screen.getByRole("button", { name: "Pickup day" });
     expect(trigger).toHaveAccessibleDescription("21 December 2026 We open at noon.");
+  });
+
+  it("reads out the day when something else names the field", () => {
+    render(
+      <>
+        <DatePicker aria-label="Start date" defaultValue="2026-12-21" />
+        <label htmlFor="end">End date</label>
+        <DatePicker id="end" defaultValue="2026-12-24" />
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Start date" })).toHaveAccessibleDescription("21 December 2026");
+    expect(screen.getByRole("button", { name: "End date" })).toHaveAccessibleDescription("24 December 2026");
+  });
+
+  it("is cleared by a parent that sets its value back to nothing", async () => {
+    const user = userEvent.setup();
+    function Pickup() {
+      const [value, setValue] = useState<string | undefined>(undefined);
+      return (
+        <>
+          <DatePicker value={value} onValueChange={setValue} defaultValue="2026-12-21" name="pickup" />
+          <button type="button" onClick={() => setValue(undefined)}>
+            Clear
+          </button>
+        </>
+      );
+    }
+    render(<Pickup />);
+    await user.click(screen.getByRole("button", { name: "21 December 2026" }));
+    await screen.findByRole("dialog");
+    await user.keyboard("{ArrowRight}{Enter}");
+    expect(screen.getByRole("button", { name: "22 December 2026" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.getByRole("button", { name: "Pick a date" })).toBeInTheDocument();
+    expect(document.querySelector('input[name="pickup"]')).toHaveValue("");
+  });
+
+  it("shows no day for null, and keeps a disabled day out of the form", () => {
+    render(
+      <form data-testid="form">
+        <DatePicker value={null} defaultValue="2026-12-21" />
+        <DatePicker name="due" defaultValue="2026-12-24" disabled />
+      </form>,
+    );
+    expect(screen.getByRole("button", { name: "Pick a date" })).toBeInTheDocument();
+    expect(document.querySelector('input[name="due"]')).toBeDisabled();
+    expect(new FormData(screen.getByTestId<HTMLFormElement>("form")).get("due")).toBeNull();
+  });
+
+  it("names its month buttons in the language it is given", async () => {
+    const user = userEvent.setup();
+    render(<DatePicker defaultValue="2026-12-21" locale="fr-FR" previousLabel="Mois précédent" nextLabel="Mois suivant" />);
+    await user.click(screen.getByRole("button", { name: "21 décembre 2026" }));
+    await screen.findByRole("dialog");
+    expect(screen.getByRole("button", { name: "Mois précédent" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mois suivant" })).toBeInTheDocument();
   });
 
   it("does not open when disabled, and ignores a value that is not a day", async () => {

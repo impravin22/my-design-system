@@ -4,33 +4,51 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import type { ComponentProps } from "react";
 import { cn } from "../lib/cn";
+import { useFieldControl } from "../lib/field-context";
 import { segmentedControlApi } from "./segmented-control.api";
 
 export { segmentedControlApi };
 
 type GroupProps = ComponentProps<typeof RadioGroupPrimitive>;
 
-export type SegmentedControlProps = Omit<GroupProps, "className" | "aria-label"> & {
+/** Values are strings here. The primitive would take anything, which hides a wrong value from the type checker. */
+export type SegmentedControlProps = Omit<GroupProps, "className" | "aria-label" | "value" | "defaultValue" | "onValueChange"> & {
   className?: string | undefined;
   label: string;
+  value?: string | undefined;
+  defaultValue?: string | undefined;
+  onValueChange?: ((value: string) => void) | undefined;
 };
 
 /** A radio group drawn as one strip, so the arrow keys move the choice. */
-export function SegmentedControl({ className, label, ...props }: SegmentedControlProps) {
+export function SegmentedControl({ className, label, onValueChange, id, ...props }: SegmentedControlProps) {
+  const field = useFieldControl({
+    id,
+    "aria-describedby": props["aria-describedby"],
+    "aria-invalid": props["aria-invalid"],
+  });
+
   return (
     <RadioGroupPrimitive
       data-slot="segmented-control"
       aria-label={label}
       className={cn("inline-flex max-w-full gap-1 overflow-x-auto rounded-md bg-muted p-1", className)}
       {...props}
+      id={field.id}
+      aria-describedby={field["aria-describedby"]}
+      aria-invalid={field["aria-invalid"]}
+      onValueChange={(next) => {
+        if (typeof next === "string") onValueChange?.(next);
+      }}
     />
   );
 }
 
 type SegmentRootProps = ComponentProps<typeof RadioPrimitive.Root>;
 
-export type SegmentProps = Omit<SegmentRootProps, "className"> & {
+export type SegmentProps = Omit<SegmentRootProps, "className" | "value"> & {
   className?: string | undefined;
+  value: string;
 };
 
 export function Segment({ className, ...props }: SegmentProps) {

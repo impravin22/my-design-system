@@ -11,6 +11,11 @@
       "import": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./page-range": {
+      "types": "./src/lib/page-range.ts",
+      "import": "./src/lib/page-range.ts",
+      "default": "./src/lib/page-range.ts"
+    },
     "./api": {
       "types": "./src/api.ts",
       "import": "./src/api.ts",

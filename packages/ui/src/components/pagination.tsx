@@ -1,83 +1,85 @@
 "use client";
 
 import { useRender } from "@base-ui/react/use-render";
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useRef, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { ChevronLeftIcon, ChevronRightIcon, MoreIcon } from "../lib/icons";
+import { pageRange, type PageToken } from "../lib/page-range";
 import { paginationApi } from "./pagination.api";
 
-export { paginationApi };
+export { pageRange, paginationApi };
+export type { PageToken };
 
-export type PageToken = number | "gap";
+const PAGE_SLOT = "{page}";
 
-/** The first page, the last page and a window round the current one. A gap that would hide one page shows that page. */
-export function pageRange(page: number, count: number, siblings = 1): PageToken[] {
-  if (!Number.isFinite(page) || !Number.isFinite(count) || !Number.isFinite(siblings)) return [];
-  const total = Math.max(0, Math.floor(count));
-  if (total === 0) return [];
-  const current = Math.min(Math.max(1, Math.floor(page)), total);
-  const reach = Math.max(0, Math.floor(siblings));
-  const width = reach * 2 + 1;
-  if (total <= width + 2) return Array.from({ length: total }, (_, index) => index + 1);
-
-  const start = Math.min(Math.max(current - reach, 1), total - width + 1);
-  const end = start + width - 1;
-  const tokens: PageToken[] = [];
-  if (start > 1) tokens.push(1);
-  if (start === 3) tokens.push(2);
-  else if (start > 3) tokens.push("gap");
-  for (let shown = start; shown <= end; shown += 1) tokens.push(shown);
-  if (end === total - 2) tokens.push(total - 1);
-  else if (end < total - 2) tokens.push("gap");
-  if (end < total) tokens.push(total);
-  return tokens;
-}
-
-type Routing = {
+export type PaginationProps = Omit<ComponentProps<"nav">, "children"> & {
+  page: number;
+  count: number;
   getHref?: ((page: number) => string) | undefined;
+  hrefTemplate?: string | undefined;
   onPageChange?: ((page: number) => void) | undefined;
-  render?: useRender.RenderProp | undefined;
+  linkRender?: useRender.RenderProp | undefined;
+  siblings?: number | undefined;
+  previousLabel?: string | undefined;
+  nextLabel?: string | undefined;
+  pageLabel?: ((page: number) => string) | undefined;
 };
 
-export type PaginationProps = Omit<ComponentProps<"nav">, "children"> &
-  Routing & {
-    page: number;
-    count: number;
-    siblings?: number | undefined;
-    previousLabel?: string | undefined;
-    nextLabel?: string | undefined;
-    pageLabel?: ((page: number) => string) | undefined;
-  };
-
-type PageControlProps = Routing & {
+type PageControlProps = {
   /** Null when there is nowhere to go, at either end. */
   target: number | null;
   label: string;
   current?: boolean;
   children: ReactNode;
+  hrefFor: ((page: number) => string) | undefined;
+  onPageChange: ((page: number) => void) | undefined;
+  render: useRender.RenderProp | undefined;
 };
 
 /** A link when there is an address for the page, otherwise a button. */
-function PageControl({ target, label, current = false, children, getHref, onPageChange, render }: PageControlProps) {
-  const href = getHref !== undefined && target !== null ? getHref(target) : undefined;
-  const onClick = onPageChange !== undefined && target !== null ? () => onPageChange(target) : undefined;
+function PageControl({ target, label, current = false, children, hrefFor, onPageChange, render }: PageControlProps) {
+  const href = hrefFor !== undefined && target !== null ? hrefFor(target) : undefined;
   const shared = {
     "aria-label": label,
     ...(current ? { "aria-current": "page" as const } : {}),
-    ...(onClick === undefined ? {} : { onClick }),
     className: cn(
-      "inline-flex size-10 items-center justify-center rounded-[var(--ds-button-radius,0.625rem)] text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
-      current && "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+      "inline-flex size-10 items-center justify-center rounded-[var(--ds-button-radius,0.625rem)] text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-transparent",
+      current &&
+        "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
     ),
   };
-  const link = useRender({ defaultTagName: "a", render, enabled: href !== undefined, props: { ...shared, href, children } });
+  const link = useRender({
+    defaultTagName: "a",
+    render,
+    enabled: href !== undefined,
+    props: {
+      ...shared,
+      href,
+      children,
+      // A click that opens the page somewhere else, such as in a new tab, does not change this one.
+      ...(onPageChange !== undefined && target !== null
+        ? {
+            onClick: (event: MouseEvent<HTMLElement>) => {
+              if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onPageChange(target);
+            },
+          }
+        : {}),
+    },
+  });
+  if (link) return link;
 
+  // With nowhere to go it stays focusable and says so, because a disabled button would drop keyboard focus.
   return (
-    link ?? (
-      <button type="button" disabled={target === null} {...shared}>
-        {children}
-      </button>
-    )
+    <button
+      type="button"
+      {...shared}
+      aria-disabled={target === null ? true : undefined}
+      onClick={() => {
+        if (target !== null) onPageChange?.(target);
+      }}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -87,21 +89,55 @@ export function Pagination({
   count,
   siblings = 1,
   getHref,
+  hrefTemplate,
   onPageChange,
-  render,
+  linkRender,
   previousLabel = "Previous page",
   nextLabel = "Next page",
   pageLabel = (shown) => `Page ${shown}`,
+  onClickCapture,
+  ref,
   ...props
 }: PaginationProps) {
+  const nav = useRef<HTMLElement | null>(null);
+  const usedHere = useRef(false);
   const tokens = pageRange(page, count, siblings);
-  const total = tokens.at(-1);
-  if (tokens.length < 2 || typeof total !== "number") return null;
+  const last = tokens.at(-1);
+  const total = typeof last === "number" ? last : 0;
   const current = Math.min(Math.max(1, Math.floor(page)), total);
-  const routing = { getHref, onPageChange, render };
+
+  // A control that was just used can be swapped for another element when the page changes.
+  // Focus then goes to the current page instead of being lost.
+  useEffect(() => {
+    if (!usedHere.current) return;
+    usedHere.current = false;
+    const bar = nav.current;
+    if (bar && !bar.contains(document.activeElement)) bar.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+  }, [current]);
+
+  if (tokens.length < 2) return null;
+
+  const hrefFor =
+    getHref ?? (hrefTemplate === undefined ? undefined : (shown: number) => hrefTemplate.replaceAll(PAGE_SLOT, String(shown)));
+  const routing = { hrefFor, onPageChange, render: linkRender };
 
   return (
-    <nav data-slot="pagination" aria-label="Pagination" className={className} {...props}>
+    <nav
+      data-slot="pagination"
+      aria-label="Pagination"
+      className={className}
+      {...props}
+      ref={(node) => {
+        nav.current = node;
+        if (typeof ref === "function") return ref(node);
+        if (ref) ref.current = node;
+        return undefined;
+      }}
+      onClickCapture={(event) => {
+        usedHere.current = true;
+        onClickCapture?.(event);
+      }}
+    >
       {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics once the bullets are gone */}
       <ul role="list" className="flex flex-wrap items-center gap-1">
         <li>

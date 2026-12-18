@@ -70,7 +70,15 @@ The docs app is a static export. Pushes to `main` run `.github/workflows/pages.y
 
 ## Components
 
-Button, Input, Textarea, Field (Label, Description, Error), Checkbox, Radio, Switch, Select, Combobox, Dialog, AlertDialog, Sheet, Popover, Tooltip, DropdownMenu, Tabs, Accordion, Toast, Card, and Badge.
+Thirty-seven components, each with a live preview and a props table on the docs site:
+
+- **Forms:** Button, Input, Textarea, Field (Label, Description, Error), Checkbox, Radio, Switch, Select, Combobox, Slider, SegmentedControl, DatePicker (with Calendar), and Tag.
+- **Overlays:** Dialog, AlertDialog, Sheet, Popover, Tooltip, DropdownMenu, and Toast.
+- **Navigation:** Tabs, Accordion, Link, Breadcrumb, Pagination, and SideNavigation.
+- **Content:** Card, Badge, Alert, Table, List, Avatar, Separator, and EmptyState.
+- **Waiting:** Spinner, Skeleton, and Progress.
+
+Numbers and dates are written in `en-GB` unless a component is given a `locale`, so a page rendered on a server reads the same in the browser.
 
 Props tables on the docs site are generated from `*.api.ts` files that sit next to each component and are type-checked against the component props.
 

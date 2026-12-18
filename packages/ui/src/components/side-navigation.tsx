@@ -35,7 +35,7 @@ export function SideNavigationItem({ current = false, icon, render, className, c
       ...props,
       ...(current ? { "aria-current": "page" as const } : {}),
       className: cn(
-        "flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-accent-foreground forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText]",
+        "flex min-h-10 items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-accent-foreground forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText]",
         className,
       ),
       children: (
@@ -45,7 +45,7 @@ export function SideNavigationItem({ current = false, icon, render, className, c
               {icon}
             </span>
           ) : null}
-          <span className="min-w-0 truncate">{children}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
         </>
       ),
     },

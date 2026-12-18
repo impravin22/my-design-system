@@ -8,6 +8,10 @@ export interface Day {
 const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 const DAYS_IN_WEEK = 7;
 const MONTHS_IN_YEAR = 12;
+const LAST_YEAR = 9999;
+
+/** The years a "YYYY-MM-DD" string can hold. NaN fails both tests. */
+const writable = (year: number) => year >= 0 && year <= LAST_YEAR;
 
 const pad = (value: number, width: number) => String(value).padStart(width, "0");
 
@@ -49,18 +53,21 @@ export function validIso(value: string | undefined): string | undefined {
 
 export function addDays(iso: string, amount: number): string {
   const day = parseIso(iso);
-  if (!day) return iso;
+  if (!day || !Number.isInteger(amount)) return iso;
   const date = toDate(day);
   date.setUTCDate(date.getUTCDate() + amount);
-  return toIso(fromDate(date));
+  const moved = fromDate(date);
+  // Past the years this file can write, the day stays where it was.
+  return writable(moved.year) ? toIso(moved) : iso;
 }
 
 /** Keeps the day of the month, or takes the last day when the month is shorter. */
 export function addMonths(iso: string, amount: number): string {
   const day = parseIso(iso);
-  if (!day) return iso;
+  if (!day || !Number.isInteger(amount)) return iso;
   const index = day.year * MONTHS_IN_YEAR + (day.month - 1) + amount;
   const year = Math.floor(index / MONTHS_IN_YEAR);
+  if (!writable(year)) return iso;
   const month = (((index % MONTHS_IN_YEAR) + MONTHS_IN_YEAR) % MONTHS_IN_YEAR) + 1;
   return toIso({ year, month, day: Math.min(day.day, daysInMonth(year, month)) });
 }
@@ -75,9 +82,15 @@ export function weekdayOf(iso: string): number {
   return day ? toDate(day).getUTCDay() : 0;
 }
 
-export function clampIso(iso: string, min: string | undefined, max: string | undefined): string {
+/** The limits as real days. A last day before the first one is ignored, so there is always a day to choose. */
+export function dayLimits(min: string | undefined, max: string | undefined): { first: string | undefined; last: string | undefined } {
   const first = validIso(min);
   const last = validIso(max);
+  return { first, last: first !== undefined && last !== undefined && last < first ? undefined : last };
+}
+
+export function clampIso(iso: string, min: string | undefined, max: string | undefined): string {
+  const { first, last } = dayLimits(min, max);
   if (first !== undefined && iso < first) return first;
   if (last !== undefined && iso > last) return last;
   return iso;

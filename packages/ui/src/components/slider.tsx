@@ -10,7 +10,11 @@ export { sliderApi };
 
 type RootProps = SliderPrimitive.Root.Props<number>;
 
-export type SliderProps = Omit<RootProps, "className" | "children" | "render"> & {
+/** One thumb on a horizontal track is all this draws, so the options for more are left out. */
+export type SliderProps = Omit<
+  RootProps,
+  "className" | "children" | "render" | "orientation" | "thumbAlignment" | "thumbCollisionBehavior" | "minStepsBetweenValues"
+> & {
   className?: string | undefined;
   label: ReactNode;
 };

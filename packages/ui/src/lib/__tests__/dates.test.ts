@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addMonths, clampIso, monthGrid, parseIso, startOfMonth, toIso, validIso } from "../dates";
+import { addDays, addMonths, clampIso, dayLimits, monthGrid, parseIso, startOfMonth, toIso, validIso } from "../dates";
 
 describe("parseIso", () => {
   it("reads a real day", () => {
@@ -48,6 +48,29 @@ describe("date steps", () => {
     expect(clampIso("2026-12-21", undefined, "2026-12-10")).toBe("2026-12-10");
     expect(clampIso("2026-12-21", "2026-12-01", "2026-12-31")).toBe("2026-12-21");
     expect(clampIso("2026-12-21", "not a date", "2026-12-31")).toBe("2026-12-21");
+  });
+
+  it("ignores a last day that comes before the first", () => {
+    expect(dayLimits("2026-12-20", "2026-12-01")).toEqual({ first: "2026-12-20", last: undefined });
+    expect(clampIso("2026-12-25", "2026-12-20", "2026-12-01")).toBe("2026-12-25");
+  });
+
+  it("stays put when a step would leave the years it can write", () => {
+    expect(addDays("9999-12-31", 1)).toBe("9999-12-31");
+    expect(addDays("0000-01-01", -1)).toBe("0000-01-01");
+    expect(addMonths("9999-12-15", 1)).toBe("9999-12-15");
+    expect(addMonths("0000-01-15", -1)).toBe("0000-01-15");
+    expect(addDays("2026-12-21", 1e12)).toBe("2026-12-21");
+  });
+
+  it.each([Number.NaN, Number.POSITIVE_INFINITY, 0.5])("stays put for a step of %s", (amount) => {
+    expect(addDays("2026-12-21", amount)).toBe("2026-12-21");
+    expect(addMonths("2026-12-21", amount)).toBe("2026-12-21");
+  });
+
+  it("knows the century rule for leap years", () => {
+    expect(parseIso("1900-02-29")).toBeUndefined();
+    expect(parseIso("2000-02-29")).toEqual({ year: 2000, month: 2, day: 29 });
   });
 });
 
