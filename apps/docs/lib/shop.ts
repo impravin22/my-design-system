@@ -36,6 +36,18 @@ export const questions = [
   { ask: "Do you serve events?", answer: "Yes. We bring the counter to you, with 50 to 200 cups for birthdays, weddings, fests and offices." },
 ] as const;
 
+type Question = (typeof questions)[number];
+
+/** Every word typed has to appear in the question or its answer, in any order. Commas count as spaces. */
+export function matchQuestions(query: string): readonly Question[] {
+  const words = query.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  if (words.length === 0) return questions;
+  return questions.filter((question) => {
+    const text = `${question.ask} ${question.answer}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
 export const languages = [
   { code: "en", name: "English" },
   { code: "bn", name: "বাংলা" },

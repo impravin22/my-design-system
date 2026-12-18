@@ -365,7 +365,7 @@ export function ShopStories({ base = "", titleAs = "h3" }: Placed & { titleAs?: 
 function ImageFramePreview() {
   return (
     <ImageFrame
-      frameClassName="max-w-xs"
+      className="max-w-xs"
       ratio="portrait"
       src={photo(thaiSunset.slug)}
       alt="Thai Sunset, a Thai milk tea over tapioca pearls"

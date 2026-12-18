@@ -13,8 +13,8 @@ import {
   Link,
   SearchBar,
 } from "@impravin22/ui";
-import { useState } from "react";
-import { questions } from "@/lib/shop";
+import { useRef, useState } from "react";
+import { matchQuestions, questions } from "@/lib/shop";
 import { ShopCallToAction, ShopFooter, ShopHeader, ShopStories } from "./section-previews";
 
 /** From here the shop's links go to its page, one level up. */
@@ -22,7 +22,7 @@ const SHOP = "../";
 const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=Blend+N+Bubbles+Barrackpore";
 
 function Answers({ asked, onClear }: { asked: string; onClear: () => void }) {
-  const found = asked === "" ? questions : questions.filter((question) => `${question.ask} ${question.answer}`.toLowerCase().includes(asked));
+  const found = matchQuestions(asked);
 
   return (
     <>
@@ -30,7 +30,7 @@ function Answers({ asked, onClear }: { asked: string; onClear: () => void }) {
         {asked === "" ? `${questions.length} questions.` : `${found.length} of ${questions.length} questions match.`}
       </p>
       {found.length === 0 ? (
-        <EmptyState className="mt-6" title="No question matches" description="Try another word, such as open, delivery or events.">
+        <EmptyState className="mt-6" title="No question matches" description="Try fewer words, or another one, such as open, delivery or events.">
           <Button variant="outline" onClick={onClear}>
             Show every question
           </Button>
@@ -52,6 +52,13 @@ function Answers({ asked, onClear }: { asked: string; onClear: () => void }) {
 /** A help page built from the sections, for the Blend N Bubbles shop. */
 export function SupportPage() {
   const [query, setQuery] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+
+  // The button that clears the search goes away with the empty state, so focus goes back to the field.
+  const clear = () => {
+    setQuery("");
+    field.current?.focus();
+  };
 
   return (
     // One main for the page. Inside it the shop's header and footer are not a second banner and footer for the docs site.
@@ -84,8 +91,15 @@ export function SupportPage() {
           Questions people ask
         </h2>
         <div className="min-w-0 lg:col-span-8">
-          <SearchBar label="Search the questions" placeholder="Open, delivery, events" value={query} onValueChange={setQuery} onSearch={setQuery} />
-          <Answers asked={query.trim().toLowerCase()} onClear={() => setQuery("")} />
+          <SearchBar
+            label="Search the questions"
+            placeholder="Open, delivery, events"
+            value={query}
+            onValueChange={setQuery}
+            onSearch={setQuery}
+            inputProps={{ ref: field }}
+          />
+          <Answers asked={query.trim()} onClear={clear} />
         </div>
       </section>
 

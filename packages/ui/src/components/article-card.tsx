@@ -39,7 +39,14 @@ export function ArticleCard({ className, title, description, meta, media, href, 
   return (
     <article data-slot="article-card" className={cn("relative min-w-0 [overflow-wrap:anywhere]", className)} {...props}>
       {hasRenderableContent(media) ? (
-        <div className="mb-4 [&_img]:aspect-[3/2] [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover">{media}</div>
+        <div
+          className={cn(
+            "mb-4 [&_img:not([data-slot])]:aspect-[3/2] [&_img:not([data-slot])]:w-full [&_img:not([data-slot])]:rounded-lg [&_img:not([data-slot])]:object-cover",
+            ABOVE_THE_LINK,
+          )}
+        >
+          {media}
+        </div>
       ) : null}
       {hasRenderableContent(meta) ? <div className={cn("mb-2 text-sm text-muted-foreground", ABOVE_THE_LINK)}>{meta}</div> : null}
       <Title className="text-xl font-semibold text-foreground">{linked ? link : title}</Title>
