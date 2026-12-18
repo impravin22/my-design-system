@@ -30,6 +30,11 @@ import { linkApi } from "./components/link.api";
 import { breadcrumbApi } from "./components/breadcrumb.api";
 import { listApi } from "./components/list.api";
 import { emptyStateApi } from "./components/empty-state.api";
+import { paginationApi } from "./components/pagination.api";
+import { sliderApi } from "./components/slider.api";
+import { segmentedControlApi } from "./components/segmented-control.api";
+import { datePickerApi } from "./components/date-picker.api";
+import { sideNavigationApi } from "./components/side-navigation.api";
 import type { ComponentDoc } from "./lib/component-doc";
 
 export type { ComponentDoc, PropDoc } from "./lib/component-doc";
@@ -67,6 +72,11 @@ export const componentApi = [
   breadcrumbApi,
   listApi,
   emptyStateApi,
+  paginationApi,
+  sliderApi,
+  segmentedControlApi,
+  datePickerApi,
+  sideNavigationApi,
 ] as const satisfies readonly ComponentDoc[];
 
 export type ComponentSlug = (typeof componentApi)[number]["slug"];
