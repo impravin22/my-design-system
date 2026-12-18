@@ -3,6 +3,7 @@
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import type { ReactNode } from "react";
 import { cn } from "../lib/cn";
+import { DEFAULT_LOCALE } from "../lib/locale";
 import { sliderApi } from "./slider.api";
 
 export { sliderApi };
@@ -14,9 +15,9 @@ export type SliderProps = Omit<RootProps, "className" | "children" | "render"> &
   label: ReactNode;
 };
 
-export function Slider({ className, label, ...props }: SliderProps) {
+export function Slider({ className, label, locale = DEFAULT_LOCALE, ...props }: SliderProps) {
   return (
-    <SliderPrimitive.Root<number> data-slot="slider" className={cn("grid gap-2 data-disabled:opacity-50", className)} {...props}>
+    <SliderPrimitive.Root<number> data-slot="slider" className={cn("grid gap-2 data-disabled:opacity-50", className)} locale={locale} {...props}>
       <div className="flex items-baseline justify-between gap-4 text-sm">
         <SliderPrimitive.Label className="font-medium text-foreground">{label}</SliderPrimitive.Label>
         <SliderPrimitive.Value className="text-muted-foreground tabular-nums" />

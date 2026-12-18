@@ -30,6 +30,7 @@ import {
   CardTitle,
   Checkbox,
   Combobox,
+  DatePicker,
   Description,
   Dialog,
   DialogBody,
@@ -53,6 +54,7 @@ import {
   Link,
   List,
   ListItem,
+  Pagination,
   Popover,
   PopoverDescription,
   PopoverPopup,
@@ -61,6 +63,8 @@ import {
   Progress,
   Radio,
   RadioGroup,
+  Segment,
+  SegmentedControl,
   Select,
   SelectContent,
   SelectItem,
@@ -75,7 +79,10 @@ import {
   SheetPopup,
   SheetTitle,
   SheetTrigger,
+  SideNavigation,
+  SideNavigationItem,
   Skeleton,
+  Slider,
   Spinner,
   Switch,
   Tab,
@@ -631,6 +638,69 @@ function EmptyStatePreview() {
   );
 }
 
+const PAGES_OF_ORDERS = 12;
+
+function PaginationPreview() {
+  const [page, setPage] = useState(1);
+
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        Orders, page {page} of {PAGES_OF_ORDERS}
+      </p>
+      <Pagination aria-label="Pages of orders" page={page} count={PAGES_OF_ORDERS} onPageChange={setPage} />
+    </div>
+  );
+}
+
+function SliderPreview() {
+  return <Slider className="max-w-xs" label="Sweetness" defaultValue={50} step={25} format={{ style: "unit", unit: "percent" }} />;
+}
+
+function SegmentedControlPreview() {
+  return (
+    <SegmentedControl label="Period" defaultValue="today">
+      <Segment value="today">Today</Segment>
+      <Segment value="week">This week</Segment>
+      <Segment value="month">This month</Segment>
+    </SegmentedControl>
+  );
+}
+
+function DatePickerPreview() {
+  return (
+    <Field className="max-w-xs">
+      <Label>Pickup day</Label>
+      <DatePicker defaultValue="2026-12-21" />
+      <Description>Arrow keys move by day, Page Up and Page Down by month.</Description>
+    </Field>
+  );
+}
+
+function NavIcon({ d }: { d: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function SideNavigationPreview() {
+  return (
+    <SideNavigation label="This site" className="w-56 max-w-full">
+      <SideNavigationItem href="../../" icon={<NavIcon d="M2.5 7 8 2.5 13.5 7v6.5h-11V7ZM6.5 13.5v-4h3v4" />}>
+        Home
+      </SideNavigationItem>
+      <SideNavigationItem href="../" current icon={<NavIcon d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" />}>
+        Components
+      </SideNavigationItem>
+      <SideNavigationItem href="../../themes/" icon={<NavIcon d="M8 2.5a5.5 5.5 0 1 0 0 11V2.5ZM8 2.5a5.5 5.5 0 0 1 0 11" />}>
+        Themes
+      </SideNavigationItem>
+    </SideNavigation>
+  );
+}
+
 const previews: Record<ComponentSlug, () => JSX.Element> = {
   button: ButtonPreview,
   input: InputPreview,
@@ -664,6 +734,11 @@ const previews: Record<ComponentSlug, () => JSX.Element> = {
   breadcrumb: BreadcrumbPreview,
   list: ListPreview,
   "empty-state": EmptyStatePreview,
+  pagination: PaginationPreview,
+  slider: SliderPreview,
+  "segmented-control": SegmentedControlPreview,
+  "date-picker": DatePickerPreview,
+  "side-navigation": SideNavigationPreview,
 };
 
 export function ComponentPreview({ slug }: { slug: ComponentSlug }) {

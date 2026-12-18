@@ -18,13 +18,12 @@ import {
 } from "../lib/dates";
 import { useFieldControl, useFieldOptional } from "../lib/field-context";
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
+import { DEFAULT_LOCALE } from "../lib/locale";
 import { popupClass } from "../lib/overlay";
 import { datePickerApi } from "./date-picker.api";
 
 export { datePickerApi };
 
-/** Fixed, so the server and the browser write the same words whatever their own languages are. */
-const DEFAULT_LOCALE = "en-GB";
 const DAYS_IN_WEEK = 7;
 const MONTHS_IN_YEAR = 12;
 /** 7 January 2024 was a Sunday, which makes it day 0 for naming the days of the week. */

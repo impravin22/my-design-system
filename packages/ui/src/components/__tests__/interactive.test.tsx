@@ -128,6 +128,17 @@ describe("Slider", () => {
     expect(slider).toHaveAttribute("aria-valuenow", "25");
   });
 
+  it("writes the amount the same way wherever it runs, unless told otherwise", () => {
+    render(
+      <>
+        <Slider label="Grams" defaultValue={1500} max={2000} />
+        <Slider label="Gramm" defaultValue={1500} max={2000} locale="de-DE" />
+      </>,
+    );
+    expect(screen.getByText("1,500")).toBeInTheDocument();
+    expect(screen.getByText("1.500")).toBeInTheDocument();
+  });
+
   it("cannot be moved when disabled", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
