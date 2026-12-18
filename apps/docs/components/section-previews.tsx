@@ -9,6 +9,7 @@ import {
   AlertDescription,
   AlertTitle,
   AnchorLinks,
+  ArticleCard,
   Bento,
   BentoTile,
   Button,
@@ -19,6 +20,7 @@ import {
   Feature,
   FeatureList,
   Hero,
+  ImageFrame,
   LanguageSwitcher,
   Link,
   ProductCard,
@@ -54,7 +56,7 @@ const drinkCalled = (slug: Drink["slug"]): Drink => drinks.find((drink) => drink
 const thaiSunset = drinkCalled("thai-sunset");
 const matchaLatte = drinkCalled("kyoto-matcha-latte");
 
-function ShopHeader({ base = "" }: Placed) {
+export function ShopHeader({ base = "" }: Placed) {
   return (
     <SiteHeader
       brand={<a href={to(base, "top")}>Blend N Bubbles</a>}
@@ -268,7 +270,7 @@ function ShopQuestions() {
 /** A map search for the shop by name, so no address of ours can go stale. */
 const DIRECTIONS = "https://www.google.com/maps/search/?api=1&query=Blend+N+Bubbles+Barrackpore";
 
-function ShopCallToAction({ base = "" }: Placed) {
+export function ShopCallToAction({ base = "" }: Placed) {
   return (
     <CallToAction
       title="Come by for a cup"
@@ -287,7 +289,7 @@ function ShopCallToAction({ base = "" }: Placed) {
   );
 }
 
-function ShopFooter({ base = "" }: Placed) {
+export function ShopFooter({ base = "" }: Placed) {
   return (
     <SiteFooter brand="Blend N Bubbles" description="Taiwanese bubble tea, made to order in Barrackpore.">
       <SiteFooterList title="Shop">
@@ -343,6 +345,38 @@ function ShopLanguages() {
   );
 }
 
+/** Three real pages of the shop site, with the words the site uses for them. */
+const stories = [
+  { kind: "Story", title: "From Taiwan to Kolkata", about: "How we started, and where the logo comes from.", id: "story" },
+  { kind: "Stores", title: "New Town is next", about: "Our second shop opens soon.", id: "more" },
+  { kind: "Events", title: "We bring the counter to you", about: "50 to 200 cups for birthdays, weddings, fests and offices.", id: "more" },
+] as const;
+
+export function ShopStories({ base = "", titleAs = "h3" }: Placed & { titleAs?: "h2" | "h3" }) {
+  return (
+    <div className="grid gap-10 md:grid-cols-3">
+      {stories.map((story) => (
+        <ArticleCard key={story.title} titleAs={titleAs} meta={story.kind} title={story.title} description={story.about} href={to(base, story.id)} />
+      ))}
+    </div>
+  );
+}
+
+function ImageFramePreview() {
+  return (
+    <ImageFrame
+      frameClassName="max-w-xs"
+      ratio="portrait"
+      src={photo(thaiSunset.slug)}
+      alt="Thai Sunset, a Thai milk tea over tapioca pearls"
+      width={PHOTO_WIDTH}
+      height={PHOTO_HEIGHT}
+      loading="lazy"
+      caption={`${thaiSunset.name}. ${thaiSunset.price}.`}
+    />
+  );
+}
+
 function ProductCardPreview() {
   return (
     <div className="grid max-w-2xl gap-6 sm:grid-cols-3">
@@ -366,6 +400,8 @@ export const sectionPreviews = {
   "site-footer": () => <ShopFooter base={TEMPLATE} />,
   "search-bar": MenuSearch,
   "language-switcher": ShopLanguages,
+  "article-card": () => <ShopStories base={TEMPLATE} />,
+  "image-frame": ImageFramePreview,
 } satisfies Partial<Record<ComponentSlug, () => JSX.Element>>;
 
 const states: readonly MenuState[] = ["ready", "loading", "empty", "error"];
@@ -380,7 +416,8 @@ export function ShopPage() {
     <main id="top" className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4 py-6">
         <p className="max-w-xl text-sm text-muted-foreground">
-          A whole page built from the sections. Every word and price is from the Blend N Bubbles shop.
+          A whole page built from the sections. Every word and price is from the Blend N Bubbles shop. There is also a{" "}
+          <Link href="support/">support page</Link>.
         </p>
         <SegmentedControl
           label="State of the menu section"
