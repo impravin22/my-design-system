@@ -1,0 +1,39 @@
+import type { ComponentProps } from "react";
+import { cn } from "../lib/cn";
+import { CloseIcon } from "../lib/icons";
+import { tagApi } from "./tag.api";
+
+export { tagApi };
+
+export type TagProps = ComponentProps<"span"> & {
+  onRemove?: (() => void) | undefined;
+  removeLabel?: string | undefined;
+};
+
+export function Tag({ className, children, onRemove, removeLabel, ...props }: TagProps) {
+  const label = removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove");
+
+  return (
+    <span
+      data-slot="tag"
+      className={cn(
+        "inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-secondary text-xs font-medium text-secondary-foreground",
+        onRemove ? "pr-1 pl-3" : "px-3",
+        className,
+      )}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+      {onRemove ? (
+        <button
+          type="button"
+          aria-label={label}
+          onClick={onRemove}
+          className="flex size-5 shrink-0 items-center justify-center rounded-full hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring"
+        >
+          <CloseIcon className="size-3" />
+        </button>
+      ) : null}
+    </span>
+  );
+}

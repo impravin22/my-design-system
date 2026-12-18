@@ -125,6 +125,56 @@
       "types": "./src/components/table.tsx",
       "import": "./src/components/table.tsx",
       "default": "./src/components/table.tsx"
+    },
+    "./spinner": {
+      "types": "./src/components/spinner.tsx",
+      "import": "./src/components/spinner.tsx",
+      "default": "./src/components/spinner.tsx"
+    },
+    "./skeleton": {
+      "types": "./src/components/skeleton.tsx",
+      "import": "./src/components/skeleton.tsx",
+      "default": "./src/components/skeleton.tsx"
+    },
+    "./progress": {
+      "types": "./src/components/progress.tsx",
+      "import": "./src/components/progress.tsx",
+      "default": "./src/components/progress.tsx"
+    },
+    "./separator": {
+      "types": "./src/components/separator.tsx",
+      "import": "./src/components/separator.tsx",
+      "default": "./src/components/separator.tsx"
+    },
+    "./avatar": {
+      "types": "./src/components/avatar.tsx",
+      "import": "./src/components/avatar.tsx",
+      "default": "./src/components/avatar.tsx"
+    },
+    "./tag": {
+      "types": "./src/components/tag.tsx",
+      "import": "./src/components/tag.tsx",
+      "default": "./src/components/tag.tsx"
+    },
+    "./link": {
+      "types": "./src/components/link.tsx",
+      "import": "./src/components/link.tsx",
+      "default": "./src/components/link.tsx"
+    },
+    "./breadcrumb": {
+      "types": "./src/components/breadcrumb.tsx",
+      "import": "./src/components/breadcrumb.tsx",
+      "default": "./src/components/breadcrumb.tsx"
+    },
+    "./list": {
+      "types": "./src/components/list.tsx",
+      "import": "./src/components/list.tsx",
+      "default": "./src/components/list.tsx"
+    },
+    "./empty-state": {
+      "types": "./src/components/empty-state.tsx",
+      "import": "./src/components/empty-state.tsx",
+      "default": "./src/components/empty-state.tsx"
     }
   },
   "peerDependencies": {

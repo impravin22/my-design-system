@@ -39,3 +39,13 @@ Site: https://impravin22.github.io/my-design-system
 - [Badge](https://impravin22.github.io/my-design-system/components/badge/): Compact status label.
 - [Alert](https://impravin22.github.io/my-design-system/components/alert/): Message that stays in the page until it is dealt with. Say what happened, then what to do. The icon is decorative, so the title must carry the meaning.
 - [Table](https://impravin22.github.io/my-design-system/components/table/): Rows to compare. It scrolls sideways inside its own frame, so the page never does. Set align="end" on a TableHead and its TableCells for numbers, and scope="row" on a TableHead that names its row.
+- [Spinner](https://impravin22.github.io/my-design-system/components/spinner/): Waiting of unknown length. It turns only for people who have not asked for less motion. Past a few seconds, say what is happening.
+- [Skeleton](https://impravin22.github.io/my-design-system/components/skeleton/): Holds the shape of content that is on its way, so nothing jumps. Give it a size with className, and set aria-busy on the container that is loading.
+- [Progress](https://impravin22.github.io/my-design-system/components/progress/): Waiting with a known end. The number is always shown. For a wait of unknown length, use Spinner.
+- [Separator](https://impravin22.github.io/my-design-system/components/separator/): A line for where space alone cannot show the break, such as inside a menu or between two values in a row.
+- [Avatar](https://impravin22.github.io/my-design-system/components/avatar/): A person or a shop. Initials stand in until there is a picture, and when the picture does not load.
+- [Tag](https://impravin22.github.io/my-design-system/components/tag/): A choice someone made, such as a filter. For a status, use Badge. After a tag is removed, move focus to the next tag or back to the field.
+- [Link](https://impravin22.github.io/my-design-system/components/link/): Goes somewhere. If it does something instead, use Button. It is underlined, so it does not rely on color.
+- [Breadcrumb](https://impravin22.github.io/my-design-system/components/breadcrumb/): Where this page sits, once there are more than two levels. Otherwise one back link is enough. These props belong to BreadcrumbItem. Breadcrumb takes aria-label to change its name.
+- [List](https://impravin22.github.io/my-design-system/components/list/): Things in order, one per row, where a table would be too much. These props belong to ListItem.
+- [EmptyState](https://impravin22.github.io/my-design-system/components/empty-state/): What belongs here and how to start, for a screen with nothing in it. Pass the one action as children.

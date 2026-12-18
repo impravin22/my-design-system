@@ -7,7 +7,6 @@ import {
   AccordionTrigger,
   Alert,
   AlertDescription,
-  AlertTitle,
   AlertDialog,
   AlertDialogBody,
   AlertDialogClose,
@@ -17,7 +16,11 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertTitle,
+  Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
   Button,
   Card,
   CardContent,
@@ -42,15 +45,20 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  EmptyState,
   Error,
   Field,
   Input,
   Label,
+  Link,
+  List,
+  ListItem,
   Popover,
   PopoverDescription,
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
+  Progress,
   Radio,
   RadioGroup,
   Select,
@@ -58,6 +66,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Separator,
   Sheet,
   SheetBody,
   SheetClose,
@@ -66,20 +75,23 @@ import {
   SheetPopup,
   SheetTitle,
   SheetTrigger,
+  Skeleton,
+  Spinner,
   Switch,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tab,
   TabPanel,
   Tabs,
   TabsList,
+  Tag,
   Textarea,
-  ToastProvider,
   Toaster,
+  ToastProvider,
   Tooltip,
   TooltipPopup,
   TooltipProvider,
@@ -87,7 +99,7 @@ import {
   useToast,
 } from "@impravin22/ui";
 import type { ComponentSlug } from "@impravin22/ui/api";
-import type { JSX } from "react";
+import { useRef, useState, type JSX } from "react";
 
 const triggerClass =
   "inline-flex h-10 items-center rounded-[var(--ds-button-radius,0.625rem)] bg-primary px-4 text-sm font-medium text-primary-foreground";
@@ -475,6 +487,136 @@ function TablePreview() {
   );
 }
 
+function SpinnerPreview() {
+  return (
+    <div className="flex items-center gap-6">
+      <Spinner size="sm" />
+      <Spinner />
+      <Spinner size="lg" label="Sending the order" />
+    </div>
+  );
+}
+
+function SkeletonPreview() {
+  return (
+    <div aria-busy="true" className="flex items-center gap-4">
+      <Skeleton shape="circle" className="size-12" />
+      <div className="grid min-w-0 gap-2">
+        <Skeleton className="h-4 w-60 max-w-full" />
+        <Skeleton className="h-3 w-40" />
+      </div>
+    </div>
+  );
+}
+
+function ProgressPreview() {
+  return (
+    <div className="grid gap-6 sm:grid-cols-3">
+      <Progress label="Uploading photos" value={25} />
+      <Progress label="Uploading photos" value={60} />
+      <Progress label="Photos uploaded" value={100} />
+    </div>
+  );
+}
+
+function SeparatorPreview() {
+  return (
+    <div className="grid max-w-xs gap-3 text-sm">
+      <p>Brown sugar milk tea</p>
+      <Separator />
+      <div className="flex items-center gap-3">
+        <span>Hot</span>
+        <Separator orientation="vertical" />
+        <span>Iced</span>
+      </div>
+    </div>
+  );
+}
+
+function AvatarPreview() {
+  return (
+    <div className="flex items-center gap-4">
+      <Avatar name="Mei Lin Chen" size="sm" />
+      <Avatar name="Mei Lin Chen" />
+      <Avatar name="Mei Lin Chen" size="lg" />
+      <Avatar name="Mei Lin Chen" size="xl" />
+    </div>
+  );
+}
+
+const startingTags = ["Less ice", "Extra pearls", "Half sugar"];
+
+function TagPreview() {
+  const [tags, setTags] = useState(startingTags);
+  const group = useRef<HTMLDivElement>(null);
+
+  const remove = (tag: string) => {
+    setTags((current) => current.filter((item) => item !== tag));
+    // The pressed button is gone, so focus moves to the next one instead of being lost.
+    requestAnimationFrame(() => group.current?.querySelector("button")?.focus());
+  };
+
+  return (
+    <div ref={group} className="flex flex-wrap items-center gap-2">
+      <Tag>Milk tea</Tag>
+      {tags.map((tag) => (
+        <Tag key={tag} onRemove={() => remove(tag)}>
+          {tag}
+        </Tag>
+      ))}
+      {tags.length < startingTags.length ? (
+        <Button variant="ghost" size="sm" onClick={() => setTags(startingTags)}>
+          Put them back
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function LinkPreview() {
+  return (
+    <p className="text-sm">
+      A link goes somewhere. For something that acts, <Link href="../button/">see Button</Link>.
+    </p>
+  );
+}
+
+function BreadcrumbPreview() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbItem href="../../">Home</BreadcrumbItem>
+      <BreadcrumbItem href="../">Components</BreadcrumbItem>
+      <BreadcrumbItem current>Breadcrumb</BreadcrumbItem>
+    </Breadcrumb>
+  );
+}
+
+function ListPreview() {
+  return (
+    <List className="max-w-md">
+      <ListItem title="Table" description="Rows to compare, with numbers lined up." href="../table/" />
+      <ListItem title="Badge" description="A status, in a word or two." href="../badge/" />
+      <ListItem title="Tag" description="A choice someone made, such as a filter." href="../tag/" />
+    </List>
+  );
+}
+
+function EmptyStatePreview() {
+  return (
+    <EmptyState
+      title="No orders yet"
+      description="The first one will show up here by itself."
+      icon={
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6" />
+        </svg>
+      }
+    >
+      <Button>Take an order</Button>
+    </EmptyState>
+  );
+}
+
 const previews: Record<ComponentSlug, () => JSX.Element> = {
   button: ButtonPreview,
   input: InputPreview,
@@ -498,6 +640,16 @@ const previews: Record<ComponentSlug, () => JSX.Element> = {
   badge: BadgePreview,
   alert: AlertPreview,
   table: TablePreview,
+  spinner: SpinnerPreview,
+  skeleton: SkeletonPreview,
+  progress: ProgressPreview,
+  separator: SeparatorPreview,
+  avatar: AvatarPreview,
+  tag: TagPreview,
+  link: LinkPreview,
+  breadcrumb: BreadcrumbPreview,
+  list: ListPreview,
+  "empty-state": EmptyStatePreview,
 };
 
 export function ComponentPreview({ slug }: { slug: ComponentSlug }) {

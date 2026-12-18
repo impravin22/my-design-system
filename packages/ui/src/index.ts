@@ -14,8 +14,12 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "./components/alert-dialog";
+export { Avatar } from "./components/avatar";
+export type { AvatarProps } from "./components/avatar";
 export { Badge } from "./components/badge";
 export type { BadgeProps } from "./components/badge";
+export { Breadcrumb, BreadcrumbItem } from "./components/breadcrumb";
+export type { BreadcrumbItemProps } from "./components/breadcrumb";
 export { Button } from "./components/button";
 export type { ButtonProps } from "./components/button";
 export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/card";
@@ -41,15 +45,25 @@ export {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "./components/dropdown-menu";
+export { EmptyState } from "./components/empty-state";
+export type { EmptyStateProps } from "./components/empty-state";
 export { Description, Error, Field, Label } from "./components/field";
 export type { DescriptionProps, ErrorProps, FieldProps, LabelProps } from "./components/field";
 export { Input } from "./components/input";
 export type { InputProps } from "./components/input";
+export { Link } from "./components/link";
+export type { LinkProps } from "./components/link";
+export { List, ListItem } from "./components/list";
+export type { ListItemProps } from "./components/list";
 export { Popover, PopoverClose, PopoverDescription, PopoverPopup, PopoverTitle, PopoverTrigger } from "./components/popover";
+export { Progress } from "./components/progress";
+export type { ProgressProps } from "./components/progress";
 export { Radio, RadioGroup } from "./components/radio";
 export type { RadioGroupProps, RadioProps } from "./components/radio";
 export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./components/select";
 export type { SelectProps } from "./components/select";
+export { Separator } from "./components/separator";
+export type { SeparatorProps } from "./components/separator";
 export {
   Sheet,
   SheetBody,
@@ -60,11 +74,17 @@ export {
   SheetTitle,
   SheetTrigger,
 } from "./components/sheet";
+export { Skeleton } from "./components/skeleton";
+export type { SkeletonProps } from "./components/skeleton";
+export { Spinner } from "./components/spinner";
+export type { SpinnerProps } from "./components/spinner";
 export { Switch } from "./components/switch";
 export type { SwitchProps } from "./components/switch";
 export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./components/table";
 export type { TableProps } from "./components/table";
 export { Tab, TabPanel, Tabs, TabsList } from "./components/tabs";
+export { Tag } from "./components/tag";
+export type { TagProps } from "./components/tag";
 export { Textarea } from "./components/textarea";
 export type { TextareaProps } from "./components/textarea";
 export { ToastProvider, Toaster, useToast } from "./components/toast";
