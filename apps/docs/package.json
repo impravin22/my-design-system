@@ -8,7 +8,8 @@
     "prebuild": "node ../../scripts/copy-registry-to-docs.mjs",
     "build": "next build && node ../../scripts/write-docs-nojekyll.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@impravin22/registry": "workspace:*",
@@ -24,6 +25,7 @@
     "@types/node": "^24.10.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
   }
 }

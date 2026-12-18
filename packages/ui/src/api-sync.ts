@@ -47,6 +47,8 @@ import type { SiteHeaderProps } from "./components/site-header";
 import type { SiteFooterProps } from "./components/site-footer";
 import type { SearchBarProps } from "./components/search-bar";
 import type { LanguageSwitcherProps } from "./components/language-switcher";
+import type { ArticleCardProps } from "./components/article-card";
+import type { ImageFrameProps } from "./components/image-frame";
 import type { ComponentDoc } from "./lib/component-doc";
 
 type Expect<T extends true> = T;
@@ -77,6 +79,8 @@ import { tabsApi } from "./components/tabs.api";
 import { textareaApi } from "./components/textarea.api";
 import { toastApi } from "./components/toast.api";
 import { tooltipApi } from "./components/tooltip.api";
+import { articleCardApi } from "./components/article-card.api";
+import { imageFrameApi } from "./components/image-frame.api";
 import { heroApi } from "./components/hero.api";
 import { anchorLinksApi } from "./components/anchor-links.api";
 import { featureListApi } from "./components/feature-list.api";
@@ -154,5 +158,7 @@ type _SiteHeader = Expect<Covers<SiteHeaderProps, PropNames<typeof siteHeaderApi
 type _SiteFooter = Expect<Covers<SiteFooterProps, PropNames<typeof siteFooterApi>>>;
 type _SearchBar = Expect<Covers<SearchBarProps, PropNames<typeof searchBarApi>>>;
 type _LanguageSwitcher = Expect<Covers<LanguageSwitcherProps, PropNames<typeof languageSwitcherApi>>>;
+type _ArticleCard = Expect<Covers<ArticleCardProps, PropNames<typeof articleCardApi>>>;
+type _ImageFrame = Expect<Covers<ImageFrameProps, PropNames<typeof imageFrameApi>>>;
 
 export const apiSyncChecked = true;

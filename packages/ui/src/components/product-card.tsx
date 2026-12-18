@@ -39,7 +39,14 @@ export function ProductCard({ className, title, description, price, media, href,
   return (
     <article data-slot="product-card" className={cn("relative min-w-0 [overflow-wrap:anywhere]", className)} {...props}>
       {hasRenderableContent(media) ? (
-        <div className="mb-4 [&_img]:aspect-[4/5] [&_img]:w-full [&_img]:rounded-lg [&_img]:object-cover">{media}</div>
+        <div
+          className={cn(
+            "mb-4 [&_img:not([data-slot])]:aspect-[4/5] [&_img:not([data-slot])]:w-full [&_img:not([data-slot])]:rounded-lg [&_img:not([data-slot])]:object-cover",
+            ABOVE_THE_LINK,
+          )}
+        >
+          {media}
+        </div>
       ) : null}
       <Title className="font-semibold text-foreground">{linked ? link : title}</Title>
       {hasRenderableContent(description) ? <div className={cn("mt-1 text-sm text-muted-foreground", ABOVE_THE_LINK)}>{description}</div> : null}

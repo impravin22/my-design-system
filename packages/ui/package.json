@@ -265,6 +265,16 @@
       "types": "./src/components/language-switcher.tsx",
       "import": "./src/components/language-switcher.tsx",
       "default": "./src/components/language-switcher.tsx"
+    },
+    "./article-card": {
+      "types": "./src/components/article-card.tsx",
+      "import": "./src/components/article-card.tsx",
+      "default": "./src/components/article-card.tsx"
+    },
+    "./image-frame": {
+      "types": "./src/components/image-frame.tsx",
+      "import": "./src/components/image-frame.tsx",
+      "default": "./src/components/image-frame.tsx"
     }
   },
   "peerDependencies": {

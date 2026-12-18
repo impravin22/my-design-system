@@ -47,6 +47,8 @@ import { siteHeaderApi } from "./components/site-header.api";
 import { siteFooterApi } from "./components/site-footer.api";
 import { searchBarApi } from "./components/search-bar.api";
 import { languageSwitcherApi } from "./components/language-switcher.api";
+import { articleCardApi } from "./components/article-card.api";
+import { imageFrameApi } from "./components/image-frame.api";
 import type { ComponentDoc } from "./lib/component-doc";
 
 export type { ComponentDoc, PropDoc } from "./lib/component-doc";
@@ -101,6 +103,8 @@ export const componentApi = [
   siteFooterApi,
   searchBarApi,
   languageSwitcherApi,
+  articleCardApi,
+  imageFrameApi,
 ] as const satisfies readonly ComponentDoc[];
 
 export type ComponentSlug = (typeof componentApi)[number]["slug"];

@@ -16,6 +16,8 @@ export {
 } from "./components/alert-dialog";
 export { AnchorLinks } from "./components/anchor-links";
 export type { AnchorLink, AnchorLinksProps } from "./components/anchor-links";
+export { ArticleCard } from "./components/article-card";
+export type { ArticleCardProps } from "./components/article-card";
 export { Avatar } from "./components/avatar";
 export type { AvatarProps } from "./components/avatar";
 export { Badge } from "./components/badge";
@@ -63,6 +65,8 @@ export { Description, Error, Field, Label } from "./components/field";
 export type { DescriptionProps, ErrorProps, FieldProps, LabelProps } from "./components/field";
 export { Hero } from "./components/hero";
 export type { HeroProps } from "./components/hero";
+export { ImageFrame } from "./components/image-frame";
+export type { ImageFrameProps } from "./components/image-frame";
 export { Input } from "./components/input";
 export type { InputProps } from "./components/input";
 export { LanguageSwitcher } from "./components/language-switcher";
