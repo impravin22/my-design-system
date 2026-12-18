@@ -11,6 +11,11 @@
       "import": "./src/index.ts",
       "default": "./src/index.ts"
     },
+    "./page-range": {
+      "types": "./src/lib/page-range.ts",
+      "import": "./src/lib/page-range.ts",
+      "default": "./src/lib/page-range.ts"
+    },
     "./api": {
       "types": "./src/api.ts",
       "import": "./src/api.ts",
@@ -125,6 +130,81 @@
       "types": "./src/components/table.tsx",
       "import": "./src/components/table.tsx",
       "default": "./src/components/table.tsx"
+    },
+    "./spinner": {
+      "types": "./src/components/spinner.tsx",
+      "import": "./src/components/spinner.tsx",
+      "default": "./src/components/spinner.tsx"
+    },
+    "./skeleton": {
+      "types": "./src/components/skeleton.tsx",
+      "import": "./src/components/skeleton.tsx",
+      "default": "./src/components/skeleton.tsx"
+    },
+    "./progress": {
+      "types": "./src/components/progress.tsx",
+      "import": "./src/components/progress.tsx",
+      "default": "./src/components/progress.tsx"
+    },
+    "./separator": {
+      "types": "./src/components/separator.tsx",
+      "import": "./src/components/separator.tsx",
+      "default": "./src/components/separator.tsx"
+    },
+    "./avatar": {
+      "types": "./src/components/avatar.tsx",
+      "import": "./src/components/avatar.tsx",
+      "default": "./src/components/avatar.tsx"
+    },
+    "./tag": {
+      "types": "./src/components/tag.tsx",
+      "import": "./src/components/tag.tsx",
+      "default": "./src/components/tag.tsx"
+    },
+    "./link": {
+      "types": "./src/components/link.tsx",
+      "import": "./src/components/link.tsx",
+      "default": "./src/components/link.tsx"
+    },
+    "./breadcrumb": {
+      "types": "./src/components/breadcrumb.tsx",
+      "import": "./src/components/breadcrumb.tsx",
+      "default": "./src/components/breadcrumb.tsx"
+    },
+    "./list": {
+      "types": "./src/components/list.tsx",
+      "import": "./src/components/list.tsx",
+      "default": "./src/components/list.tsx"
+    },
+    "./empty-state": {
+      "types": "./src/components/empty-state.tsx",
+      "import": "./src/components/empty-state.tsx",
+      "default": "./src/components/empty-state.tsx"
+    },
+    "./pagination": {
+      "types": "./src/components/pagination.tsx",
+      "import": "./src/components/pagination.tsx",
+      "default": "./src/components/pagination.tsx"
+    },
+    "./slider": {
+      "types": "./src/components/slider.tsx",
+      "import": "./src/components/slider.tsx",
+      "default": "./src/components/slider.tsx"
+    },
+    "./segmented-control": {
+      "types": "./src/components/segmented-control.tsx",
+      "import": "./src/components/segmented-control.tsx",
+      "default": "./src/components/segmented-control.tsx"
+    },
+    "./date-picker": {
+      "types": "./src/components/date-picker.tsx",
+      "import": "./src/components/date-picker.tsx",
+      "default": "./src/components/date-picker.tsx"
+    },
+    "./side-navigation": {
+      "types": "./src/components/side-navigation.tsx",
+      "import": "./src/components/side-navigation.tsx",
+      "default": "./src/components/side-navigation.tsx"
     }
   },
   "peerDependencies": {

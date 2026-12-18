@@ -20,6 +20,21 @@ import { tabsApi } from "./components/tabs.api";
 import { textareaApi } from "./components/textarea.api";
 import { toastApi } from "./components/toast.api";
 import { tooltipApi } from "./components/tooltip.api";
+import { spinnerApi } from "./components/spinner.api";
+import { skeletonApi } from "./components/skeleton.api";
+import { progressApi } from "./components/progress.api";
+import { separatorApi } from "./components/separator.api";
+import { avatarApi } from "./components/avatar.api";
+import { tagApi } from "./components/tag.api";
+import { linkApi } from "./components/link.api";
+import { breadcrumbApi } from "./components/breadcrumb.api";
+import { listApi } from "./components/list.api";
+import { emptyStateApi } from "./components/empty-state.api";
+import { paginationApi } from "./components/pagination.api";
+import { sliderApi } from "./components/slider.api";
+import { segmentedControlApi } from "./components/segmented-control.api";
+import { datePickerApi } from "./components/date-picker.api";
+import { sideNavigationApi } from "./components/side-navigation.api";
 import type { ComponentDoc } from "./lib/component-doc";
 
 export type { ComponentDoc, PropDoc } from "./lib/component-doc";
@@ -47,6 +62,21 @@ export const componentApi = [
   badgeApi,
   alertApi,
   tableApi,
+  spinnerApi,
+  skeletonApi,
+  progressApi,
+  separatorApi,
+  avatarApi,
+  tagApi,
+  linkApi,
+  breadcrumbApi,
+  listApi,
+  emptyStateApi,
+  paginationApi,
+  sliderApi,
+  segmentedControlApi,
+  datePickerApi,
+  sideNavigationApi,
 ] as const satisfies readonly ComponentDoc[];
 
 export type ComponentSlug = (typeof componentApi)[number]["slug"];

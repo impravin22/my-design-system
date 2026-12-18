@@ -7,7 +7,6 @@ import {
   AccordionTrigger,
   Alert,
   AlertDescription,
-  AlertTitle,
   AlertDialog,
   AlertDialogBody,
   AlertDialogClose,
@@ -17,7 +16,11 @@ import {
   AlertDialogPopup,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertTitle,
+  Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
   Button,
   Card,
   CardContent,
@@ -27,6 +30,7 @@ import {
   CardTitle,
   Checkbox,
   Combobox,
+  DatePicker,
   Description,
   Dialog,
   DialogBody,
@@ -42,22 +46,31 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  EmptyState,
   Error,
   Field,
   Input,
   Label,
+  Link,
+  List,
+  ListItem,
+  Pagination,
   Popover,
   PopoverDescription,
   PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
+  Progress,
   Radio,
   RadioGroup,
+  Segment,
+  SegmentedControl,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Separator,
   Sheet,
   SheetBody,
   SheetClose,
@@ -66,20 +79,26 @@ import {
   SheetPopup,
   SheetTitle,
   SheetTrigger,
+  SideNavigation,
+  SideNavigationItem,
+  Skeleton,
+  Slider,
+  Spinner,
   Switch,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-  Tab,
   TabPanel,
   Tabs,
   TabsList,
+  Tag,
   Textarea,
-  ToastProvider,
   Toaster,
+  ToastProvider,
   Tooltip,
   TooltipPopup,
   TooltipProvider,
@@ -87,7 +106,7 @@ import {
   useToast,
 } from "@impravin22/ui";
 import type { ComponentSlug } from "@impravin22/ui/api";
-import type { JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 
 const triggerClass =
   "inline-flex h-10 items-center rounded-[var(--ds-button-radius,0.625rem)] bg-primary px-4 text-sm font-medium text-primary-foreground";
@@ -475,6 +494,213 @@ function TablePreview() {
   );
 }
 
+function SpinnerPreview() {
+  return (
+    <div className="flex items-center gap-6">
+      <Spinner size="sm" />
+      <Spinner />
+      <Spinner size="lg" label="Sending the order" />
+    </div>
+  );
+}
+
+function SkeletonPreview() {
+  return (
+    <div aria-busy="true" className="flex items-center gap-4">
+      <Skeleton shape="circle" className="size-12" />
+      <div className="grid min-w-0 gap-2">
+        <Skeleton className="h-4 w-60 max-w-full" />
+        <Skeleton className="h-3 w-40" />
+      </div>
+    </div>
+  );
+}
+
+function ProgressPreview() {
+  return (
+    <div className="grid gap-6 sm:grid-cols-3">
+      <Progress label="Resizing photos" value={25} />
+      <Progress label="Uploading photos" value={60} />
+      <Progress label="Photos uploaded" value={100} />
+    </div>
+  );
+}
+
+function SeparatorPreview() {
+  return (
+    <div className="grid max-w-xs gap-3 text-sm">
+      <p>Brown sugar milk tea</p>
+      <Separator />
+      <div className="flex items-center gap-3">
+        <span>Hot</span>
+        <Separator orientation="vertical" />
+        <span>Iced</span>
+      </div>
+    </div>
+  );
+}
+
+function AvatarPreview() {
+  return (
+    <div className="flex items-center gap-4">
+      <Avatar name="Mei Lin Chen" size="sm" />
+      <Avatar name="Mei Lin Chen" />
+      <Avatar name="Mei Lin Chen" size="lg" />
+      <Avatar name="Mei Lin Chen" size="xl" />
+    </div>
+  );
+}
+
+const startingTags = ["Less ice", "Extra pearls", "Half sugar"];
+
+function TagPreview() {
+  const [tags, setTags] = useState(startingTags);
+  const group = useRef<HTMLDivElement>(null);
+
+  const focusAt = useRef<number | null>(null);
+
+  // The pressed button is gone after each change, so focus moves to its neighbour instead of being lost.
+  useEffect(() => {
+    if (focusAt.current === null) return;
+    const buttons = group.current?.querySelectorAll("button") ?? [];
+    buttons[Math.min(focusAt.current, buttons.length - 1)]?.focus();
+    focusAt.current = null;
+  }, [tags]);
+
+  const remove = (tag: string) => {
+    focusAt.current = tags.indexOf(tag);
+    setTags(tags.filter((item) => item !== tag));
+  };
+
+  const putBack = () => {
+    focusAt.current = 0;
+    setTags(startingTags);
+  };
+
+  return (
+    <div ref={group} className="flex flex-wrap items-center gap-2">
+      <Tag>Milk tea</Tag>
+      {tags.map((tag) => (
+        <Tag key={tag} onRemove={() => remove(tag)}>
+          {tag}
+        </Tag>
+      ))}
+      {tags.length < startingTags.length ? (
+        <Button variant="ghost" size="sm" onClick={putBack}>
+          Put them back
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function LinkPreview() {
+  return (
+    <p className="text-sm">
+      A link goes somewhere. For something that acts, <Link href="../button/">see Button</Link>.
+    </p>
+  );
+}
+
+function BreadcrumbPreview() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbItem href="../../">Home</BreadcrumbItem>
+      <BreadcrumbItem href="../">Components</BreadcrumbItem>
+      <BreadcrumbItem current>Breadcrumb</BreadcrumbItem>
+    </Breadcrumb>
+  );
+}
+
+function ListPreview() {
+  return (
+    <List className="max-w-md">
+      <ListItem title="Table" description="Rows to compare, with numbers lined up." href="../table/" />
+      <ListItem title="Badge" description="A status, in a word or two." href="../badge/" />
+      <ListItem title="Tag" description="A choice someone made, such as a filter." href="../tag/" />
+    </List>
+  );
+}
+
+function EmptyStatePreview() {
+  return (
+    <EmptyState
+      title="No orders yet"
+      description="The first one will show up here by itself."
+      icon={
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6" />
+        </svg>
+      }
+    >
+      <Button>Take an order</Button>
+    </EmptyState>
+  );
+}
+
+const PAGES_OF_ORDERS = 12;
+
+function PaginationPreview() {
+  const [page, setPage] = useState(1);
+
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-muted-foreground" aria-live="polite">
+        Orders, page {page} of {PAGES_OF_ORDERS}
+      </p>
+      <Pagination aria-label="Pages of orders" page={page} count={PAGES_OF_ORDERS} onPageChange={setPage} />
+    </div>
+  );
+}
+
+function SliderPreview() {
+  return <Slider className="max-w-xs" label="Sweetness" defaultValue={50} step={25} format={{ style: "unit", unit: "percent" }} />;
+}
+
+function SegmentedControlPreview() {
+  return (
+    <SegmentedControl label="Period" defaultValue="today">
+      <Segment value="today">Today</Segment>
+      <Segment value="week">This week</Segment>
+      <Segment value="month">This month</Segment>
+    </SegmentedControl>
+  );
+}
+
+function DatePickerPreview() {
+  return (
+    <Field className="max-w-xs">
+      <Label>Pickup day</Label>
+      <DatePicker defaultValue="2026-12-21" />
+      <Description>Arrow keys move by day, Page Up and Page Down by month.</Description>
+    </Field>
+  );
+}
+
+function NavIcon({ d }: { d: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function SideNavigationPreview() {
+  return (
+    <SideNavigation label="This site" className="w-56 max-w-full">
+      <SideNavigationItem href="../../" icon={<NavIcon d="M2.5 7 8 2.5 13.5 7v6.5h-11V7ZM6.5 13.5v-4h3v4" />}>
+        Home
+      </SideNavigationItem>
+      <SideNavigationItem href="../" current icon={<NavIcon d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z" />}>
+        Components
+      </SideNavigationItem>
+      <SideNavigationItem href="../../themes/" icon={<NavIcon d="M8 2.5a5.5 5.5 0 1 0 0 11V2.5ZM8 2.5a5.5 5.5 0 0 1 0 11" />}>
+        Themes
+      </SideNavigationItem>
+    </SideNavigation>
+  );
+}
+
 const previews: Record<ComponentSlug, () => JSX.Element> = {
   button: ButtonPreview,
   input: InputPreview,
@@ -498,6 +724,21 @@ const previews: Record<ComponentSlug, () => JSX.Element> = {
   badge: BadgePreview,
   alert: AlertPreview,
   table: TablePreview,
+  spinner: SpinnerPreview,
+  skeleton: SkeletonPreview,
+  progress: ProgressPreview,
+  separator: SeparatorPreview,
+  avatar: AvatarPreview,
+  tag: TagPreview,
+  link: LinkPreview,
+  breadcrumb: BreadcrumbPreview,
+  list: ListPreview,
+  "empty-state": EmptyStatePreview,
+  pagination: PaginationPreview,
+  slider: SliderPreview,
+  "segmented-control": SegmentedControlPreview,
+  "date-picker": DatePickerPreview,
+  "side-navigation": SideNavigationPreview,
 };
 
 export function ComponentPreview({ slug }: { slug: ComponentSlug }) {
