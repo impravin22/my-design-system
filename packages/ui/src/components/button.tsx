@@ -1,6 +1,7 @@
 "use client";
 
 import { Button as BaseButton } from "@base-ui/react/button";
+import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps, CSSProperties } from "react";
 import { cn } from "../lib/cn";
@@ -38,6 +39,8 @@ const buttonVariants = cva(
   },
 );
 
+const borderWidth = "var(--ds-button-border-width, 1px)";
+
 type BaseProps = ComponentProps<typeof BaseButton>;
 
 export type ButtonProps = Omit<BaseProps, "className"> &
@@ -63,9 +66,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const blocked = Boolean(disabled || loading);
-  const borderStyle: CSSProperties = {
-    borderWidth: "var(--ds-button-border-width, 1px)",
-  };
+  const borderStyle: CSSProperties = { borderWidth };
 
   return (
     <BaseButton
@@ -102,4 +103,23 @@ export function Button({
       {children}
     </BaseButton>
   );
+}
+
+export type ButtonLinkProps = useRender.ComponentProps<"a"> & VariantProps<typeof buttonVariants>;
+
+/**
+ * A link that looks like a button, for going somewhere.
+ * Button with a render prop would announce the link as a button, and this does not.
+ */
+export function ButtonLink({ render, className, variant, size, style, ...props }: ButtonLinkProps) {
+  return useRender({
+    defaultTagName: "a",
+    render,
+    props: {
+      "data-slot": "button-link",
+      ...props,
+      className: cn(buttonVariants({ variant, size }), className),
+      style: { borderWidth, ...style },
+    },
+  });
 }

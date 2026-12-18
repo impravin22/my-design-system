@@ -106,6 +106,7 @@ import {
   useToast,
 } from "@impravin22/ui";
 import type { ComponentSlug } from "@impravin22/ui/api";
+import { sectionPreviews } from "./section-previews";
 import { useEffect, useRef, useState, type JSX } from "react";
 
 const triggerClass =
@@ -739,6 +740,7 @@ const previews: Record<ComponentSlug, () => JSX.Element> = {
   "segmented-control": SegmentedControlPreview,
   "date-picker": DatePickerPreview,
   "side-navigation": SideNavigationPreview,
+  ...sectionPreviews,
 };
 
 export function ComponentPreview({ slug }: { slug: ComponentSlug }) {

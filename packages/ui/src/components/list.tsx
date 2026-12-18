@@ -10,7 +10,6 @@ export { listApi };
 
 /** The role is written out because Safari drops list semantics once the bullets are gone. */
 export function List({ className, ...props }: ComponentProps<"ul">) {
-  // eslint-disable-next-line jsx-a11y/no-redundant-roles
   return <ul data-slot="list" role="list" className={cn("divide-y divide-border", className)} {...props} />;
 }
 

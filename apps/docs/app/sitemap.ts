@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: pageUrl("/"), lastModified: now },
     { url: pageUrl("/themes"), lastModified: now },
+    { url: pageUrl("/templates"), lastModified: now },
     { url: pageUrl("/components"), lastModified: now },
     ...componentApi.map((component) => ({
       url: pageUrl(`/components/${component.slug}`),

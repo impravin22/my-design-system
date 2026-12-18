@@ -10,7 +10,7 @@ export const buttonApi = {
       name: "variant",
       type: '"primary" | "secondary" | "outline" | "ghost" | "destructive" | "link"',
       defaultValue: '"primary"',
-      description: "Visual style. Colors come from component tokens, so themes restyle it without code changes.",
+      description: "Visual style. Colors come from component tokens, so themes restyle it without code changes. To go somewhere, use ButtonLink: it takes the same variant and size and stays a link for screen readers.",
     },
     {
       name: "size",

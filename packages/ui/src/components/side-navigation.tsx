@@ -14,7 +14,7 @@ export type SideNavigationProps = Omit<ComponentProps<"nav">, "aria-label"> & {
 export function SideNavigation({ className, label, children, ...props }: SideNavigationProps) {
   return (
     <nav data-slot="side-navigation" aria-label={label} className={className} {...props}>
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics once the bullets are gone */}
+      {/* The role is written out because Safari drops list semantics once the bullets are gone. */}
       <ul role="list" className="grid gap-1">
         {children}
       </ul>

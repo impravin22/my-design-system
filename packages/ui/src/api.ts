@@ -35,6 +35,18 @@ import { sliderApi } from "./components/slider.api";
 import { segmentedControlApi } from "./components/segmented-control.api";
 import { datePickerApi } from "./components/date-picker.api";
 import { sideNavigationApi } from "./components/side-navigation.api";
+import { heroApi } from "./components/hero.api";
+import { anchorLinksApi } from "./components/anchor-links.api";
+import { featureListApi } from "./components/feature-list.api";
+import { productCardApi } from "./components/product-card.api";
+import { carouselApi } from "./components/carousel.api";
+import { bentoApi } from "./components/bento.api";
+import { quoteApi } from "./components/quote.api";
+import { callToActionApi } from "./components/call-to-action.api";
+import { siteHeaderApi } from "./components/site-header.api";
+import { siteFooterApi } from "./components/site-footer.api";
+import { searchBarApi } from "./components/search-bar.api";
+import { languageSwitcherApi } from "./components/language-switcher.api";
 import type { ComponentDoc } from "./lib/component-doc";
 
 export type { ComponentDoc, PropDoc } from "./lib/component-doc";
@@ -77,6 +89,18 @@ export const componentApi = [
   segmentedControlApi,
   datePickerApi,
   sideNavigationApi,
+  heroApi,
+  anchorLinksApi,
+  featureListApi,
+  productCardApi,
+  carouselApi,
+  bentoApi,
+  quoteApi,
+  callToActionApi,
+  siteHeaderApi,
+  siteFooterApi,
+  searchBarApi,
+  languageSwitcherApi,
 ] as const satisfies readonly ComponentDoc[];
 
 export type ComponentSlug = (typeof componentApi)[number]["slug"];

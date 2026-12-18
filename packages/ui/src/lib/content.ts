@@ -1,5 +1,10 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 
+/** A key for a child placed in a list: its own when it has one, otherwise its place. */
+export function childKey(child: ReactNode, index: number): string | number {
+  return isValidElement(child) && child.key !== null ? child.key : index;
+}
+
 export type FieldPart = "label" | "description" | "error";
 
 export function hasRenderableContent(node: ReactNode): boolean {
@@ -7,7 +12,8 @@ export function hasRenderableContent(node: ReactNode): boolean {
   if (typeof node === "string") return node.trim().length > 0;
   if (typeof node === "number") return true;
   if (Array.isArray(node)) return node.some((child) => hasRenderableContent(child));
-  return isValidElement(node);
+  // Elements, and what a server component hands over in their place, are shown.
+  return true;
 }
 
 function partOf(element: ReactElement): FieldPart | undefined {

@@ -70,13 +70,16 @@ The docs app is a static export. Pushes to `main` run `.github/workflows/pages.y
 
 ## Components
 
-Thirty-seven components, each with a live preview and a props table on the docs site:
+Forty-nine components, each with a live preview and a props table on the docs site:
 
 - **Forms:** Button, Input, Textarea, Field (Label, Description, Error), Checkbox, Radio, Switch, Select, Combobox, Slider, SegmentedControl, DatePicker (with Calendar), and Tag.
 - **Overlays:** Dialog, AlertDialog, Sheet, Popover, Tooltip, DropdownMenu, and Toast.
 - **Navigation:** Tabs, Accordion, Link, Breadcrumb, Pagination, and SideNavigation.
 - **Content:** Card, Badge, Alert, Table, List, Avatar, Separator, and EmptyState.
 - **Waiting:** Spinner, Skeleton, and Progress.
+- **Page sections:** SiteHeader, Hero, AnchorLinks, FeatureList, ProductCard, Carousel, Bento, Quote, CallToAction, SiteFooter, SearchBar, and LanguageSwitcher.
+
+The [shop page template](https://impravin22.github.io/my-design-system/templates/) puts the sections together. Its words, prices and photographs are from the Blend N Bubbles shop, used with its permission.
 
 Numbers and dates are written in `en-GB` unless a component is given a `locale`, so a page rendered on a server reads the same in the browser.
 

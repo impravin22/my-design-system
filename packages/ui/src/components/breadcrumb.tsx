@@ -11,7 +11,7 @@ export { breadcrumbApi };
 export function Breadcrumb({ className, children, ...props }: ComponentProps<"nav">) {
   return (
     <nav data-slot="breadcrumb" aria-label="Breadcrumb" className={className} {...props}>
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics once the numbers are gone */}
+      {/* The role is written out because Safari drops list semantics once the numbers are gone. */}
       <ol role="list" className="flex flex-wrap items-center gap-2 text-sm">
         {children}
       </ol>

@@ -205,6 +205,66 @@
       "types": "./src/components/side-navigation.tsx",
       "import": "./src/components/side-navigation.tsx",
       "default": "./src/components/side-navigation.tsx"
+    },
+    "./hero": {
+      "types": "./src/components/hero.tsx",
+      "import": "./src/components/hero.tsx",
+      "default": "./src/components/hero.tsx"
+    },
+    "./anchor-links": {
+      "types": "./src/components/anchor-links.tsx",
+      "import": "./src/components/anchor-links.tsx",
+      "default": "./src/components/anchor-links.tsx"
+    },
+    "./feature-list": {
+      "types": "./src/components/feature-list.tsx",
+      "import": "./src/components/feature-list.tsx",
+      "default": "./src/components/feature-list.tsx"
+    },
+    "./product-card": {
+      "types": "./src/components/product-card.tsx",
+      "import": "./src/components/product-card.tsx",
+      "default": "./src/components/product-card.tsx"
+    },
+    "./carousel": {
+      "types": "./src/components/carousel.tsx",
+      "import": "./src/components/carousel.tsx",
+      "default": "./src/components/carousel.tsx"
+    },
+    "./bento": {
+      "types": "./src/components/bento.tsx",
+      "import": "./src/components/bento.tsx",
+      "default": "./src/components/bento.tsx"
+    },
+    "./quote": {
+      "types": "./src/components/quote.tsx",
+      "import": "./src/components/quote.tsx",
+      "default": "./src/components/quote.tsx"
+    },
+    "./call-to-action": {
+      "types": "./src/components/call-to-action.tsx",
+      "import": "./src/components/call-to-action.tsx",
+      "default": "./src/components/call-to-action.tsx"
+    },
+    "./site-header": {
+      "types": "./src/components/site-header.tsx",
+      "import": "./src/components/site-header.tsx",
+      "default": "./src/components/site-header.tsx"
+    },
+    "./site-footer": {
+      "types": "./src/components/site-footer.tsx",
+      "import": "./src/components/site-footer.tsx",
+      "default": "./src/components/site-footer.tsx"
+    },
+    "./search-bar": {
+      "types": "./src/components/search-bar.tsx",
+      "import": "./src/components/search-bar.tsx",
+      "default": "./src/components/search-bar.tsx"
+    },
+    "./language-switcher": {
+      "types": "./src/components/language-switcher.tsx",
+      "import": "./src/components/language-switcher.tsx",
+      "default": "./src/components/language-switcher.tsx"
     }
   },
   "peerDependencies": {

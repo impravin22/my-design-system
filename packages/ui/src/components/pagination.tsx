@@ -138,7 +138,7 @@ export function Pagination({
         onClickCapture?.(event);
       }}
     >
-      {/* eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops list semantics once the bullets are gone */}
+      {/* The role is written out because Safari drops list semantics once the bullets are gone. */}
       <ul role="list" className="flex flex-wrap items-center gap-1">
         <li>
           <PageControl {...routing} target={current > 1 ? current - 1 : null} label={previousLabel}>
@@ -147,7 +147,7 @@ export function Pagination({
         </li>
         {tokens.map((token, index) =>
           token === "gap" ? (
-            // eslint-disable-next-line react/no-array-index-key -- the two gaps have nothing else to tell them apart
+            // The two gaps have nothing but their place to tell them apart.
             <li key={`gap-${index}`} aria-hidden="true" className="flex size-10 items-center justify-center text-muted-foreground">
               <MoreIcon />
             </li>
