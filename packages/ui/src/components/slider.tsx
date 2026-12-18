@@ -23,9 +23,9 @@ export function Slider({ className, label, locale = DEFAULT_LOCALE, ...props }: 
         <SliderPrimitive.Value className="text-muted-foreground tabular-nums" />
       </div>
       <SliderPrimitive.Control className="flex h-5 touch-none items-center select-none">
-        <SliderPrimitive.Track className="h-1.5 w-full rounded-full bg-muted">
-          <SliderPrimitive.Indicator className="rounded-full bg-primary" />
-          <SliderPrimitive.Thumb className="size-5 rounded-full border-2 border-solid border-primary bg-background has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring" />
+        <SliderPrimitive.Track className="h-1.5 w-full rounded-full bg-muted forced-colors:bg-[GrayText]">
+          <SliderPrimitive.Indicator className="rounded-full bg-primary forced-colors:bg-[Highlight]" />
+          <SliderPrimitive.Thumb className="size-5 rounded-full border-2 border-solid border-primary bg-background forced-colors:border-[CanvasText] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring" />
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>

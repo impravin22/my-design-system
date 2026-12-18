@@ -7,6 +7,6 @@ export const linkApi = {
   props: [
     { name: "href", type: "string", description: "Where it goes." },
     { name: "render", type: "ReactElement", description: "Swaps the anchor for another element, such as a router link. The look stays." },
-    { name: "target", type: "string", description: 'With "_blank", rel defaults to "noopener noreferrer".' },
+    { name: "target", type: "string", description: 'With "_blank", "noopener noreferrer" is added to rel.' },
   ],
 } as const satisfies ComponentDoc;

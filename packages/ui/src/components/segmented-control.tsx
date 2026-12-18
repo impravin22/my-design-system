@@ -38,7 +38,7 @@ export function Segment({ className, ...props }: SegmentProps) {
     <RadioPrimitive.Root
       data-slot="segment"
       className={cn(
-        "shrink-0 cursor-default rounded-sm px-4 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:bg-background data-checked:text-foreground data-checked:shadow-sm data-disabled:opacity-50",
+        "shrink-0 cursor-default rounded-sm px-4 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-checked:bg-background data-checked:text-foreground data-checked:shadow-sm data-disabled:opacity-50 forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText]",
         className,
       )}
       {...props}

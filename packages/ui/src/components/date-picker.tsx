@@ -151,7 +151,7 @@ export function Calendar({
           onClick={() => setMoved(clampIso(addMonths(cursor, -1), min, max))}
           className={controlClass}
         >
-          <ChevronLeftIcon />
+          <ChevronLeftIcon className="rtl:-scale-x-100" />
         </button>
         <div id={labelId} aria-live="polite" className="text-sm font-medium text-foreground">
           {format(cursor, locale, { month: "long", year: "numeric" })}
@@ -163,7 +163,7 @@ export function Calendar({
           onClick={() => setMoved(clampIso(addMonths(cursor, 1), min, max))}
           className={controlClass}
         >
-          <ChevronRightIcon />
+          <ChevronRightIcon className="rtl:-scale-x-100" />
         </button>
       </div>
       <table ref={grid} role="grid" aria-labelledby={labelId} onKeyDown={onKeyDown} className="border-collapse">
@@ -197,7 +197,7 @@ export function Calendar({
                       className={cn(
                         controlClass,
                         "border border-solid border-transparent aria-[current=date]:border-input",
-                        iso === selected && "bg-primary text-primary-foreground hover:bg-primary-hover",
+                        iso === selected && "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
                       )}
                     >
                       {Number(iso.slice(-2))}

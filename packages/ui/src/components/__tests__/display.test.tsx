@@ -107,6 +107,8 @@ describe("Progress", () => {
     const bar = screen.getByRole("progressbar", { name: "Cups made" });
     expect(bar).toHaveAttribute("aria-valuemax", "12");
     expect(bar).toHaveAttribute("aria-valuenow", "3");
+    expect(bar).toHaveAttribute("aria-valuetext", "25%");
+    expect(screen.getByText("25%")).toBeInTheDocument();
   });
 });
 
@@ -200,7 +202,7 @@ describe("Link", () => {
     expect(link).not.toHaveAttribute("rel");
   });
 
-  it("cuts the tie to the opener for a new tab, unless rel is given", () => {
+  it("cuts the tie to the opener for a new tab and keeps the rel it was given", () => {
     render(
       <>
         <Link href="https://example.com" target="_blank">
@@ -212,7 +214,16 @@ describe("Link", () => {
       </>,
     );
     expect(screen.getByRole("link", { name: "Partner" })).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getByRole("link", { name: "Author" })).toHaveAttribute("rel", "author");
+    expect(screen.getByRole("link", { name: "Author" })).toHaveAttribute("rel", "author noopener noreferrer");
+  });
+
+  it("reads the target whatever its case, and does not repeat a word rel already has", () => {
+    render(
+      <Link href="https://example.com" target="_BLANK" rel="noreferrer nofollow">
+        Partner
+      </Link>,
+    );
+    expect(screen.getByRole("link", { name: "Partner" })).toHaveAttribute("rel", "noreferrer nofollow noopener");
   });
 
   it("can render a router link and keeps its own look", () => {

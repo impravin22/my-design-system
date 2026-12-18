@@ -26,8 +26,8 @@ export function Progress({ className, label, value, locale = DEFAULT_LOCALE, ...
         <ProgressPrimitive.Label className="font-medium text-foreground">{label}</ProgressPrimitive.Label>
         <ProgressPrimitive.Value className="text-muted-foreground tabular-nums" />
       </div>
-      <ProgressPrimitive.Track className="h-2 overflow-hidden rounded-full bg-muted">
-        <ProgressPrimitive.Indicator className="rounded-full bg-primary" />
+      <ProgressPrimitive.Track className="h-2 overflow-hidden rounded-full bg-muted forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]">
+        <ProgressPrimitive.Indicator className="rounded-full bg-primary forced-colors:bg-[Highlight]" />
       </ProgressPrimitive.Track>
     </ProgressPrimitive.Root>
   );

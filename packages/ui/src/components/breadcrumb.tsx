@@ -45,8 +45,8 @@ export function BreadcrumbItem({ current = false, render, className, children, h
   });
 
   return (
-    <li className="inline-flex items-center gap-2 [&:first-child>svg]:hidden">
-      <ChevronRightIcon className="text-muted-foreground" />
+    <li className="inline-flex min-w-0 items-center gap-2 [overflow-wrap:anywhere] [&:first-child>svg]:hidden">
+      <ChevronRightIcon className="shrink-0 text-muted-foreground rtl:-scale-x-100" />
       {item}
     </li>
   );

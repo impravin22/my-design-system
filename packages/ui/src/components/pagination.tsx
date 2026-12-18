@@ -67,7 +67,7 @@ function PageControl({ target, label, current = false, children, getHref, onPage
     ...(onClick === undefined ? {} : { onClick }),
     className: cn(
       "inline-flex size-10 items-center justify-center rounded-[var(--ds-button-radius,0.625rem)] text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
-      current && "bg-primary text-primary-foreground hover:bg-primary-hover",
+      current && "bg-primary text-primary-foreground hover:bg-primary-hover forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
     ),
   };
   const link = useRender({ defaultTagName: "a", render, enabled: href !== undefined, props: { ...shared, href, children } });
@@ -106,7 +106,7 @@ export function Pagination({
       <ul role="list" className="flex flex-wrap items-center gap-1">
         <li>
           <PageControl {...routing} target={current > 1 ? current - 1 : null} label={previousLabel}>
-            <ChevronLeftIcon />
+            <ChevronLeftIcon className="rtl:-scale-x-100" />
           </PageControl>
         </li>
         {tokens.map((token, index) =>
@@ -125,7 +125,7 @@ export function Pagination({
         )}
         <li>
           <PageControl {...routing} target={current < total ? current + 1 : null} label={nextLabel}>
-            <ChevronRightIcon />
+            <ChevronRightIcon className="rtl:-scale-x-100" />
           </PageControl>
         </li>
       </ul>

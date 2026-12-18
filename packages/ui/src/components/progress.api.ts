@@ -3,7 +3,7 @@ import type { ComponentDoc } from "../lib/component-doc";
 export const progressApi = {
   name: "Progress",
   slug: "progress",
-  description: "Waiting with a known end. The number is always shown. For a wait of unknown length, use Spinner.",
+  description: "Waiting with a known end. The amount is always shown, as a percentage. For a wait of unknown length, use Spinner.",
   props: [
     { name: "label", type: "ReactNode", required: true, description: "Says what is under way, and names the bar for screen readers." },
     { name: "value", type: "number", required: true, description: "How far along it is, between min and max." },

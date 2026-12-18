@@ -17,7 +17,7 @@ export function Separator({ className, orientation = "horizontal", decorative = 
       data-slot="separator"
       role={decorative ? "none" : "separator"}
       aria-orientation={vertical && !decorative ? "vertical" : undefined}
-      className={cn("shrink-0 bg-border", vertical ? "w-px self-stretch" : "h-px w-full", className)}
+      className={cn("shrink-0 bg-border forced-colors:bg-[CanvasText]", vertical ? "w-px self-stretch" : "h-px w-full", className)}
       {...props}
     />
   );

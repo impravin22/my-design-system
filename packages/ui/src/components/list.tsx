@@ -28,12 +28,12 @@ export function ListItem({ className, title, description, trailing, href, render
   const linked = href !== undefined || render !== undefined;
   const row = (
     <>
-      <span className="grid min-w-0 flex-1">
-        <span className={cn("text-sm font-medium text-foreground", linked && "group-hover:underline")}>{title}</span>
-        {shown(description) ? <span className="text-sm text-muted-foreground">{description}</span> : null}
+      <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)]">
+        <span className={cn("text-sm font-medium [overflow-wrap:anywhere] text-foreground", linked && "group-hover:underline")}>{title}</span>
+        {shown(description) ? <span className="text-sm [overflow-wrap:anywhere] text-muted-foreground">{description}</span> : null}
       </span>
       {shown(trailing) ? <span className="shrink-0 text-sm text-foreground">{trailing}</span> : null}
-      {linked ? <ChevronRightIcon className="shrink-0 text-muted-foreground" /> : null}
+      {linked ? <ChevronRightIcon className="shrink-0 text-muted-foreground rtl:-scale-x-100" /> : null}
     </>
   );
   const link = useRender({

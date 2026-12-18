@@ -14,7 +14,7 @@ export function Skeleton({ className, shape = "rect", ...props }: SkeletonProps)
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      className={cn("bg-muted motion-safe:animate-pulse", shape === "circle" ? "rounded-full" : "rounded-sm", className)}
+      className={cn("bg-muted forced-colors:bg-[GrayText] motion-safe:animate-pulse", shape === "circle" ? "rounded-full" : "rounded-sm", className)}
       {...props}
     />
   );

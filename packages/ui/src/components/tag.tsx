@@ -18,8 +18,8 @@ export function Tag({ className, children, onRemove, removeLabel = "Remove", ...
     <span
       data-slot="tag"
       className={cn(
-        "inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-secondary text-xs font-medium text-secondary-foreground",
-        onRemove ? "pr-1 pl-3" : "px-3",
+        "inline-flex h-7 max-w-full items-center gap-1 rounded-full border border-solid border-button-secondary-border bg-secondary text-xs font-medium text-secondary-foreground",
+        onRemove ? "ps-3 pe-1" : "px-3",
         className,
       )}
       {...props}

@@ -3,7 +3,7 @@ import type { ComponentDoc } from "../lib/component-doc";
 export const listApi = {
   name: "List",
   slug: "list",
-  description: "Things in order, one per row, where a table would be too much. These props belong to ListItem.",
+  description: "A short set of things, one per row, where a table would be too much. These props belong to ListItem. Its other props go to the list item itself, so use render to set anything on the link.",
   props: [
     { name: "title", type: "ReactNode", required: true, description: "The first line of the row." },
     { name: "description", type: "ReactNode", description: "A second, quieter line." },

@@ -43,7 +43,7 @@ export function Avatar({ className, name, src, size = "md", decorative = false, 
       data-slot="avatar"
       {...naming}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary font-medium text-secondary-foreground select-none",
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-solid border-button-secondary-border bg-secondary font-medium text-secondary-foreground select-none",
         sizes[size],
         className,
       )}

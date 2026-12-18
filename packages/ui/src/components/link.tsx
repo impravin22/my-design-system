@@ -9,7 +9,9 @@ export { linkApi };
 export type LinkProps = useRender.ComponentProps<"a">;
 
 export function Link({ render, className, rel, ...props }: LinkProps) {
-  const safeRel = rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined);
+  const opensNewTab = typeof props.target === "string" && props.target.toLowerCase() === "_blank";
+  // Added to what the caller gave, never in place of it.
+  const safeRel = opensNewTab ? [...new Set([...(rel ?? "").split(/\s+/).filter(Boolean), "noopener", "noreferrer"])].join(" ") : rel;
 
   return useRender({
     defaultTagName: "a",
